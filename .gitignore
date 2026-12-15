@@ -6,7 +6,7 @@ state/
 # Frontend build output and generated data (rebuilt by the workflow)
 frontend/node_modules/
 frontend/dist/
-frontend/src/data/articles.json
+frontend/public/content/
 
 # Python and secrets
 __pycache__/

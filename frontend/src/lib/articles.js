@@ -1,60 +1,66 @@
-import articles from '../data/articles.json'
+import { useEffect, useState } from 'react'
 
-export const ARTICLES = articles
+// Content is generated at build time into public/content/ and served with the site.
+// Only the index loads up front; each article and summary is fetched when it is opened.
+const CONTENT = 'content'
+let indexPromise
+const docCache = new Map()
 
-export function findArticle(slug) {
-  return ARTICLES.find(a => a.slug === slug)
+export function loadIndex() {
+  indexPromise ??= fetch(`${CONTENT}/index.json`)
+    .then(res => {
+      if (!res.ok) throw new Error(`Could not load the article index (HTTP ${res.status})`)
+      return res.json()
+    })
+    .then(data => data.articles)
+  return indexPromise
 }
 
-const BY_SLUG = new Map(ARTICLES.map(a => [a.slug, a]))
-const STOPWORDS = new Set(('a about after all also and any are as at be been being but by can could did do does each for from ' +
-  'had has have how if in into is it its just like more most not now of on only or other our out over so some such than that ' +
-  'the their them then there these they this those through to too under up very was we were what when where which while who why ' +
-  'will with would you your').split(' '))
-let similarIndex
+export function useArticleIndex() {
+  const [state, setState] = useState({ articles: null, error: '' })
+  useEffect(() => {
+    let alive = true
+    loadIndex()
+      .then(articles => alive && setState({ articles, error: '' }))
+      .catch(err => alive && setState({ articles: null, error: err.message }))
+    return () => { alive = false }
+  }, [])
+  return state
+}
 
-function termCounts(article) {
-  const text = `${article.title} ${article.title} ${article.body}`.replace(/https?:\/\/\S+/g, ' ').toLowerCase()
-  const counts = new Map()
-  for (const word of text.match(/[a-z][a-z0-9]{2,}/g) || []) {
-    if (!STOPWORDS.has(word)) counts.set(word, (counts.get(word) || 0) + 1)
+function parseFrontMatter(text) {
+  const match = text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/)
+  return match ? { meta: match[1], body: match[2] } : { meta: '', body: text }
+}
+
+// Full article: { body } without the duplicated heading and original-link lines.
+export function loadArticle(slug) {
+  const key = `article:${slug}`
+  if (!docCache.has(key)) {
+    docCache.set(key, fetch(`${CONTENT}/articles/${slug}.md`)
+      .then(res => {
+        if (!res.ok) throw new Error(`Could not load this article (HTTP ${res.status})`)
+        return res.text()
+      })
+      .then(text => ({
+        body: parseFrontMatter(text).body
+          .replace(/^\s*#\s+.*\r?\n/, '')
+          .replace(/^\s*_Original:[^\n]*_\s*\r?\n/, '')
+          .trim(),
+      })))
   }
-  return counts
+  return docCache.get(key)
 }
 
-// TF-IDF vectors per article, built once on first use. Rare shared words weigh more than common ones.
-function buildSimilarIndex() {
-  const docs = ARTICLES.map(a => ({ slug: a.slug, counts: termCounts(a) }))
-  const df = new Map()
-  docs.forEach(d => d.counts.forEach((_, term) => df.set(term, (df.get(term) || 0) + 1)))
-  docs.forEach(d => {
-    d.vec = new Map()
-    let sumSquares = 0
-    d.counts.forEach((count, term) => {
-      const weight = (1 + Math.log(count)) * Math.log(ARTICLES.length / df.get(term))
-      d.vec.set(term, weight)
-      sumSquares += weight * weight
-    })
-    d.norm = Math.sqrt(sumSquares) || 1
-  })
-  return docs
-}
-
-export function similarArticles(slug, limit = 5) {
-  similarIndex ??= buildSimilarIndex()
-  const self = similarIndex.find(d => d.slug === slug)
-  if (!self) return []
-  return similarIndex
-    .filter(d => d !== self)
-    .map(d => {
-      let dot = 0
-      self.vec.forEach((weight, term) => { dot += weight * (d.vec.get(term) || 0) })
-      return { slug: d.slug, score: dot / (self.norm * d.norm) }
-    })
-    .filter(x => x.score > 0)
-    .sort((a, b) => b.score - a.score)
-    .slice(0, limit)
-    .map(x => ({ ...BY_SLUG.get(x.slug), match: Math.round(x.score * 100) }))
+// AI summary body without its heading, or '' when the article has none.
+export function loadSummary(slug) {
+  const key = `summary:${slug}`
+  if (!docCache.has(key)) {
+    docCache.set(key, fetch(`${CONTENT}/summaries/${slug}.md`)
+      .then(res => (res.ok ? res.text() : ''))
+      .then(text => parseFrontMatter(text).body.replace(/^\s*#\s+Summary:.*\r?\n/, '').trim()))
+  }
+  return docCache.get(key)
 }
 
 export function formatDate(value) {
@@ -63,14 +69,4 @@ export function formatDate(value) {
   const d = new Date(value)
   if (Number.isNaN(d.getTime())) return value
   return d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' })
-}
-
-export function excerpt(markdown, length = 220) {
-  const text = markdown
-    .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
-    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
-    .replace(/[#*_>`|]+/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim()
-  return text.length > length ? text.slice(0, length).replace(/\s+\S*$/, '') + '…' : text
 }

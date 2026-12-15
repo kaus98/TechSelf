@@ -1,14 +1,34 @@
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { ArrowLeft, ExternalLink, Calendar, User, Newspaper } from 'lucide-react'
-import { ARTICLES, findArticle, formatDate, similarArticles } from '../lib/articles'
+import { useArticleIndex, loadArticle, loadSummary, formatDate } from '../lib/articles'
 
 function ArticlePage() {
   const { slug } = useParams()
-  const article = findArticle(slug)
+  const index = useArticleIndex()
+  const [doc, setDoc] = useState(null)
 
-  if (!article) {
+  const articles = index.articles
+  const position = useMemo(() => (articles || []).findIndex(a => a.slug === slug), [articles, slug])
+  const entry = position >= 0 ? articles[position] : null
+  const bySlug = useMemo(() => new Map((articles || []).map(a => [a.slug, a])), [articles])
+
+  useEffect(() => {
+    if (!articles) return
+    if (!entry) return setDoc({ notFound: true })
+    let alive = true
+    setDoc(null)
+    Promise.all([loadArticle(slug), entry.hasSummary ? loadSummary(slug) : Promise.resolve('')])
+      .then(([article, summary]) => alive && setDoc({ body: article.body, summary }))
+      .catch(err => alive && setDoc({ error: err.message }))
+    return () => { alive = false }
+  }, [articles, slug, entry])
+
+  if (index.error) return <p className="text-red-400">{index.error}</p>
+  if (!articles) return <p className="text-secondary">Loading article…</p>
+  if (!entry || doc?.notFound) {
     return (
       <div className="space-y-4">
         <p className="text-secondary">Article not found.</p>
@@ -17,10 +37,9 @@ function ArticlePage() {
     )
   }
 
-  const index = ARTICLES.indexOf(article)
-  const newer = index > 0 ? ARTICLES[index - 1] : null
-  const older = index < ARTICLES.length - 1 ? ARTICLES[index + 1] : null
-  const similar = similarArticles(article.slug)
+  const newer = position > 0 ? articles[position - 1] : null
+  const older = position < articles.length - 1 ? articles[position + 1] : null
+  const similar = entry.similar.map(s => ({ ...bySlug.get(s.slug), match: s.match })).filter(s => s.slug)
 
   return (
     <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
@@ -30,38 +49,43 @@ function ArticlePage() {
         </Link>
 
         <header className="space-y-4 border-b border-border pb-6">
-          <span className="badge-accent inline-block">{article.source}</span>
-          <h1 className="text-4xl font-bold leading-tight">{article.title}</h1>
+          <span className="badge-accent inline-block">{entry.source}</span>
+          <h1 className="text-4xl font-bold leading-tight">{entry.title}</h1>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-secondary">
-            {article.author && <span className="inline-flex items-center gap-1"><User className="h-4 w-4" />{article.author}</span>}
-            {article.published && <span className="inline-flex items-center gap-1"><Calendar className="h-4 w-4" />{formatDate(article.published)}</span>}
-            {article.category && <span className="inline-flex items-center gap-1 uppercase tracking-wide"><Newspaper className="h-4 w-4" />{article.category}</span>}
+            {entry.author && <span className="inline-flex items-center gap-1"><User className="h-4 w-4" />{entry.author}</span>}
+            {entry.published && <span className="inline-flex items-center gap-1"><Calendar className="h-4 w-4" />{formatDate(entry.published)}</span>}
+            {entry.category && <span className="inline-flex items-center gap-1 uppercase tracking-wide"><Newspaper className="h-4 w-4" />{entry.category}</span>}
           </div>
-          <a href={article.url} target="_blank" rel="noopener noreferrer" className="btn-secondary inline-flex items-center gap-2 px-3 py-2 text-sm font-medium no-underline">
-            View original on {article.source} <ExternalLink className="h-4 w-4" />
+          <a href={entry.url} target="_blank" rel="noopener noreferrer" className="btn-secondary inline-flex items-center gap-2 px-3 py-2 text-sm font-medium no-underline">
+            View original on {entry.source} <ExternalLink className="h-4 w-4" />
           </a>
         </header>
 
-        {article.summary && (
+        {doc?.error && <p className="text-red-400">{doc.error}</p>}
+        {!doc && !doc?.error && <p className="text-secondary">Loading article…</p>}
+
+        {doc?.summary && (
           <section className="card-dark space-y-3 p-6">
             <h2 className="text-lg font-semibold">AI summary</h2>
             <div className="article-body text-sm">
-              <ReactMarkdown remarkPlugins={[remarkGfm]}>{article.summary}</ReactMarkdown>
+              <ReactMarkdown remarkPlugins={[remarkGfm]}>{doc.summary}</ReactMarkdown>
             </div>
           </section>
         )}
 
-        <article className="article-body">
-          <ReactMarkdown
-            remarkPlugins={[remarkGfm]}
-            components={{
-              a: ({ node, ...props }) => <a {...props} target="_blank" rel="noopener noreferrer" />,
-              img: ({ node, ...props }) => <img {...props} loading="lazy" alt={props.alt || ''} />,
-            }}
-          >
-            {article.body}
-          </ReactMarkdown>
-        </article>
+        {doc?.body && (
+          <article className="article-body">
+            <ReactMarkdown
+              remarkPlugins={[remarkGfm]}
+              components={{
+                a: ({ node, ...props }) => <a {...props} target="_blank" rel="noopener noreferrer" />,
+                img: ({ node, ...props }) => <img {...props} loading="lazy" alt={props.alt || ''} />,
+              }}
+            >
+              {doc.body}
+            </ReactMarkdown>
+          </article>
+        )}
 
         <footer className="grid gap-4 border-t border-border pt-6 sm:grid-cols-2">
           {newer ? (

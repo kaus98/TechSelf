@@ -1,32 +1,36 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Search, ExternalLink, ArrowRight } from 'lucide-react'
-import { ARTICLES, formatDate, excerpt } from '../lib/articles'
+import { useArticleIndex, formatDate } from '../lib/articles'
 
 function ArticleList() {
+  const { articles, error } = useArticleIndex()
   const [query, setQuery] = useState('')
   const [source, setSource] = useState('all')
 
   const sources = useMemo(() => {
     const counts = {}
-    ARTICLES.forEach(a => { counts[a.sourceId] = { id: a.sourceId, name: a.source, count: (counts[a.sourceId]?.count || 0) + 1 } })
+    ;(articles || []).forEach(a => { counts[a.sourceId] = { id: a.sourceId, name: a.source, count: (counts[a.sourceId]?.count || 0) + 1 } })
     return Object.values(counts).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
-  }, [])
+  }, [articles])
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
-    return ARTICLES.filter(a =>
+    return (articles || []).filter(a =>
       (source === 'all' || a.sourceId === source) &&
       (!q || a.title.toLowerCase().includes(q) || a.source.toLowerCase().includes(q) || a.author.toLowerCase().includes(q))
     )
-  }, [query, source])
+  }, [articles, query, source])
+
+  if (error) return <p className="text-red-400">{error}</p>
+  if (!articles) return <p className="text-secondary">Loading articles…</p>
 
   return (
     <div className="space-y-8">
       <section className="space-y-2">
         <h1 className="text-4xl font-bold">All Articles</h1>
         <p className="text-secondary">
-          {ARTICLES.length} articles collected from {sources.length} sources.
+          {articles.length} articles collected from {sources.length} sources.
         </p>
       </section>
 
@@ -43,7 +47,7 @@ function ArticleList() {
         </div>
 
         <div className="flex flex-wrap gap-2">
-          {[{ id: 'all', name: 'All sources', count: ARTICLES.length }, ...sources].map(s => (
+          {[{ id: 'all', name: 'All sources', count: articles.length }, ...sources].map(s => (
             <button
               key={s.id}
               onClick={() => setSource(s.id)}
@@ -59,7 +63,7 @@ function ArticleList() {
         </div>
       </section>
 
-      <p className="text-sm text-muted">Showing {filtered.length} of {ARTICLES.length}</p>
+      <p className="text-sm text-muted">Showing {filtered.length} of {articles.length}</p>
 
       {filtered.length === 0 ? (
         <div className="card-dark p-10 text-center text-secondary">No articles match your search.</div>
@@ -75,7 +79,7 @@ function ArticleList() {
               <h2 className="mb-2 text-xl font-semibold leading-snug">
                 <Link to={`/article/${a.slug}`} className="text-foreground no-underline hover:underline">{a.title}</Link>
               </h2>
-              <p className="mb-4 flex-1 text-sm leading-relaxed text-secondary">{excerpt(a.body)}</p>
+              <p className="mb-4 flex-1 text-sm leading-relaxed text-secondary">{a.excerpt}</p>
               <div className="flex items-center justify-between border-t border-border pt-3 text-sm">
                 <Link to={`/article/${a.slug}`} className="inline-flex items-center gap-1 font-medium text-foreground no-underline hover:underline">
                   Read article <ArrowRight className="h-4 w-4" />
