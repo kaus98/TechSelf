@@ -1,0 +1,141 @@
+---
+title: "How Expedia Group Builds, Ships and Operates AI Agents with Sira"
+source: "Expedia Group Tech Blog"
+source_id: "expedia-group-tech"
+category: "company"
+url: "https://medium.com/expedia-group-tech/how-expedia-group-builds-ships-and-operates-ai-agents-with-sira-6dae2ee92067?source=rss----38998a53046f---4"
+author: "Danny Godbout"
+published: "2026-12-08"
+fetched_at: "2026-12-15T06:03:59+00:00"
+tags: []
+---
+
+# How Expedia Group Builds, Ships and Operates AI Agents with Sira
+
+_Original: https://medium.com/expedia-group-tech/how-expedia-group-builds-ships-and-operates-ai-agents-with-sira-6dae2ee92067?source=rss----38998a53046f---4_
+
+[AI Agent](https://medium.com/tag/ai-agent?source=post_page---header_tags--6dae2ee92067------------------------------------------)
+
+[Mlop](https://medium.com/tag/mlops?source=post_page---header_tags--6dae2ee92067------------------------------------------)
+
+[Artificial Intelligence](https://medium.com/tag/artificial-intelligence?source=post_page---header_tags--6dae2ee92067------------------------------------------)
+
+[Agentic Ai](https://medium.com/tag/agentic-ai?source=post_page---header_tags--6dae2ee92067------------------------------------------)
+
+[Software Engineering](https://medium.com/tag/software-engineering?source=post_page---header_tags--6dae2ee92067------------------------------------------)
+
+## [Expedia Group Technology — Engineering](https://medium.com/expedia-group-tech/subpage/engineering)
+
+## Why we bet on open standards and replaceable layers instead of a single framework
+
+[Danny Godbout](https://medium.com/@danny.godbout?source=post_page---byline--6dae2ee92067------------------------------------------)
+
+9 min read
+
+·
+
+6 days ago
+
+--
+
+Press enter or click to view image in full size
+
+Photo by Spencer Davis on Unsplash
+
+Agents are in production across [Expedia Group](https://www.expediagroup.com)™. For example, travelers use them to ask about a hotel before they book, while partners and employees use them inside the tools they already work in. In our [last post](https://medium.com/expedia-group-tech/building-the-operating-model-for-agentic-ai-at-expedia-group-f7555fcce506), we described the operating model behind that work: explore locally, converge on shared standards, govern by risk. This post goes one level down, to the agent architectures and platform those teams build on.  
+Building a platform against such a rapidly evolving backdrop is challenging, and susceptible to becoming a liability if it lags. In the last two years, our teams’ preferred agent framework has changed multiple times. Model Context Protocol (MCP) went from proposal to the de facto standard for tool access, the Agent2Agent (A2A) protocol is following, Skills and Filesystems re-framed the way we manage context. The best model for a given task kept moving. Even as some layers mature, new capabilities keep arriving. A platform that bets on one framework, one model provider or one in-house abstraction is out of date within months.  
+So we built EGen, our internal agent platform, around one bet: build on open source and open protocols, keep every layer swappable, and make the shared path the fast path. Teams build an agent once, register it and reuse it. When something better ships, whether a model, a framework or a protocol, we swap it in at one layer while isolating the others. Below we walk through the architecture, the design choices behind it, and one example agent in production showing it in practice.
+
+## Governance starts at intake
+
+Every AI project at Expedia Group, including every agent, starts the same way. It’s registered through our Responsible AI intake process and given a risk rating before anyone writes code. Our [previous post](https://medium.com/expedia-group-tech/building-the-operating-model-for-agentic-ai-at-expedia-group-f7555fcce506) covers the governance model in depth.  
+The risk tier decides what happens downstream: which controls are required, which release checks apply and how much human review a launch gets. A low-risk internal helper moves fast, while a customer-facing agent gets more scrutiny. After an intake has declared a project’s scope, teams are unblocked to onboard to the platform and provision from there. Platform plugins for coding assistants have become a first-class interface to automate onboarding so teams don’t have to choose between moving fast and being compliant.
+
+## The platform at a glance
+
+Press enter or click to view image in full size
+
+*Figure 1: Every layer has a defined contract, so any one can be replaced without touching the others*
+
+EGen is a stack with defined, standard contracts between layers. At the bottom are the models: frontier lab providers sit alongside open-source models we host and fine-tune. Above them sits the large language model (LLM) Proxy, the single path every model call takes. Next is the agent runtime. Today that’s mostly our GenBond software development kit (SDK) running agents in the team’s framework of choice, and is in the process of being streamlined by adopting newer Agent Sandbox runtimes. Tools and other agents sit behind the AI gateway, which brokers MCP and A2A traffic the way the LLM Proxy brokers model calls. The AI Registry further serves as a catalog for anyone to discover existing capabilities before re-building.  
+All model access is centrally managed through a governed proxy layer, ensuring consistent policy enforcement, safety controls, and operational oversight across every AI interaction, without requiring individual teams to implement these controls each time.  
+Builders don’t all work the same way, a wide variety of contributors with different skillsets have required us to provide a portfolio of tools to best meet their needs. Some teams prefer to build in EGen Studio and a low-code workflow builder, wiring model calls, branches and integrations without standing up a service. Engineers and Scientists bias toward pro-code templates that include the GenBond SDK, a Python SDK with adapters for the major open-source agent frameworks and EGen capabilities, in a scaffolded repo with pipelines already in place. Both tracks run through the same proxy, the same registry, calling the same underlying tools. Because the interfaces are open standards, a no-code agent can use the same tools as a bespoke agent written in Python.
+
+## Open by design
+
+Our teams have iterated through multiple agent frameworks, both bespoke and open source. Each choice made sense at the time, but the landscape kept moving rapidly. The lesson: new capabilities arrive fast, and a single tool is more often superseded than adapted to keep up. Locking ourselves into deep investments in a toolkit will quickly leave us exposed as new capabilities emerge.  
+So we design for replacement, operating with the mental model that whatever is state of the art today will be replaced. That means open source wherever a healthy community exists, standard open protocols at every boundary, and the lightest orchestration layer we can get away with.  
+On the open-source side, GenBond ships adapters for the LangChain ecosystem, Strands and LlamaIndex, and easily extends with new options. Teams pick the framework that fits the job and the platform handles model access, memory, tracing and deployment. Even our AI Registry is built on an open-source MCP gateway and registry project.  
+On protocols, we standardize the interfaces: MCP for tools and data, A2A for agent-to-agent calls, the Agent–User Interaction (AG-UI) protocol for streaming agent output to user interfaces, and OpenTelemetry for tracing. The payoff is that integration work survives framework changes. A tool exposed over MCP works with whatever framework comes next. A UI that speaks AG-UI renders any agent that emits it. ***Protocols outlive frameworks.***
+
+Press enter or click to view image in full size
+
+*Figure 2: We standardize the interfaces, not the framework*
+
+## From idea to agent with minimal friction
+
+Press enter or click to view image in full size
+
+*Figure 3: The paved road from idea to a registered, deployable agent*
+
+Today, a developer can build a new agent by asking their coding assistant. Our Gen AI plugin scaffolds a GenBond agent, wires it to the LLM Proxy and starts the Responsible AI registration, all in minutes. Low-risk use cases are often approved automatically, so a team can go from idea to a deployable agent in one sitting to enable rapid experimentation. This has contributed to our ability to begin testing agents in weeks rather than quarters.  
+Underneath, a resource provisioning template creates the repository with a Dockerfile, deployment pipeline and continuous integration workflows, registers the service in our developer catalog and creates a draft agent card in the AI Registry. When the agent deploys to each environment, it registers itself and the card goes live. Tracing is on from the first request.
+
+## The AI Registry
+
+Reuse doesn’t happen by accident, it requires a capability be easy to find and safe to trust. The AI Registry is our central catalog for agents, MCP servers, skills and workflows. Every entry has an owner, a lifecycle stage and per-environment health, and the whole catalog supports semantic search across names, tools and descriptions. Every MCP server must be registered before anyone can call it, and before a team builds a new tool, the first step is checking whether one already exists.  
+Discoverability isn’t enough, as anyone that’s used a data or service catalog likely knows. You need to know what you can *depend* on. Every MCP server gets an automated A–F quality grade across eight dimensions, refreshed weekly. Servers are security-scanned when they register and daily after that, and any server with a critical finding is disabled automatically. Agents and skills are graded too. A team choosing between two tools can see which one is ready.  
+The Registry is also built for machines. It exposes a read-only MCP server, so a coding assistant can search the catalog, check a server’s grade and review its security scan without leaving their code editor. Skills sync from git and install directly into common coding assistants. And because the Registry is protocol-native, anything that speaks MCP or A2A can be cataloged, whether we built it or not.
+
+## Model optionality, routing and cost
+
+We don’t have a favorite model. We evaluate models per task on quality, latency, cost and risk, and follow the data on model selection.  
+That optionality extends to *where* models run as well. Alongside frontier models from several providers, we host open-source models. Teams get to drive model selection: quality, cost, latency and/or privacy dictate the candidate pool of commercial versus open, and large versus small models. The flexibility of the platform and breadth of model providers available on our platform aims to keep the best available trade-off between quality, cost and latency within reach of all builders.
+
+Press enter or click to view image in full size
+
+*Figure 4: Every model call takes the same governed path*
+
+The proxy also carries our baseline safety controls, so every agent gets them by default. On top of that, agents get their own workload identities and least-privilege permissions. Consequential actions keep a human in the loop: a traveler always makes the final click on any action that affects their trip.
+
+## Multi-agent collaboration
+
+When it comes to building agents, we build specialists that reflect the subject matter expertise of individual lines of business. A specialist is easier to evaluate, easier to secure and easier to improve than a generalist. Agents describe themselves with agent cards in the Registry, and we’re standardizing agent-to-agent calls on A2A through the AI gateway, so an agent built on one framework can delegate to one built on another.
+
+## Evals are the spec
+
+Product managers define the evaluation (eval) criteria for their agent, including Q&A grounding, pricing accuracy, location relevance or safety, before the team optimizes anything. Each dimension is scored in one of two ways. Heuristic and statistical scorers handle more objective checks: did the agent call the right tool, return an error, stay within bounds. LLM judges handle what needs judgment: is the answer grounded, complete and in our voice.  
+An LLM judge is only useful if it agrees with people, and it’s important to treat the calibration of judges with the same rigor as any other model. A central annotation team labels production traces, and a judge’s scores don’t count until it matches those human labels closely enough to pass our calibration standard. Calibrated scorers are what make swapping a model or framework safe, and allow it to happen in hours rather than sprints.
+
+Press enter or click to view image in full size
+
+*Figure 5: Production traffic feeds the next version of the eval datasets*
+
+Before an agent reaches travelers, it passes risk-tiered release tollgates that encompass Responsible AI registration, an eval suite, observability, a cost and latency assessment, guardrails, a circuit breaker and an online evaluation plan. After launch, agent traces land in our data lake, where they feed analysis and continuous alignment of eval datasets with real usage patterns.
+
+## Case study: Property Expert
+
+Press enter or click to view image in full size
+
+*Figure 6: Property Expert on a property details page*
+
+Property Expert is a conversational agent on the property details page of Hotels.com® and Expedia®. Travelers ask it anything about a property, from parking and pet fees to room layouts and what’s nearby, and it answers from our own content and pricing data. It replaced an earlier Q&A feature based on retrieval-augmented generation.  
+Under the hood, it’s an agent that pulls reviews, images, nearby places and activities over MCP, with guardrailed web search as a fallback. It reaches property, shopping and trip data through shared MCP servers on the same data layer used by other agents, and streams answers, reviews, photos and maps to the page over AG-UI.   
+Compared with the feature it replaced, Property Expert gets 41% more answers right on our grounded Q&A evals, and travelers see the first answer 25% sooner.
+
+Press enter or click to view image in full size
+
+*Figure 7: Property Expert by the numbers*
+
+## What’s next
+
+The ecosystem will keep moving: new models every quarter, new frameworks, new protocols. When we don’t know what the landscape will look like in two years, what we can do is build so that it doesn’t matter. If you’re starting now, do it in this order:
+
+1. Govern by risk, and build the paperwork into the paved road.
+2. Put every model call behind one proxy, treat the LLM as a commodity.
+3. Standardize the interfaces, not the framework: open protocols at every seam, open source where a healthy community exists, thin orchestration.
+4. Make the registry the first stop, and visibly grade the quality of your catalog.
+5. Don’t defer your evals to a pre-launch task, and calibrate your judges against experts.
+
+Bet on the seams, not the stack. Models and frameworks will change. The proxy, the protocols, the registry and the evals are what you keep.  
+[*Learn about life at Expedia Group*](https://careers.expediagroup.com/life/)

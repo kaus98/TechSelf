@@ -1,0 +1,964 @@
+[
+  {
+    "id": "meta-engineering",
+    "name": "Meta Engineering",
+    "category": "company",
+    "homepage": "https://engineering.fb.com/",
+    "feed": "https://engineering.fb.com/feed/",
+    "listing": null,
+    "article_pattern": null,
+    "enabled": true
+  },
+  {
+    "id": "netflix-tech-blog",
+    "name": "Netflix TechBlog",
+    "category": "company",
+    "homepage": "https://netflixtechblog.com/",
+    "feed": "https://netflixtechblog.com/feed",
+    "listing": null,
+    "article_pattern": null,
+    "enabled": true
+  },
+  {
+    "id": "spotify-engineering",
+    "name": "Spotify Engineering",
+    "category": "company",
+    "homepage": "https://engineering.atspotify.com/",
+    "feed": "https://engineering.atspotify.com/feed/",
+    "listing": null,
+    "article_pattern": null,
+    "enabled": true
+  },
+  {
+    "id": "uber-engineering",
+    "name": "Uber Engineering",
+    "category": "company",
+    "homepage": "https://eng.uber.com/",
+    "feed": null,
+    "listing": "https://eng.uber.com/",
+    "article_pattern": "^https://www\\.uber\\.com/blog/[a-z0-9-]+/?$",
+    "enabled": true
+  },
+  {
+    "id": "linkedin-engineering",
+    "name": "LinkedIn Engineering",
+    "category": "company",
+    "homepage": "https://engineering.linkedin.com/blog",
+    "feed": null,
+    "listing": "https://www.linkedin.com/blog/engineering",
+    "article_pattern": "^https://www\\.linkedin\\.com/blog/engineering/[a-z0-9-]+/[a-z0-9-]+/?$",
+    "enabled": false,
+    "notes": "robots.txt disallows /blog/engineering; respecting it per RULES.md"
+  },
+  {
+    "id": "dropbox-tech",
+    "name": "Dropbox Tech Blog",
+    "category": "company",
+    "homepage": "https://dropbox.tech/",
+    "feed": "https://dropbox.tech/feed",
+    "listing": null,
+    "article_pattern": null,
+    "enabled": true
+  },
+  {
+    "id": "slack-engineering",
+    "name": "Slack Engineering",
+    "category": "company",
+    "homepage": "https://slack.engineering/",
+    "feed": "https://slack.engineering/feed/",
+    "listing": null,
+    "article_pattern": null,
+    "enabled": true
+  },
+  {
+    "id": "discord-engineering",
+    "name": "Discord Engineering",
+    "category": "company",
+    "homepage": "https://discord.com/category/engineering",
+    "feed": null,
+    "listing": "https://discord.com/category/engineering",
+    "article_pattern": "^https://discord\\.com/blog/[a-z0-9-]+/?$",
+    "enabled": true
+  },
+  {
+    "id": "github-blog",
+    "name": "GitHub Blog (Engineering)",
+    "category": "company",
+    "homepage": "https://github.blog/category/engineering/",
+    "feed": "https://github.blog/feed/",
+    "listing": null,
+    "article_pattern": null,
+    "enabled": true
+  },
+  {
+    "id": "aws-architecture-blog",
+    "name": "AWS Architecture Blog",
+    "category": "company",
+    "homepage": "https://aws.amazon.com/blogs/architecture/",
+    "feed": "https://aws.amazon.com/blogs/architecture/feed/",
+    "listing": null,
+    "article_pattern": null,
+    "enabled": true
+  },
+  {
+    "id": "aws-builders-library",
+    "name": "AWS Builders' Library",
+    "category": "company",
+    "homepage": "https://aws.amazon.com/builders-library/",
+    "feed": null,
+    "listing": "https://aws.amazon.com/builders-library/",
+    "article_pattern": "^https://aws\\.amazon\\.com/builders-library/[a-z0-9-]+/?$",
+    "enabled": false,
+    "notes": "Listing is JavaScript-rendered; no article links in static HTML"
+  },
+  {
+    "id": "cloudflare-blog",
+    "name": "Cloudflare Blog",
+    "category": "company",
+    "homepage": "https://blog.cloudflare.com/",
+    "feed": "https://blog.cloudflare.com/rss/",
+    "listing": null,
+    "article_pattern": null,
+    "enabled": true
+  },
+  {
+    "id": "shopify-engineering",
+    "name": "Shopify Engineering",
+    "category": "company",
+    "homepage": "https://shopify.engineering/",
+    "feed": null,
+    "listing": "https://shopify.engineering/",
+    "article_pattern": "^https://shopify\\.engineering/(?!latest$|blog$)[a-z0-9-]+/?$",
+    "enabled": true
+  },
+  {
+    "id": "zalando-engineering",
+    "name": "Zalando Engineering",
+    "category": "company",
+    "homepage": "https://engineering.zalando.com/",
+    "feed": null,
+    "listing": "https://engineering.zalando.com/",
+    "article_pattern": "^https://engineering\\.zalando\\.com/posts/\\d{4}/.+",
+    "enabled": true
+  },
+  {
+    "id": "grab-engineering",
+    "name": "Grab Engineering",
+    "category": "company",
+    "homepage": "https://engineering.grab.com/",
+    "feed": "https://engineering.grab.com/feed",
+    "listing": null,
+    "article_pattern": null,
+    "enabled": true
+  },
+  {
+    "id": "squarespace-engineering",
+    "name": "Squarespace Engineering",
+    "category": "company",
+    "homepage": "https://engineering.squarespace.com/",
+    "feed": null,
+    "listing": "https://engineering.squarespace.com/",
+    "article_pattern": "^https://engineering\\.squarespace\\.com/blog/\\d{4}/.+",
+    "enabled": true
+  },
+  {
+    "id": "microsoft-devblogs",
+    "name": "Microsoft DevBlogs",
+    "category": "company",
+    "homepage": "https://devblogs.microsoft.com/",
+    "feed": "https://devblogs.microsoft.com/feed/",
+    "listing": null,
+    "article_pattern": null,
+    "enabled": true
+  },
+  {
+    "id": "google-research-blog",
+    "name": "Google Research Blog",
+    "category": "company",
+    "homepage": "https://research.google/blog/",
+    "feed": "https://research.google/blog/rss/",
+    "listing": null,
+    "article_pattern": null,
+    "enabled": true
+  },
+  {
+    "id": "google-cloud-architecture",
+    "name": "Google Cloud Developers & Practitioners Blog",
+    "category": "company",
+    "homepage": "https://cloud.google.com/blog/topics/developers-practitioners",
+    "feed": null,
+    "listing": "https://cloud.google.com/blog/topics/developers-practitioners",
+    "article_pattern": "^https://cloud\\.google\\.com/blog/topics/developers-practitioners/[a-z0-9-]+",
+    "enabled": true
+  },
+  {
+    "id": "doordash-engineering",
+    "name": "DoorDash Engineering",
+    "category": "company",
+    "homepage": "https://doordash.engineering/",
+    "feed": null,
+    "listing": "https://doordash.engineering/",
+    "article_pattern": "^https://doordash\\.engineering/\\d{4}/\\d{2}/\\d{2}/.+",
+    "enabled": false,
+    "notes": "Returns 403 to scripted clients; enable only if access works"
+  },
+  {
+    "id": "instacart-tech",
+    "name": "Instacart Tech",
+    "category": "company",
+    "homepage": "https://tech.instacart.com/",
+    "feed": "https://tech.instacart.com/feed",
+    "listing": null,
+    "article_pattern": null,
+    "enabled": true
+  },
+  {
+    "id": "airbnb-engineering",
+    "name": "Airbnb Engineering (Medium)",
+    "category": "company",
+    "homepage": "https://medium.com/airbnb-engineering",
+    "feed": "https://medium.com/feed/airbnb-engineering",
+    "listing": null,
+    "article_pattern": null,
+    "enabled": true
+  },
+  {
+    "id": "pinterest-engineering",
+    "name": "Pinterest Engineering (Medium)",
+    "category": "company",
+    "homepage": "https://medium.com/pinterest-engineering",
+    "feed": "https://medium.com/feed/pinterest-engineering",
+    "listing": null,
+    "article_pattern": null,
+    "enabled": false,
+    "notes": "Unverified: connection failed during check"
+  },
+  {
+    "id": "stripe-engineering",
+    "name": "Stripe Engineering Blog",
+    "category": "company",
+    "homepage": "https://stripe.com/blog/engineering",
+    "feed": null,
+    "listing": "https://stripe.com/blog/engineering",
+    "article_pattern": "^https://stripe\\.com/blog/[a-z0-9-]+$",
+    "enabled": false,
+    "notes": "Unverified: no response during check"
+  },
+  {
+    "id": "instagram-engineering",
+    "name": "Instagram Engineering",
+    "category": "company",
+    "homepage": "https://instagram-engineering.com/",
+    "feed": null,
+    "listing": "https://instagram-engineering.com/",
+    "article_pattern": null,
+    "enabled": false,
+    "notes": "Unverified: no response during check"
+  },
+  {
+    "id": "bytebytego-blog",
+    "name": "ByteByteGo (System Design Newsletter)",
+    "category": "system-design",
+    "homepage": "https://blog.bytebytego.com/",
+    "feed": "https://blog.bytebytego.com/feed",
+    "listing": null,
+    "article_pattern": null,
+    "enabled": true,
+    "exclude_pattern": "/(limited-time-offer|were-hiring)"
+  },
+  {
+    "id": "pragmatic-engineer",
+    "name": "The Pragmatic Engineer",
+    "category": "system-design",
+    "homepage": "https://newsletter.pragmaticengineer.com/",
+    "feed": "https://newsletter.pragmaticengineer.com/feed",
+    "listing": null,
+    "article_pattern": null,
+    "enabled": true
+  },
+  {
+    "id": "high-scalability",
+    "name": "High Scalability",
+    "category": "system-design",
+    "homepage": "https://highscalability.com/",
+    "feed": "https://highscalability.com/feed/",
+    "listing": null,
+    "article_pattern": null,
+    "enabled": true,
+    "exclude_pattern": "/sponsored-post"
+  },
+  {
+    "id": "martin-fowler",
+    "name": "Martin Fowler",
+    "category": "system-design",
+    "homepage": "https://martinfowler.com/",
+    "feed": "https://martinfowler.com/feed.atom",
+    "listing": null,
+    "article_pattern": null,
+    "enabled": true
+  },
+  {
+    "id": "infoq",
+    "name": "InfoQ",
+    "category": "system-design",
+    "homepage": "https://www.infoq.com/",
+    "feed": "https://www.infoq.com/feed",
+    "listing": null,
+    "article_pattern": null,
+    "enabled": true
+  },
+  {
+    "id": "architecture-notes",
+    "name": "Architecture Notes",
+    "category": "system-design",
+    "homepage": "https://architecturenotes.co/",
+    "feed": null,
+    "listing": "https://architecturenotes.co/",
+    "article_pattern": "^https://architecturenotes\\.co/[a-z0-9-]+/?$",
+    "enabled": false,
+    "notes": "Listing is JavaScript-rendered; only 7 static links found"
+  },
+  {
+    "id": "system-design-one",
+    "name": "SystemDesign.one",
+    "category": "system-design",
+    "homepage": "https://systemdesign.one/",
+    "feed": null,
+    "listing": "https://systemdesign.one/",
+    "article_pattern": "^https://systemdesign\\.one/(?!categories/|about/|tags/|author/)[a-z0-9-]+/?$",
+    "enabled": true,
+    "exclude_pattern": "/(privacy-policy|terms-of-service)/?$"
+  },
+  {
+    "id": "educative-blog",
+    "name": "Educative Blog",
+    "category": "system-design",
+    "homepage": "https://www.educative.io/blog",
+    "feed": null,
+    "listing": "https://www.educative.io/blog",
+    "article_pattern": "^https://www\\.educative\\.io/blog/[a-z0-9-]+$",
+    "enabled": true
+  },
+  {
+    "id": "quastor",
+    "name": "Quastor",
+    "category": "system-design",
+    "homepage": "https://quastor.org/",
+    "feed": null,
+    "listing": "https://quastor.org/",
+    "article_pattern": null,
+    "enabled": false,
+    "notes": "Returns 403 to scripted clients"
+  },
+  {
+    "id": "system-design-primer",
+    "name": "System Design Primer (GitHub)",
+    "category": "reference-list",
+    "homepage": "https://github.com/donnemartin/system-design-primer",
+    "feed": null,
+    "listing": null,
+    "article_pattern": null,
+    "enabled": false,
+    "notes": "Curated link list, not an article source; use to discover more sources"
+  },
+  {
+    "id": "awesome-system-design",
+    "name": "Awesome System Design Resources (GitHub)",
+    "category": "reference-list",
+    "homepage": "https://github.com/ashishps1/awesome-system-design-resources",
+    "feed": null,
+    "listing": null,
+    "article_pattern": null,
+    "enabled": false,
+    "notes": "Curated link list, not an article source; use to discover more sources"
+  },
+  {
+    "id": "databricks-engineering",
+    "name": "Databricks Engineering",
+    "category": "company",
+    "homepage": "https://www.databricks.com/blog/category/engineering",
+    "feed": "https://www.databricks.com/feed",
+    "listing": null,
+    "article_pattern": null,
+    "enabled": true
+  },
+  {
+    "id": "salesforce-engineering-blog",
+    "name": "Salesforce Engineering Blog",
+    "category": "company",
+    "homepage": "https://engineering.salesforce.com/",
+    "feed": "https://engineering.salesforce.com/feed/",
+    "listing": null,
+    "article_pattern": null,
+    "enabled": true
+  },
+  {
+    "id": "lyft-engineering",
+    "name": "Lyft Engineering",
+    "category": "company",
+    "homepage": "https://eng.lyft.com/",
+    "feed": "https://eng.lyft.com/feed",
+    "listing": null,
+    "article_pattern": null,
+    "enabled": true
+  },
+  {
+    "id": "canva-engineering",
+    "name": "Canva Developers Blog (Engineering)",
+    "category": "company",
+    "homepage": "https://www.canva.dev/blog/engineering/",
+    "feed": "https://www.canva.dev/blog/engineering/feed.xml",
+    "listing": null,
+    "article_pattern": null,
+    "enabled": true
+  },
+  {
+    "id": "medium-engineering",
+    "name": "Medium Engineering",
+    "category": "company",
+    "homepage": "https://medium.engineering/",
+    "feed": "https://medium.engineering/feed",
+    "listing": null,
+    "article_pattern": null,
+    "enabled": true
+  },
+  {
+    "id": "meta-research-blog",
+    "name": "Meta Research Blog",
+    "category": "company",
+    "homepage": "https://research.facebook.com/blog/",
+    "feed": "https://research.facebook.com/feed/",
+    "listing": null,
+    "article_pattern": null,
+    "enabled": false,
+    "notes": "Feed returns 400 to the scraper's HTTP client; not bypassed per RULES.md"
+  },
+  {
+    "id": "cisco-blogs",
+    "name": "Cisco Blogs",
+    "category": "company",
+    "homepage": "https://blogs.cisco.com/tag/engineering",
+    "feed": "https://blogs.cisco.com/feed",
+    "listing": null,
+    "article_pattern": null,
+    "enabled": true,
+    "notes": "Feed covers all Cisco blogs, not only engineering"
+  },
+  {
+    "id": "twilio-blog",
+    "name": "Twilio Blog",
+    "category": "company",
+    "homepage": "https://www.twilio.com/en-us/blog",
+    "feed": "https://www.twilio.com/en-us/blog/feed",
+    "listing": null,
+    "article_pattern": null,
+    "enabled": true,
+    "notes": "Feed covers all Twilio blog posts, not only engineering"
+  },
+  {
+    "id": "heroku-blog",
+    "name": "Heroku Blog",
+    "category": "company",
+    "homepage": "https://blog.heroku.com/",
+    "feed": "https://blog.heroku.com/feed",
+    "listing": null,
+    "article_pattern": null,
+    "enabled": true,
+    "notes": "Feed covers all Heroku blog posts, not only engineering"
+  },
+  {
+    "id": "mozilla-hacks",
+    "name": "Mozilla Hacks",
+    "category": "company",
+    "homepage": "https://hacks.mozilla.org/",
+    "feed": "https://hacks.mozilla.org/feed/",
+    "listing": null,
+    "article_pattern": null,
+    "enabled": true
+  },
+  {
+    "id": "yelp-engineering",
+    "name": "Yelp Engineering Blog",
+    "category": "company",
+    "homepage": "https://engineeringblog.yelp.com/",
+    "feed": null,
+    "listing": "https://engineeringblog.yelp.com/",
+    "article_pattern": "^https://engineeringblog\\.yelp\\.com/\\d{4}/\\d{2}/[a-z0-9-]+\\.html$",
+    "enabled": true
+  },
+  {
+    "id": "auth0-blog",
+    "name": "Auth0 Blog",
+    "category": "company",
+    "homepage": "https://auth0.com/blog/",
+    "feed": "https://auth0.com/blog/rss.xml",
+    "listing": null,
+    "article_pattern": null,
+    "enabled": true
+  },
+  {
+    "id": "aws-news-blog",
+    "name": "AWS News Blog",
+    "category": "company",
+    "homepage": "https://aws.amazon.com/blogs/aws/",
+    "feed": "https://aws.amazon.com/blogs/aws/feed/",
+    "listing": null,
+    "article_pattern": null,
+    "enabled": true,
+    "notes": "Product announcements, not only engineering"
+  },
+  {
+    "id": "confluent-blog",
+    "name": "Confluent Blog",
+    "category": "company",
+    "homepage": "https://www.confluent.io/blog",
+    "feed": "https://www.confluent.io/rss.xml",
+    "listing": null,
+    "article_pattern": null,
+    "enabled": true
+  },
+  {
+    "id": "docker-blog",
+    "name": "Docker Blog",
+    "category": "company",
+    "homepage": "https://blog.docker.com/",
+    "feed": "https://www.docker.com/feed/",
+    "listing": null,
+    "article_pattern": null,
+    "enabled": true,
+    "notes": "Feed covers all Docker posts"
+  },
+  {
+    "id": "elastic-blog",
+    "name": "Elastic Blog",
+    "category": "company",
+    "homepage": "https://www.elastic.co/blog",
+    "feed": "https://www.elastic.co/blog/feed/",
+    "listing": null,
+    "article_pattern": null,
+    "enabled": true
+  },
+  {
+    "id": "expedia-group-tech",
+    "name": "Expedia Group Tech Blog",
+    "category": "company",
+    "homepage": "https://medium.com/expedia-group-tech",
+    "feed": "https://medium.com/feed/expedia-group-tech",
+    "listing": null,
+    "article_pattern": null,
+    "enabled": true
+  },
+  {
+    "id": "groupon-product-engineering",
+    "name": "Groupon Product and Engineering",
+    "category": "company",
+    "homepage": "https://engineering.groupon.com/",
+    "feed": "https://medium.com/feed/groupon-eng",
+    "listing": null,
+    "article_pattern": null,
+    "enabled": true
+  },
+  {
+    "id": "gusto-engineering",
+    "name": "Gusto Engineering",
+    "category": "company",
+    "homepage": "http://engineering.gusto.com/",
+    "feed": "https://engineering.gusto.com/feed",
+    "listing": null,
+    "article_pattern": null,
+    "enabled": true
+  },
+  {
+    "id": "indeed-engineering",
+    "name": "Indeed Engineering",
+    "category": "company",
+    "homepage": "http://engineering.indeedblog.com/blog/",
+    "feed": "https://engineering.indeedblog.com/feed/",
+    "listing": null,
+    "article_pattern": null,
+    "enabled": true
+  },
+  {
+    "id": "jane-street-tech",
+    "name": "Jane Street Tech Blog",
+    "category": "company",
+    "homepage": "https://blogs.janestreet.com/category/ocaml/",
+    "feed": "https://blogs.janestreet.com/feed.xml",
+    "listing": null,
+    "article_pattern": null,
+    "enabled": true
+  },
+  {
+    "id": "nvidia-blog",
+    "name": "NVIDIA Blog",
+    "category": "company",
+    "homepage": "https://blogs.nvidia.com/",
+    "feed": "https://blogs.nvidia.com/feed/",
+    "listing": null,
+    "article_pattern": null,
+    "enabled": true,
+    "notes": "Feed covers all NVIDIA blog posts"
+  },
+  {
+    "id": "okta-developer",
+    "name": "Okta Developer Blog",
+    "category": "company",
+    "homepage": "https://developer.okta.com/blog/",
+    "feed": "https://developer.okta.com/feed.xml",
+    "listing": null,
+    "article_pattern": null,
+    "enabled": true
+  },
+  {
+    "id": "postman-blog",
+    "name": "Postman Blog",
+    "category": "company",
+    "homepage": "https://blog.postman.com/",
+    "feed": "https://blog.postman.com/feed/",
+    "listing": null,
+    "article_pattern": null,
+    "enabled": true,
+    "notes": "Feed covers all Postman posts"
+  },
+  {
+    "id": "stack-overflow-engineering",
+    "name": "Stack Overflow Engineering",
+    "category": "company",
+    "homepage": "https://stackoverflow.blog/engineering/",
+    "feed": "https://stackoverflow.blog/engineering/feed/",
+    "listing": null,
+    "article_pattern": null,
+    "enabled": true
+  },
+  {
+    "id": "stitch-fix-technology",
+    "name": "Stitch Fix Technology",
+    "category": "company",
+    "homepage": "http://multithreaded.stitchfix.com/blog/",
+    "feed": "https://multithreaded.stitchfix.com/feed.xml",
+    "listing": null,
+    "article_pattern": null,
+    "enabled": true
+  },
+  {
+    "id": "zendesk-engineering",
+    "name": "Zendesk Engineering",
+    "category": "company",
+    "homepage": "https://medium.com/zendesk-engineering",
+    "feed": "https://zendesk.engineering/feed",
+    "listing": null,
+    "article_pattern": null,
+    "enabled": true
+  },
+  {
+    "id": "asana-engineering",
+    "name": "Asana Engineering Blog",
+    "category": "company",
+    "homepage": "https://blog.asana.com/category/eng/",
+    "feed": null,
+    "listing": "https://blog.asana.com/category/eng/",
+    "article_pattern": "^https://blog\\.asana\\.com/inside-asana/[a-z0-9-]+/?$",
+    "enabled": false,
+    "notes": "Pattern matches category index pages; article bodies not usable"
+  },
+  {
+    "id": "cockroach-labs-blog",
+    "name": "Cockroach Labs Blog",
+    "category": "company",
+    "homepage": "https://www.cockroachlabs.com/blog/",
+    "feed": null,
+    "listing": "https://www.cockroachlabs.com/blog/",
+    "article_pattern": "^https://www\\.cockroachlabs\\.com/blog/[a-z0-9-]+/?$",
+    "enabled": true
+  },
+  {
+    "id": "riot-games-engineering",
+    "name": "Riot Games Technology",
+    "category": "company",
+    "homepage": "https://engineering.riotgames.com/",
+    "feed": null,
+    "listing": "https://engineering.riotgames.com/",
+    "article_pattern": "^https://engineering\\.riotgames\\.com/en/news/[a-z0-9-]+/?$",
+    "enabled": false,
+    "notes": "Returned HTTP 504 for every article during testing; re-enable when the site responds"
+  },
+  {
+    "id": "square-corner",
+    "name": "Square Corner Blog",
+    "category": "company",
+    "homepage": "https://corner.squareup.com/",
+    "feed": null,
+    "listing": "https://corner.squareup.com/",
+    "article_pattern": "^https://corner\\.squareup\\.com/blog/[a-z0-9-]+/?$",
+    "enabled": false,
+    "notes": "Article body not in static HTML (JavaScript-rendered); only teasers extracted"
+  },
+  {
+    "id": "tinder-tech",
+    "name": "Tinder Tech Blog",
+    "category": "company",
+    "homepage": "https://tech.gotinder.com/",
+    "feed": null,
+    "listing": "https://tech.gotinder.com/",
+    "article_pattern": "^https://tech\\.gotinder\\.com/blog/[a-z0-9-]+/?$",
+    "enabled": false,
+    "notes": "Pages use a marketing template with no article body in static HTML"
+  },
+  {
+    "id": "zomato-engineering",
+    "name": "Zomato Engineering Blog",
+    "category": "company",
+    "homepage": "https://engineering.zomato.com/",
+    "feed": null,
+    "listing": "https://engineering.zomato.com/",
+    "article_pattern": "^https://engineering\\.zomato\\.com/blog/[a-z0-9-]+/?$",
+    "enabled": false,
+    "notes": "Article body not in static HTML (JavaScript-rendered); only related-post lists extracted"
+  },
+  {
+    "id": "zoom-developer-blog",
+    "name": "Zoom Developer Blog",
+    "category": "company",
+    "homepage": "https://developers.zoom.us/blog/",
+    "feed": null,
+    "listing": "https://developers.zoom.us/blog/",
+    "article_pattern": "^https://developers\\.zoom\\.us/blog/[a-z0-9-]+/?$",
+    "enabled": true
+  },
+  {
+    "id": "twitch-engineering",
+    "name": "Twitch Engineering Blog",
+    "category": "company",
+    "homepage": "https://blog.twitch.tv/en/tags/engineering/",
+    "feed": null,
+    "listing": "https://blog.twitch.tv/en/tags/engineering/",
+    "article_pattern": "^https://blog\\.twitch\\.tv/en/\\d{4}/\\d{2}/\\d{2}/[a-z0-9-]+/?$",
+    "enabled": true
+  },
+  {
+    "id": "data-engineering-papers",
+    "name": "Data Engineering Research Papers",
+    "category": "paper",
+    "homepage": "https://research.google.com/archive/mapreduce-osdi04.pdf",
+    "feed": null,
+    "listing": null,
+    "article_pattern": null,
+    "enabled": true,
+    "papers": [
+      {
+        "title": "MapReduce: Simplified Data Processing on Large Clusters",
+        "year": "2004",
+        "url": "https://research.google.com/archive/mapreduce-osdi04.pdf"
+      },
+      {
+        "title": "The Google File System",
+        "year": "2003",
+        "url": "https://research.google.com/archive/gfs-sosp2003.pdf"
+      },
+      {
+        "title": "Bigtable: A Distributed Storage System for Structured Data",
+        "year": "2006",
+        "url": "https://research.google.com/archive/bigtable-osdi06.pdf"
+      },
+      {
+        "title": "Dremel: Interactive Analysis of Web-Scale Datasets",
+        "year": "2010",
+        "url": "https://research.google.com/pubs/archive/36632.pdf"
+      },
+      {
+        "title": "Spanner: Google's Globally-Distributed Database",
+        "year": "2012",
+        "url": "https://research.google.com/archive/spanner-osdi2012.pdf"
+      },
+      {
+        "title": "Resilient Distributed Datasets: A Fault-Tolerant Abstraction for In-Memory Cluster Computing",
+        "year": "2012",
+        "url": "https://www.usenix.org/system/files/conference/nsdi12/nsdi12-final138.pdf"
+      },
+      {
+        "title": "Kafka: a Distributed Messaging System for Log Processing",
+        "year": "2011",
+        "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2017/09/Kafka.pdf"
+      },
+      {
+        "title": "The Dataflow Model: A Practical Approach to Balancing Correctness, Latency, and Cost",
+        "year": "2015",
+        "url": "https://research.google.com/pubs/archive/43864.pdf"
+      },
+      {
+        "title": "Lakehouse: A New Generation of Open Platforms that Unify Data Warehousing and Advanced Analytics",
+        "year": "2021",
+        "url": "https://www.cidrdb.org/cidr2021/papers/cidr2021_paper17.pdf"
+      },
+      {
+        "title": "Delta Lake: High-Performance ACID Table Storage over Cloud Object Stores",
+        "year": "2020",
+        "url": "https://www.vldb.org/pvldb/vol13/p3411-armbrust.pdf"
+      },
+      {
+        "title": "Spark SQL: Relational Data Processing in Spark",
+        "year": "2015",
+        "url": "https://people.csail.mit.edu/matei/papers/2015/sigmod_spark_sql.pdf"
+      },
+      {
+        "title": "C-Store: A Column-oriented DBMS",
+        "year": "2005",
+        "url": "http://www.vldb.org/conf/2005/papers/p553-stonebraker.pdf"
+      },
+      {
+        "title": "Pregel: A System for Large-Scale Graph Processing",
+        "year": "2010",
+        "url": "https://kowshik.github.io/JPregel/pregel_paper.pdf"
+      }
+    ]
+  },
+  {
+    "id": "data-science-papers",
+    "name": "Data Science Research Papers",
+    "category": "paper",
+    "homepage": "https://www.stat.berkeley.edu/~breiman/randomforest2001.pdf",
+    "feed": null,
+    "listing": null,
+    "article_pattern": null,
+    "enabled": true,
+    "papers": [
+      {
+        "title": "Random Forests",
+        "year": "2001",
+        "url": "https://www.stat.berkeley.edu/~breiman/randomforest2001.pdf"
+      },
+      {
+        "title": "XGBoost: A Scalable Tree Boosting System",
+        "year": "2016",
+        "url": "https://arxiv.org/pdf/1603.02754"
+      },
+      {
+        "title": "LightGBM: A Highly Efficient Gradient Boosting Decision Tree",
+        "year": "2017",
+        "url": "https://papers.nips.cc/paper_files/paper/2017/file/6449f44a102fde848669bdd9eb6b76fa-Paper.pdf"
+      },
+      {
+        "title": "Adam: A Method for Stochastic Optimization",
+        "year": "2014",
+        "url": "https://arxiv.org/pdf/1412.6980"
+      },
+      {
+        "title": "Attention Is All You Need",
+        "year": "2017",
+        "url": "https://arxiv.org/pdf/1706.03762"
+      },
+      {
+        "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+        "year": "2018",
+        "url": "https://arxiv.org/pdf/1810.04805"
+      },
+      {
+        "title": "Efficient Estimation of Word Representations in Vector Space",
+        "year": "2013",
+        "url": "https://arxiv.org/pdf/1301.3781"
+      },
+      {
+        "title": "Dropout: A Simple Way to Prevent Neural Networks from Overfitting",
+        "year": "2014",
+        "url": "https://jmlr.org/papers/volume15/srivastava14a/srivastava14a.pdf"
+      },
+      {
+        "title": "Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift",
+        "year": "2015",
+        "url": "https://arxiv.org/pdf/1502.03167"
+      },
+      {
+        "title": "Deep Residual Learning for Image Recognition",
+        "year": "2015",
+        "url": "https://arxiv.org/pdf/1512.03385"
+      },
+      {
+        "title": "Generative Adversarial Networks",
+        "year": "2014",
+        "url": "https://arxiv.org/pdf/1406.2661"
+      },
+      {
+        "title": "Scikit-learn: Machine Learning in Python",
+        "year": "2011",
+        "url": "https://arxiv.org/pdf/1201.0490"
+      },
+      {
+        "title": "Reconciling modern machine-learning practice and the classical bias-variance trade-off",
+        "year": "2019",
+        "url": "https://arxiv.org/pdf/1812.11118"
+      },
+      {
+        "title": "Latent Dirichlet Allocation",
+        "year": "2003",
+        "url": "https://jmlr.org/papers/volume3/blei03a/blei03a.pdf"
+      },
+      {
+        "title": "Auto-Encoding Variational Bayes",
+        "year": "2013",
+        "url": "https://arxiv.org/pdf/1312.6114"
+      },
+      {
+        "title": "Hidden Technical Debt in Machine Learning Systems",
+        "year": "2015",
+        "url": "https://papers.nips.cc/paper/5656-hidden-technical-debt-in-machine-learning-systems.pdf"
+      },
+      {
+        "title": "Visualizing Data using t-SNE",
+        "year": "2008",
+        "url": "https://jmlr.org/papers/volume9/vandermaaten08a/vandermaaten08a.pdf"
+      }
+    ]
+  },
+  {
+    "id": "distributed-systems-papers",
+    "name": "Distributed Systems & Data Papers",
+    "category": "paper",
+    "homepage": "https://www.usenix.org/legacy/event/hotcloud10/tech/full_papers/Zaharia.pdf",
+    "feed": null,
+    "listing": null,
+    "article_pattern": null,
+    "enabled": true,
+    "papers": [
+      {
+        "title": "Spark: Cluster Computing with Working Sets",
+        "year": "2010",
+        "url": "https://www.usenix.org/legacy/event/hotcloud10/tech/full_papers/Zaharia.pdf"
+      },
+      {
+        "title": "Making reliable distributed systems in the presence of software errors",
+        "year": "2003",
+        "url": "https://erlang.org/download/armstrong_thesis_2003.pdf"
+      },
+      {
+        "title": "Delta State Replicated Data Types",
+        "year": "2016",
+        "url": "https://arxiv.org/pdf/1603.01529"
+      },
+      {
+        "title": "Time, Clocks, and the Ordering of Events in a Distributed System",
+        "year": "1978",
+        "url": "https://www.microsoft.com/en-us/research/uploads/prod/2016/12/Time-Clocks-and-the-Ordering-of-Events-in-a-Distributed-System.pdf"
+      },
+      {
+        "title": "Dynamo: Amazon's Highly Available Key-value Store",
+        "year": "2007",
+        "url": "https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf"
+      },
+      {
+        "title": "Linearizability: A Correctness Condition for Concurrent Objects",
+        "year": "1990",
+        "url": "https://cs.brown.edu/~mph/HerlihyW90/p463-herlihy.pdf"
+      },
+      {
+        "title": "Space/Time Trade-offs in Hash Coding with Allowable Errors",
+        "year": "1970",
+        "url": "https://www.cs.princeton.edu/courses/archive/spr05/cos598E/bib/p422-bloom.pdf"
+      },
+      {
+        "title": "Naiad: A Timely Dataflow System",
+        "year": "2013",
+        "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2013/11/naiad_sosp2013.pdf"
+      }
+    ]
+  }
+]
