@@ -1,12 +1,42 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Search, ExternalLink, ArrowRight } from 'lucide-react'
+import { Search, ExternalLink, ArrowRight, LayoutGrid, List } from 'lucide-react'
 import { useArticleIndex, formatDate } from '../lib/articles'
+
+const VIEWS = [
+  { id: 'cards', label: 'Cards', Icon: LayoutGrid },
+  { id: 'list', label: 'List', Icon: List },
+]
+
+function ArticleRows({ items }) {
+  return (
+    <div className="card-dark divide-y divide-border overflow-hidden">
+      {items.map(a => (
+        <div key={a.slug} className="flex items-center gap-4 px-4 py-3 text-sm">
+          <span className="hidden w-24 shrink-0 text-muted sm:block">{formatDate(a.published)}</span>
+          <span className="badge-accent hidden shrink-0 md:inline-block">{a.source}</span>
+          <Link to={`/article/${a.slug}`} className="min-w-0 flex-1 truncate font-medium text-foreground no-underline hover:underline">
+            {a.title}
+          </Link>
+          <a href={a.url} target="_blank" rel="noopener noreferrer" aria-label="Open original" className="shrink-0 text-secondary no-underline hover:text-foreground">
+            <ExternalLink className="h-3.5 w-3.5" />
+          </a>
+        </div>
+      ))}
+    </div>
+  )
+}
 
 function ArticleList() {
   const { articles, error } = useArticleIndex()
   const [query, setQuery] = useState('')
   const [source, setSource] = useState('all')
+  const [view, setView] = useState(() => (typeof localStorage !== 'undefined' && localStorage.getItem('articleView')) || 'cards')
+
+  function changeView(id) {
+    setView(id)
+    localStorage.setItem('articleView', id)
+  }
 
   const sources = useMemo(() => {
     const counts = {}
@@ -63,10 +93,28 @@ function ArticleList() {
         </div>
       </section>
 
-      <p className="text-sm text-muted">Showing {filtered.length} of {articles.length}</p>
+      <div className="flex items-center justify-between gap-4">
+        <p className="text-sm text-muted">Showing {filtered.length} of {articles.length}</p>
+        <div className="inline-flex overflow-hidden rounded-md border border-border">
+          {VIEWS.map(({ id, label, Icon }) => (
+            <button
+              key={id}
+              onClick={() => changeView(id)}
+              aria-pressed={view === id}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-sm transition-colors ${
+                view === id ? 'bg-foreground text-background' : 'bg-background text-foreground hover:bg-secondary'
+              }`}
+            >
+              <Icon className="h-4 w-4" /> {label}
+            </button>
+          ))}
+        </div>
+      </div>
 
       {filtered.length === 0 ? (
         <div className="card-dark p-10 text-center text-secondary">No articles match your search.</div>
+      ) : view === 'list' ? (
+        <ArticleRows items={filtered} />
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
           {filtered.map(a => (
