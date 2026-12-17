@@ -12,17 +12,28 @@ export function loadIndex() {
       if (!res.ok) throw new Error(`Could not load the article index (HTTP ${res.status})`)
       return res.json()
     })
-    .then(data => data.articles)
   return indexPromise
 }
 
+let graphPromise
+
+// Link graph built by scripts/build-content.mjs: { nodes: [{ id, title, ... }], edges: [{ source, target, weight }] }
+export function loadGraph() {
+  graphPromise ??= fetch(`${CONTENT}/graph.json`)
+    .then(res => {
+      if (!res.ok) throw new Error(`Could not load the link graph (HTTP ${res.status})`)
+      return res.json()
+    })
+  return graphPromise
+}
+
 export function useArticleIndex() {
-  const [state, setState] = useState({ articles: null, error: '' })
+  const [state, setState] = useState({ articles: null, topics: [], error: '' })
   useEffect(() => {
     let alive = true
     loadIndex()
-      .then(articles => alive && setState({ articles, error: '' }))
-      .catch(err => alive && setState({ articles: null, error: err.message }))
+      .then(data => alive && setState({ articles: data.articles, topics: data.topics || [], error: '' }))
+      .catch(err => alive && setState({ articles: null, topics: [], error: err.message }))
     return () => { alive = false }
   }, [])
   return state

@@ -30,8 +30,6 @@ How we used generative AI to build our year-in-review campaign
 
 ---
 
-- 
-
 [Divya Patel⁠(opens in a new tab or window)](https://www.linkedin.com/in/divyapat1/)Feb 24, 2025
 
 ---

@@ -30,8 +30,6 @@ How we taught Canva's queue workers to slow down when dependencies fail, then sp
 
 ---
 
-- 
-
 [Mikalai Barysau⁠(opens in a new tab or window)](https://www.linkedin.com/in/mikalai-barysau/)Sep 17, 2026
 
 ---

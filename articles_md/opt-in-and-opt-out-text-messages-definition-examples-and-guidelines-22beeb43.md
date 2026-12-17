@@ -110,7 +110,6 @@ Need ready-to-use copy for your website sign-up forms, compliance disclaimers, o
 - Double opt-in confirmation SMS: "[Brand Name]: Thanks for signing up! Reply YES to confirm you want to receive exclusive offers and updates via text. Msg & data rates may apply. Reply STOP to opt out."
 - "Text STOP to opt out" message footer (for promotional campaigns): "[Brand Name]: Flash sale! Take 20% off your order today with code SAVE20: [Link]. Text STOP to opt out / unsubscribe."
 - Opt-out confirmation SMS (after user replies STOP): "[Brand Name]: You have been unsubscribed and will no longer receive marketing text messages from us. Reply START at any time to resubscribe, or HELP for support."
-- 
 
 ## SMS opt-in message examples
 

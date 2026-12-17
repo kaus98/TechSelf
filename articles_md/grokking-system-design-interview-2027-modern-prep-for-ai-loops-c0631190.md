@@ -55,25 +55,7 @@ Fahim ul Haq is the co-founder and CEO of Educative, a hands-on learning platfor
 
 Join 3.1 million developers at
 
-- 
-- 
-- 
-- 
-- 
-- 
-- 
-- 
-
 Join 3.1 million developers at
-
-- 
-- 
-- 
-- 
-- 
-- 
-- 
-- 
 
 ## What you'll learn
 

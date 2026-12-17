@@ -35,6 +35,9 @@ SITE_RULES = {
         "tags": ".ts-tags-section .ts-tag",
         "remove": [".c-article__author", ".ts-tags-section", ".ts-post-pagination", ".ts-post-unfurl", ".hiring"],
     },
+    "google-cloud-architecture": {
+        "remove": ["[track-metadata-module]", "article > section", "section.DA9Qj"],
+    },
 }
 
 
@@ -54,7 +57,10 @@ def inline_tag(t, base):
         return "  \n"
     if t.name == "img":
         src = t.get("src") or t.get("data-src")
-        return f"![{t.get('alt', '').strip()}]({urljoin(base, src)})" if src else ""
+        alt = t.get("alt", "").strip()
+        if alt.startswith(("http://", "https://")):
+            alt = ""
+        return f"![{alt}]({urljoin(base, src)})" if src else ""
     if t.name == "code":
         return f"`{t.get_text()}`"
     inner = inline_text(t, base)
@@ -71,13 +77,17 @@ def inline_tag(t, base):
 
 
 def list_md(node, base, ordered, depth=0):
-    lines = []
-    for i, li in enumerate(node.find_all("li", recursive=False), 1):
+    lines, n = [], 0
+    for li in node.find_all("li", recursive=False):
         text = "".join(inline_text(c, base) if isinstance(c, Tag) and c.name not in ("ul", "ol")
                        else (re.sub(r"\s+", " ", str(c)) if isinstance(c, NavigableString) else "")
                        for c in li.children).strip()
-        lines.append("  " * depth + (f"{i}. " if ordered else "- ") + text)
-        for sub in li.find_all(["ul", "ol"], recursive=False):
+        subs = li.find_all(["ul", "ol"], recursive=False)
+        if not text and not subs:
+            continue
+        n += 1
+        lines.append("  " * depth + (f"{n}. " if ordered else "- ") + text)
+        for sub in subs:
             lines.append(list_md(sub, base, sub.name == "ol", depth + 1))
     return "\n".join(lines)
 
@@ -93,6 +103,16 @@ def table_md(node, base):
                      + ["| " + " | ".join(r) + " |" for r in rows[1:]])
 
 
+SHELL_CMD = re.compile(r"^\s*(\$\s*)?(agents-cli|uvx?|pip3?|gcloud|gsutil|export|curl|npm|npx|git|docker|kubectl|terraform|cd|python3?)\b", re.M)
+PYTHON_CODE = re.compile(r"^\s*(import |from \S+ import |def |async def |class |@)", re.M)
+
+
+def code_lang(code):
+    if SHELL_CMD.search(code):
+        return "bash"
+    return "python" if PYTHON_CODE.search(code) else ""
+
+
 def blocks(node, base):
     chunks = []
     for child in node.children:
@@ -100,10 +120,14 @@ def blocks(node, base):
             continue
         if isinstance(child, NavigableString):
             text = re.sub(r"\s+", " ", str(child)).strip()
-            if text:
+            if text and text != "Loading...":
                 chunks.append(text)
             continue
-        if not isinstance(child, Tag) or child.name in SKIP:
+        if child.get("data-text-to-copy"):
+            code = child["data-text-to-copy"].rstrip()
+            chunks.append(f"```{code_lang(code)}\n{code}\n```")
+            continue
+        if not isinstance(child, Tag) or child.name in SKIP or child.get("data-loadingmessage"):
             continue
         n = child.name
         if n in HEADINGS:

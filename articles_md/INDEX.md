@@ -2,6 +2,93 @@
 
 | Date | Source | Title |
 |---|---|---|
+| 2026-12-17 | Google Cloud Developers & Practitioners Blog | [Which ADK runtime control to choose and when](which-adk-runtime-control-to-choose-and-when-328963dd.md) |
+| 2026-12-17 | Google Cloud Developers & Practitioners Blog | [Connect agents to any Oracle database with ADK, MCP, and A2UI](connect-agents-to-any-oracle-database-with-adk-mcp-and-a2ui-d4fd9bc4.md) |
+| 2026-12-17 | Google Cloud Developers & Practitioners Blog | [Run Swarm and Orchestrator in Antigravity as a team](run-swarm-and-orchestrator-in-antigravity-as-a-team-c5fc6c89.md) |
+|  | Discord Engineering | [Using React Native: One Year Later](using-react-native-one-year-later-a4b990dc.md) |
+|  | Discord Engineering | [We Care About Your Voice (Engineering Special)](we-care-about-your-voice-engineering-special-3ab8eab6.md) |
+|  | Discord Engineering | [How Discord handles push request bursts of over a million per minute with Elixir’s GenStage](how-discord-handles-push-request-bursts-of-over-a-million-per-minute-with-elixir-86065dfd.md) |
+|  | Discord Engineering | [How Discord Stores Billions of Messages](how-discord-stores-billions-of-messages-50f9aa33.md) |
+|  | Discord Engineering | [How Discord Indexes Billions of Messages](how-discord-indexes-billions-of-messages-ce05326f.md) |
+|  | Discord Engineering | [How Discord Scaled Elixir to 5,000,000 Concurrent Users](how-discord-scaled-elixir-to-5-000-000-concurrent-users-960e481f.md) |
+|  | Discord Engineering | [Parent’s Guide to Discord](parent-s-guide-to-discord-87d46379.md) |
+|  | Discord Engineering | [Lessons from migrating a large codebase to React 16](lessons-from-migrating-a-large-codebase-to-react-16-eca0cd6f.md) |
+|  | Discord Engineering | [How Discord Resizes 150 Million Images Every Day with Go and C++](how-discord-resizes-150-million-images-every-day-with-go-and-c-7677035d.md) |
+|  | Discord Engineering | [Why Reactiflux, Vue Land, Yarn, and other open source communities use Discord](why-reactiflux-vue-land-yarn-and-other-open-source-communities-use-discord-4ccd39cf.md) |
+|  | Discord Engineering | [How Discord Renders Rich Messages on the Android App](how-discord-renders-rich-messages-on-the-android-app-848ca029.md) |
+|  | Discord Engineering | [Why Discord is Sticking with React Native](why-discord-is-sticking-with-react-native-56e4cda5.md) |
+|  | Discord Engineering | [How Discord Maintains Performance While Adding Features](how-discord-maintains-performance-while-adding-features-faeabefe.md) |
+|  | Discord Engineering | [How Discord Handles Two and Half Million Concurrent Voice Users using WebRTC](how-discord-handles-two-and-half-million-concurrent-voice-users-using-webrtc-693ea9ad.md) |
+|  | Discord Engineering | [Redesigning the Discord Overlay](redesigning-the-discord-overlay-4bd65435.md) |
+|  | Discord Engineering | [Using Rust to Scale Elixir for 11 Million Concurrent Users](using-rust-to-scale-elixir-for-11-million-concurrent-users-f4ba9207.md) |
+|  | Discord Engineering | [Investigating Discord’s React Memory Leak](investigating-discord-s-react-memory-leak-643fa751.md) |
+|  | Discord Engineering | [Light Theme, Redeemed](light-theme-redeemed-c087cbd4.md) |
+|  | Discord Engineering | [How Discord achieves native iOS performance with React Native](how-discord-achieves-native-ios-performance-with-react-native-824b5962.md) |
+|  | Discord Engineering | [Why Discord is switching from Go to Rust](why-discord-is-switching-from-go-to-rust-30331385.md) |
+|  | Discord Engineering | [How Discord Made Android In-App Navigation Easier](how-discord-made-android-in-app-navigation-easier-d13fd34a.md) |
+|  | Discord Engineering | [How Discord Implemented App-Wide Keyboard Navigation](how-discord-implemented-app-wide-keyboard-navigation-f3a2e40c.md) |
+|  | Discord Engineering | [Building open-source design tools to improve Discord’s design workflow](building-open-source-design-tools-to-improve-discord-s-design-workflow-0595e862.md) |
+|  | Discord Engineering | [How Discord Creates Insights from Trillions of Data Points](how-discord-creates-insights-from-trillions-of-data-points-bf42bc9d.md) |
+|  | Discord Engineering | [Why and How Discord Uses Patch to Test Elixir](why-and-how-discord-uses-patch-to-test-elixir-5bd61c8c.md) |
+|  | Discord Engineering | [How Data Science Informs Strategy & Innovation at Discord](how-data-science-informs-strategy-innovation-at-discord-650f6128.md) |
+|  | Discord Engineering | [Using Machine Learning to Build a Delightful Notification Experience](using-machine-learning-to-build-a-delightful-notification-experience-a6feddaf.md) |
+|  | Discord Engineering | [How Discord Supercharges Network Disks for Extreme Low Latency](how-discord-supercharges-network-disks-for-extreme-low-latency-99071d3c.md) |
+|  | Discord Engineering | [Attention Discord Developers: The App Directory is Here!](attention-discord-developers-the-app-directory-is-here-d9904173.md) |
+|  | Discord Engineering | [How Discord Stores Trillions of Messages](how-discord-stores-trillions-of-messages-5ddc196b.md) |
+|  | Discord Engineering | [Join us at GDC 2023, both IRL and on Discord!](join-us-at-gdc-2023-both-irl-and-on-discord-4d392efe.md) |
+|  | Discord Engineering | [Developers, Supercharge Your Moderation with AutoMod](developers-supercharge-your-moderation-with-automod-041ee55b.md) |
+|  | Discord Engineering | [How Discord Rolled Out Yubikeys for All Employees](how-discord-rolled-out-yubikeys-for-all-employees-ebdac850.md) |
+|  | Discord Engineering | [Encryption for Voice and Video on Discord](encryption-for-voice-and-video-on-discord-77bee5eb.md) |
+|  | Discord Engineering | [Developers on Discord: Enjoy Premium App Subscriptions and more!](developers-on-discord-enjoy-premium-app-subscriptions-and-more-776f9229.md) |
+|  | Discord Engineering | [Maxjourney: Pushing Discord’s Limits with a Million+ Online Users in a Single Server](maxjourney-pushing-discord-s-limits-with-a-million-online-users-in-a-single-serv-60d00a69.md) |
+|  | Discord Engineering | [Congrats to the Discord App Pitches 2023 Finalists!](congrats-to-the-discord-app-pitches-2023-finalists-cdb424e9.md) |
+|  | Discord Engineering | [25% or 6 to 4: The 11/6/23 Authentication Outage](25-or-6-to-4-the-11-6-23-authentication-outage-4fe9ad75.md) |
+|  | Discord Engineering | [The DDevs Server Celebrates 250k Members!](the-ddevs-server-celebrates-250k-members-7468b5cc.md) |
+|  | Discord Engineering | [pytest daemon: 10X Local Test Iteration Speed](pytest-daemon-10x-local-test-iteration-speed-c320de2d.md) |
+|  | Discord Engineering | [How Discord Modernized MFA with WebAuthn](how-discord-modernized-mfa-with-webauthn-c75e4c83.md) |
+|  | Discord Engineering | [Discord Developers, Here’s to 2023 and What’s to Come!](discord-developers-here-s-to-2023-and-what-s-to-come-8beee8d7.md) |
+|  | Discord Engineering | [How Discord Moved Engineering to Cloud Development Environments](how-discord-moved-engineering-to-cloud-development-environments-3fcab640.md) |
+|  | Discord Engineering | [How It All Goes Live: An Overview of Discord’s Streaming Technology](how-it-all-goes-live-an-overview-of-discord-s-streaming-technology-6fe8bd62.md) |
+|  | Discord Engineering | [Headed to GDC 2024? Check Out the Latest News for Discord Game Devs](headed-to-gdc-2024-check-out-the-latest-news-for-discord-game-devs-27133e27.md) |
+|  | Discord Engineering | [It’s time to Pitch Your Discord Apps!!](it-s-time-to-pitch-your-discord-apps-abb84177.md) |
+|  | Discord Engineering | [Access: A New Portal for Managing Internal Authorization](access-a-new-portal-for-managing-internal-authorization-10b5ba86.md) |
+|  | Discord Engineering | [Developing Rapidly with Generative AI](developing-rapidly-with-generative-ai-5f4737db.md) |
+|  | Discord Engineering | [From Blocky to Brilliant: Improving Video Quality on Discord Go Live on AMD GPUs](from-blocky-to-brilliant-improving-video-quality-on-discord-go-live-on-amd-gpus-251c7c9d.md) |
+|  | Discord Engineering | [How Discord Uses Open-Source Tools for Scalable Data Orchestration & Transformation](how-discord-uses-open-source-tools-for-scalable-data-orchestration-transformatio-5aaf5913.md) |
+|  | Discord Engineering | [Presenting Your App Pitches 2024 Winners!](presenting-your-app-pitches-2024-winners-b1809316.md) |
+|  | Discord Engineering | [Meet DAVE: Discord’s New End-to-End Encryption for Audio & Video](meet-dave-discord-s-new-end-to-end-encryption-for-audio-video-5c6e102d.md) |
+|  | Discord Engineering | [Learning From Structure: Discord’s Entity-Relationship Embeddings](learning-from-structure-discord-s-entity-relationship-embeddings-3033c8f3.md) |
+|  | Discord Engineering | [How Discord Reduced Websocket Traffic by 40%](how-discord-reduced-websocket-traffic-by-40-fe552b15.md) |
+|  | Discord Engineering | [Come Build Where the World Plays](come-build-where-the-world-plays-041d838a.md) |
+|  | Discord Engineering | [Measuring Product Impact Without A/B Testing: How Discord Used the Synthetic Control Method for Voice Messages](measuring-product-impact-without-a-b-testing-how-discord-used-the-synthetic-cont-594d3a1c.md) |
+|  | Zoom Developer Blog | [Intelligence is table stakes. Context is the differentiator. - Zoom Developer Blog](intelligence-is-table-stakes-context-is-the-differentiator-zoom-developer-blog-6b002df2.md) |
+|  | Discord Engineering | [How Discord Seamlessly Upgraded Millions of Users to 64-Bit Architecture](how-discord-seamlessly-upgraded-millions-of-users-to-64-bit-architecture-9725e2f0.md) |
+| 2026-12-16 | Google Cloud Developers & Practitioners Blog | [Run LangGraph, Claude Agent SDK agents with Agents CLI](run-langgraph-claude-agent-sdk-agents-with-agents-cli-253a7797.md) |
+| 2026-12-16 | InfoQ | [Building Privacy-Aware MCP Servers: An Engineering Runbook](building-privacy-aware-mcp-servers-an-engineering-runbook-9b814998.md) |
+| 2026-12-16 | Databricks Engineering | [Building Databricks’ cross-cloud billing and rating engine](building-databricks-cross-cloud-billing-and-rating-engine-a1d4fd85.md) |
+| 2026-12-16 | InfoQ | [Jaeger Previews AI-Assisted Troubleshooting for OpenTelemetry Traces](jaeger-previews-ai-assisted-troubleshooting-for-opentelemetry-traces-00a11bdf.md) |
+| 2026-12-16 | InfoQ | [Venkat Subramaniam on Accountability And Why Paradigms Still Matter Even When the AI Writes the Code](venkat-subramaniam-on-accountability-and-why-paradigms-still-matter-even-when-th-fde11301.md) |
+| 2026-12-16 | InfoQ | [AWS Assurance Automates Audit Evidence Across Accounts and AI Agents](aws-assurance-automates-audit-evidence-across-accounts-and-ai-agents-0ba5ddb2.md) |
+| 2026-12-16 | InfoQ | [Scaling Git for Agents: Inside Cloudflare’s 40 Million Repository Architecture](scaling-git-for-agents-inside-cloudflare-s-40-million-repository-architecture-4e079ecc.md) |
+| 2026-12-16 | GitHub Blog (Engineering) | [How to use evals to make GitHub Copilot more effective](how-to-use-evals-to-make-github-copilot-more-effective-f3c82345.md) |
+| 2026-12-16 | Cloudflare Blog | [A year in milliseconds: 2026 Radar Year in Review](a-year-in-milliseconds-2026-radar-year-in-review-df3fca81.md) |
+| 2026-12-16 | ByteByteGo (System Design Newsletter) | [How Uber Evaluates A Million Agentic Skill Calls Every Month](how-uber-evaluates-a-million-agentic-skill-calls-every-month-74f8784d.md) |
+| 2026-12-16 | The Pragmatic Engineer | [Building AI agents with Angie Jones](building-ai-agents-with-angie-jones-536cad47.md) |
+| 2026-12-16 | InfoQ | [Pixel: A React Toolkit for Pixel-Perfect Graphical Apps That Run Inside the Terminal](pixel-a-react-toolkit-for-pixel-perfect-graphical-apps-that-run-inside-the-termi-785b4c2c.md) |
+| 2026-12-16 | Databricks Engineering | [Introducing Unity Ontology: the open, governed context layer for enterprise AI](introducing-unity-ontology-the-open-governed-context-layer-for-enterprise-ai-c9b84ed4.md) |
+| 2026-12-16 | Lyft Engineering | [The Long Way Back to Industry](the-long-way-back-to-industry-c8ba069a.md) |
+| 2026-12-16 | Cisco Blogs | [Cisco earns 31 TrustRadius 2027 Buyer's Choice Awards](cisco-earns-31-trustradius-2027-buyer-s-choice-awards-1e39b3b6.md) |
+| 2026-12-16 | Auth0 Blog | [Auth0 adds PAR and JWE ID Token Support to Enterprise Connections](auth0-adds-par-and-jwe-id-token-support-to-enterprise-connections-2d811c15.md) |
+| 2026-12-16 | Postman Blog | [Test your MCP server's skills with the Postman CLI](test-your-mcp-server-s-skills-with-the-postman-cli-e8f9b9d0.md) |
+| 2026-12-16 | Uber Engineering | [Engineering](engineering-9a88d663.md) |
+| 2026-12-16 | Cloudflare Blog | [You can't leak an OIDC token your Worker never sees: OIDC bindings for Workers](you-can-t-leak-an-oidc-token-your-worker-never-sees-oidc-bindings-for-workers-47a3318b.md) |
+| 2026-12-16 | InfoQ | [Github Introduces Agent Host Protocol for Cross-Device AI Agent Sessions](github-introduces-agent-host-protocol-for-cross-device-ai-agent-sessions-8a822caa.md) |
+| 2026-12-16 | Databricks Engineering | [Introducing Ontology Manager: The control plane for your enterprise ontology](introducing-ontology-manager-the-control-plane-for-your-enterprise-ontology-18bdce8a.md) |
+| 2026-12-16 | Cisco Blogs | [Encrypted Visibility: How the Endpoint Taught the Firewall to Name Processes](encrypted-visibility-how-the-endpoint-taught-the-firewall-to-name-processes-b89a4f8d.md) |
+| 2026-12-16 | Cloudflare Blog | [So much crawling goes to waste. We looked at how to make it smarter.](so-much-crawling-goes-to-waste-we-looked-at-how-to-make-it-smarter-b9bacbd0.md) |
+| 2026-12-16 | InfoQ | [Reliable Retrieval for Production AI Systems](reliable-retrieval-for-production-ai-systems-08414c85.md) |
+| 2026-12-16 | Cisco Blogs | [A Quantum-Safe Foundation for Storage Networking: Cisco MDS Modular Platforms and 64G Fabric Switches](a-quantum-safe-foundation-for-storage-networking-cisco-mds-modular-platforms-and-8a9d39ba.md) |
+| 2026-12-16 | Cisco Blogs | [RTP Revealed: The Insider's Guide to Cisco RTP](rtp-revealed-the-insider-s-guide-to-cisco-rtp-e9994556.md) |
 |  | Discord Engineering | [Supercharging Discord Mobile: Our Journey to a Faster App](supercharging-discord-mobile-our-journey-to-a-faster-app-5f30a2f2.md) |
 |  | Zoom Developer Blog | [Zoom Scribe API: introducing Live mode - Zoom Developer Blog](zoom-scribe-api-introducing-live-mode-zoom-developer-blog-cfa80b23.md) |
 |  | Discord Engineering | [Modern Image Formats at Discord: Supporting WebP and AVIF](modern-image-formats-at-discord-supporting-webp-and-avif-3a4faa01.md) |
@@ -39,6 +126,28 @@
 | 2026-12-15 | Stack Overflow Engineering | [Data is a civil liberties issue - Stack Overflow](data-is-a-civil-liberties-issue-stack-overflow-49b0e70c.md) |
 | 2026-12-15 | InfoQ | [Building a Mobile Testing Automation Framework with Maestro and MCP](building-a-mobile-testing-automation-framework-with-maestro-and-mcp-1fb0de1f.md) |
 | 2026-12-15 | InfoQ | [Azure DevOps Integration Arrives in the GitHub Copilot App](azure-devops-integration-arrives-in-the-github-copilot-app-1f915954.md) |
+| 2026-12-15 | Netflix TechBlog | [Isolating, observing and controlling AI agents](isolating-observing-and-controlling-ai-agents-c97cc05a.md) |
+| 2026-12-15 | GitHub Blog (Engineering) | [How GitHub Copilot Fusion can save energy on coding agent tasks](how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks-1f050099.md) |
+| 2026-12-15 | Google Research Blog | [Google Research 2026: Asking bold questions, accelerating breakthroughs](google-research-2026-asking-bold-questions-accelerating-breakthroughs-c4779907.md) |
+| 2026-12-15 | ByteByteGo (System Design Newsletter) | [Inside Microsoft’s AI Agent Platform](inside-microsoft-s-ai-agent-platform-601dff1d.md) |
+| 2026-12-15 | The Pragmatic Engineer | [One dev, a new language, three months: the story of Exact](one-dev-a-new-language-three-months-the-story-of-exact-2ec4fe86.md) |
+| 2026-12-15 | Martin Fowler | [Fragments: December 15](fragments-december-15-bedfa820.md) |
+| 2026-12-15 | Cisco Blogs | [How a Shared Platform Is Changing the Way Cisco Reaches Regulated Markets](how-a-shared-platform-is-changing-the-way-cisco-reaches-regulated-markets-f5b29203.md) |
+| 2026-12-15 | Auth0 Blog | [Device Authorization Grant vs. CIBA: Who Moves the Session?](device-authorization-grant-vs-ciba-who-moves-the-session-1dac85e6.md) |
+| 2026-12-15 | Elastic Blog | [Elastic Stack 9.5.8 released](elastic-stack-9-5-8-released-fc405f37.md) |
+| 2026-12-15 | Okta Developer Blog | [Future-Proof Your Apps Now for Post-Quantum Identity with OIDC](future-proof-your-apps-now-for-post-quantum-identity-with-oidc-b3441fa4.md) |
+| 2026-12-15 | Postman Blog | [Running Postman skills in agent workflows: from click to terminal](running-postman-skills-in-agent-workflows-from-click-to-terminal-8d5cc30f.md) |
+| 2026-12-15 | Cockroach Labs Blog | [Cockroach Aegis: A database specialist with your cluster's history within the modern observability stack](cockroach-aegis-a-database-specialist-with-your-cluster-s-history-within-the-mod-ff853bb6.md) |
+| 2026-12-15 | Netflix TechBlog | [How Netflix Sees Inside GenAI Requests](how-netflix-sees-inside-genai-requests-d6ee4c67.md) |
+| 2026-12-15 | Google Cloud Developers & Practitioners Blog | [From Lean to everyday QA: Formal methods for technical docs](from-lean-to-everyday-qa-formal-methods-for-technical-docs-d29d989d.md) |
+| 2026-12-15 | Databricks Engineering | [How EOS built an AI agent for field service](how-eos-built-an-ai-agent-for-field-service-82629037.md) |
+| 2026-12-15 | Cisco Blogs | [Building the Future of Agentic AI: Cisco’s Research Partnership in Alberta](building-the-future-of-agentic-ai-cisco-s-research-partnership-in-alberta-753e140a.md) |
+| 2026-12-15 | Databricks Engineering | [Building self-improving agents with Issue Detection powered by MLflow](building-self-improving-agents-with-issue-detection-powered-by-mlflow-f420e1f2.md) |
+| 2026-12-15 | Cisco Blogs | [Closed Loop: Localize, Analyze, Prevent - Security Loop Series, Part 5](closed-loop-localize-analyze-prevent-security-loop-series-part-5-9416779a.md) |
+| 2026-12-15 | Databricks Engineering | [Ask don’t wait: four ways organizations are putting Databricks Genie to work](ask-don-t-wait-four-ways-organizations-are-putting-databricks-genie-to-work-c5d560f1.md) |
+| 2026-12-15 | Cisco Blogs | [Fjords, Sagas and AI: AGNTCY at NDC AI 2026](fjords-sagas-and-ai-agntcy-at-ndc-ai-2026-5add9649.md) |
+| 2026-12-15 | Cisco Blogs | [Why Responsible AI Skills Matter in Every Career](why-responsible-ai-skills-matter-in-every-career-047615b8.md) |
+| 2026-12-15 | Google Cloud Developers & Practitioners Blog | [How to run governed BigQuery forecasting from Google Antigravity](how-to-run-governed-bigquery-forecasting-from-google-antigravity-69a698b4.md) |
 |  | Educative Blog | [Data Structures 101: How to build min and max heaps](data-structures-101-how-to-build-min-and-max-heaps-8f4bcd0f.md) |
 |  | Discord Engineering | [Bringing DAVE to All Discord Platforms](bringing-dave-to-all-discord-platforms-c2486d37.md) |
 |  | Educative Blog | [Docker Compose Tutorial: Advanced Docker made simple](docker-compose-tutorial-advanced-docker-made-simple-24fe9ae5.md) |
@@ -102,10 +211,13 @@
 | 2026-12-14 | InfoQ | [Java News Roundup: Yupiik BundleBee, ADK for Kotlin, Spring Tools, Azul Payara, JBang, Hibernate](java-news-roundup-yupiik-bundlebee-adk-for-kotlin-spring-tools-azul-payara-jbang-6bccbd6e.md) |
 | 2026-12-14 | InfoQ | [Netflix Previews ja, a Terminal Development Environment for Java Modules, Maven, and Gradle](netflix-previews-ja-a-terminal-development-environment-for-java-modules-maven-an-74d9f536.md) |
 | 2026-12-14 | InfoQ | [Lyft Extends Production Load Testing to Payment Services with Fake Provider](lyft-extends-production-load-testing-to-payment-services-with-fake-provider-ffdc3500.md) |
+| 2026-12-14 | Twilio Blog | [[Webinar] Beyond the Unknown Number](webinar-beyond-the-unknown-number-3fb47485.md) |
+| 2026-12-14 | Twilio Blog | [Hosting an AI Language Model Inside a 512MB Twilio Function](hosting-an-ai-language-model-inside-a-512mb-twilio-function-96f6287e.md) |
 | 2026-12-13 | ByteByteGo (System Design Newsletter) | [Free workshop: How to Evaluate an AI Agent (Muse)](free-workshop-how-to-evaluate-an-ai-agent-muse-77dded83.md) |
 | 2026-12-13 | InfoQ | [DuckLabs Extends DuckDB across Many Nodes with DuckDB Scales](ducklabs-extends-duckdb-across-many-nodes-with-duckdb-scales-c115b97e.md) |
 | 2026-12-13 | InfoQ | [Amazon CloudFront Saw a 4x Traffic Surge During GTA VI Launch](amazon-cloudfront-saw-a-4x-traffic-surge-during-gta-vi-launch-2507df40.md) |
 | 2026-12-13 | Databricks Engineering | [Placer.ai goes real-time with Databricks](placer-ai-goes-real-time-with-databricks-7828fec8.md) |
+| 2026-12-13 | Twilio Blog | [How to Build an RCS Business Messaging Campaign with Twilio in Python](how-to-build-an-rcs-business-messaging-campaign-with-twilio-in-python-d0d71097.md) |
 | 2026-12-12 | ByteByteGo (System Design Newsletter) | [EP236: 9 Popular MCP Servers Every Engineer Should Know](ep236-9-popular-mcp-servers-every-engineer-should-know-e7b97ece.md) |
 | 2026-12-12 | Google Cloud Developers & Practitioners Blog | [Designing Better Loops: How to Build Reliable Guardrails for Multi-Agent Coding](designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding-ffc79f93.md) |
 | 2026-12-12 | InfoQ | [Cloudsmith Launches AI Skills Registry for Agent Skills Governance](cloudsmith-launches-ai-skills-registry-for-agent-skills-governance-061facd2.md) |
@@ -316,6 +428,9 @@
 | 2026-11-24 | Stack Overflow Engineering | [A Reboot Is Still a Deployment - Stack Overflow](a-reboot-is-still-a-deployment-stack-overflow-e4d858a4.md) |
 | 2026-11-24 | Twilio Blog | [Opt-in and opt-out text messages: definition, examples, and guidelines](opt-in-and-opt-out-text-messages-definition-examples-and-guidelines-22beeb43.md) |
 | 2026-11-24 | Stack Overflow Engineering | [Agent swarms need more than a message board - Stack Overflow](agent-swarms-need-more-than-a-message-board-stack-overflow-c25d609d.md) |
+| 2026-11-24 | Twilio Blog | [How to Enable MMS Messaging & Fix Download Issues on Android](how-to-enable-mms-messaging-fix-download-issues-on-android-8a9afe9a.md) |
+| 2026-11-24 | Twilio Blog | [SMS marketing for beginners: What it is & how to get started](sms-marketing-for-beginners-what-it-is-how-to-get-started-2f0eb2e3.md) |
+| 2026-11-24 | Twilio Blog | [Using Conversation Relay for Graceful AI to Human Handoff](using-conversation-relay-for-graceful-ai-to-human-handoff-7dc33964.md) |
 | 2026-11-23 | Microsoft DevBlogs | [Do AI coding agents struggle with non-REST APIs? - Microsoft for Developers](do-ai-coding-agents-struggle-with-non-rest-apis-microsoft-for-developers-4c4dce52.md) |
 | 2026-11-23 | Grab Engineering | [Part 1: Simulation-first AI experimentation for ads at Grab](part-1-simulation-first-ai-experimentation-for-ads-at-grab-2954b5c8.md) |
 | 2026-11-23 | Grab Engineering | [Replaying merged changes: how we test whether a knowledge base makes coding agents better](replaying-merged-changes-how-we-test-whether-a-knowledge-base-makes-coding-agent-5f470444.md) |
@@ -331,6 +446,12 @@
 | 2026-11-23 | Elastic Blog | [Elastic Stack 9.4.10 released](elastic-stack-9-4-10-released-0deba86c.md) |
 | 2026-11-23 | Elastic Blog | [Elastic Stack 8.19.26 released](elastic-stack-8-19-26-released-5cfe544e.md) |
 | 2026-11-23 | Elastic Blog | [Elastic Stack 9.5.7 released](elastic-stack-9-5-7-released-6c354238.md) |
+| 2026-11-23 | Twilio Blog | [Update to FCC's TCPA Consent Revocation Rules](update-to-fcc-s-tcpa-consent-revocation-rules-53be063f.md) |
+| 2026-11-23 | Twilio Blog | [Improving Your Chances of A2P 10DLC Registration Approval](improving-your-chances-of-a2p-10dlc-registration-approval-2c827e1d.md) |
+| 2026-11-23 | Twilio Blog | [How to Build a Gemini Live Voice Agent with Twilio Agent Connect and Python](how-to-build-a-gemini-live-voice-agent-with-twilio-agent-connect-and-python-c6063677.md) |
+| 2026-11-22 | Twilio Blog | [Twilio Docs](twilio-docs-24e56160.md) |
+| 2026-11-22 | Twilio Blog | [How to schedule a text message on iPhone and Android](how-to-schedule-a-text-message-on-iphone-and-android-151e9b26.md) |
+| 2026-11-22 | Twilio Blog | [SMS Verification: What It Is, How It Works, & Sending Codes](sms-verification-what-it-is-how-it-works-sending-codes-4e7f2ccc.md) |
 | 2026-11-21 | Google Cloud Developers & Practitioners Blog | [How to fix your team’s API keys](how-to-fix-your-team-s-api-keys-de342ea9.md) |
 | 2026-11-21 | ByteByteGo (System Design Newsletter) | [EP234: Docker vs Kubernetes](ep234-docker-vs-kubernetes-667b97f6.md) |
 | 2026-11-20 | Martin Fowler | [Fragments: November 20](fragments-november-20-7c0fb66e.md) |
@@ -342,6 +463,8 @@
 | 2026-11-20 | Salesforce Engineering Blog | [How AI Agents Cut Production Change Reviews From 24 Hours to 12 Seconds](how-ai-agents-cut-production-change-reviews-from-24-hours-to-12-seconds-2214b1bd.md) |
 | 2026-11-20 | Cloudflare Blog | [nginx2root: five new nginx vulnerabilities, and how Cloudflare protects origins from the worst of them](nginx2root-five-new-nginx-vulnerabilities-and-how-cloudflare-protects-origins-fr-2e07f6ca.md) |
 | 2026-11-20 | Educative Blog | [The Best Agentic AI Resources in 2026](the-best-agentic-ai-resources-in-2026-d4effcc8.md) |
+| 2026-11-20 | Stack Overflow Engineering | [Dispatches from O'Reilly: Inside a software factory - Stack Overflow](dispatches-from-o-reilly-inside-a-software-factory-stack-overflow-c18acc93.md) |
+| 2026-11-20 | Stack Overflow Engineering | [Trying to get our Arms around AI efficiency - Stack Overflow](trying-to-get-our-arms-around-ai-efficiency-stack-overflow-ea10dd7a.md) |
 | 2026-11-19 | Spotify Engineering | [When Can You Ship on Offline Evals Alone?](when-can-you-ship-on-offline-evals-alone-1767b9e8.md) |
 | 2026-11-19 | AWS Architecture Blog | [AI coding agents on Amazon EC2 Mac: How Cognition scales Devin for macOS](ai-coding-agents-on-amazon-ec2-mac-how-cognition-scales-devin-for-macos-7ee8d646.md) |
 | 2026-11-19 | AWS Architecture Blog | [How Country Road Group built a pattern-driven integration solution on AWS](how-country-road-group-built-a-pattern-driven-integration-solution-on-aws-8f2651c2.md) |
@@ -353,6 +476,8 @@
 | 2026-11-19 | Docker Blog | [Meet the New Docker: Built to Run on Trust](meet-the-new-docker-built-to-run-on-trust-c1b9965f.md) |
 | 2026-11-19 | Cloudflare Blog | [Internet traffic and attacks during the 2026 U.S. midterm elections](internet-traffic-and-attacks-during-the-2026-u-s-midterm-elections-948bd5f1.md) |
 | 2026-11-19 | ByteByteGo (System Design Newsletter) | [The Invisible Systems: What Happens Between Services](the-invisible-systems-what-happens-between-services-95d8985c.md) |
+| 2026-11-19 | Stack Overflow Engineering | [Chaos, then control: the maturity model most AI rollouts skip over - Stack Overflow](chaos-then-control-the-maturity-model-most-ai-rollouts-skip-over-stack-overflow-8271bf0e.md) |
+| 2026-11-19 | Elastic Blog | [Elastic and HoneyHive join forces to advance AI observability and evaluation](elastic-and-honeyhive-join-forces-to-advance-ai-observability-and-evaluation-4ca91bd5.md) |
 | 2026-11-18 | Martin Fowler | [Data Contracts](data-contracts-1e6b15e0.md) |
 | 2026-11-18 | Shopify Engineering | [Building secure mobile apps in the agentic era (2026) - Shopify](building-secure-mobile-apps-in-the-agentic-era-2026-shopify-9f61c597.md) |
 | 2026-11-18 | Grab Engineering | [How a shared merchant data service can degrade gracefully](how-a-shared-merchant-data-service-can-degrade-gracefully-4499b9a1.md) |
@@ -370,6 +495,7 @@
 | 2026-11-18 | Auth0 Blog | [Legacy Factors Fail in CIAM. Passkeys Are the Answer.](legacy-factors-fail-in-ciam-passkeys-are-the-answer-b86a5c03.md) |
 | 2026-11-18 | Docker Blog | [Securing Agentic AI with Docker AI Governance](securing-agentic-ai-with-docker-ai-governance-4ffd1f83.md) |
 | 2026-11-18 | Elastic Blog | [Java4Shell Remote Code Execution (RCE) Vulnerability - CVE-2026-114938](java4shell-remote-code-execution-rce-vulnerability-cve-2026-114938-f9d71bc2.md) |
+| 2026-11-18 | Elastic Blog | [Celebrating Microsoft Ignite with Azure region expansion in Toronto](celebrating-microsoft-ignite-with-azure-region-expansion-in-toronto-a7631233.md) |
 | 2026-11-17 | Airbnb Engineering (Medium) | [De-identifying text at scale: How Airbnb protects personal data in AI training](de-identifying-text-at-scale-how-airbnb-protects-personal-data-in-ai-training-b7a88abd.md) |
 | 2026-11-17 | Netflix TechBlog | [Engineering AI Discover](engineering-ai-discover-a361596d.md) |
 | 2026-11-17 | Martin Fowler | [Deterministic Simulation Testing](deterministic-simulation-testing-890c57ba.md) |
@@ -380,6 +506,7 @@
 | 2026-11-17 | Elastic Blog | [How security leaders see AI being used in the SOC](how-security-leaders-see-ai-being-used-in-the-soc-84e202c3.md) |
 | 2026-11-17 | AWS News Blog | [Four Continents, Four New AWS Heroes: Closing Out 2026](four-continents-four-new-aws-heroes-closing-out-2026-e9e29225.md) |
 | 2026-11-17 | Cockroach Labs Blog | [Cockroach University is now included for every Cockroach Labs customer](cockroach-university-is-now-included-for-every-cockroach-labs-customer-d4106d19.md) |
+| 2026-11-17 | Stack Overflow Engineering | [The pioneering coding tricks that built Doom and Quake - Stack Overflow](the-pioneering-coding-tricks-that-built-doom-and-quake-stack-overflow-0c757455.md) |
 | 2026-11-16 | AWS Architecture Blog | [Announcing updates to the AWS Well-Architected Framework](announcing-updates-to-the-aws-well-architected-framework-6a3a0a1c.md) |
 | 2026-11-16 | The Pragmatic Engineer | [Software engineering after code becomes cheap with Satya Nadella](software-engineering-after-code-becomes-cheap-with-satya-nadella-bb1032f7.md) |
 | 2026-11-16 | Heroku Blog | [Heroku at KubeCon Recap: Meeting Builders Where They Build](heroku-at-kubecon-recap-meeting-builders-where-they-build-5c3c667f.md) |
@@ -389,9 +516,12 @@
 | 2026-11-16 | AWS News Blog | [AWS Weekly Roundup: AWS Nitro Sandboxes, AWS Emulator, and more (November 16, 2026)](aws-weekly-roundup-aws-nitro-sandboxes-aws-emulator-and-more-november-16-2026-cbc8566e.md) |
 | 2026-11-16 | Docker Blog | [Live Web for AI Agents: Firecrawl kit for Docker Sandboxes](live-web-for-ai-agents-firecrawl-kit-for-docker-sandboxes-530c3cc3.md) |
 | 2026-11-16 | Cockroach Labs Blog | [BYOC on Cockroach Continuum: The Agentic Database Cloud, Now in Your Account](byoc-on-cockroach-continuum-the-agentic-database-cloud-now-in-your-account-f0fbe1f6.md) |
+| 2026-11-16 | Elastic Blog | [When attackers exploit trust in financial services](when-attackers-exploit-trust-in-financial-services-67f840d7.md) |
 | 2026-11-13 | Google Research Blog | [Advancing science & engineering with Antigravity’s /teamwork](advancing-science-engineering-with-antigravity-s-teamwork-90d40fe0.md) |
 | 2026-11-13 | Meta Engineering | [Cuttlefish on Mac: Running Android’s Virtual Device Framework Natively on Apple Silicon](cuttlefish-on-mac-running-android-s-virtual-device-framework-natively-on-apple-s-f7123ffb.md) |
 | 2026-11-13 | AWS Architecture Blog | [How Thermo Fisher Scientific built AI-powered patient matching on AWS](how-thermo-fisher-scientific-built-ai-powered-patient-matching-on-aws-151a505f.md) |
+| 2026-11-13 | Stack Overflow Engineering | [Your coding agent shouldn't grade its own homework - Stack Overflow](your-coding-agent-shouldn-t-grade-its-own-homework-stack-overflow-1c0d1a36.md) |
+| 2026-11-13 | Stack Overflow Engineering | [Agentic search doesn't find pages, it assembles answers - Stack Overflow](agentic-search-doesn-t-find-pages-it-assembles-answers-stack-overflow-9ab01777.md) |
 | 2026-11-12 | Martin Fowler | [bliki: Generated Glossary](bliki-generated-glossary-1cc122a1.md) |
 | 2026-11-12 | Shopify Engineering | [Cyber Chaos Monkey: Staying ahead of security threats with AI agents (2026) - Shopify](cyber-chaos-monkey-staying-ahead-of-security-threats-with-ai-agents-2026-shopify-0f0daa4a.md) |
 | 2026-11-12 | The Pragmatic Engineer | [The Pulse: What can we learn from the Railway hack?](the-pulse-what-can-we-learn-from-the-railway-hack-2583bd8f.md) |
@@ -400,6 +530,7 @@
 | 2026-11-12 | AWS Architecture Blog | [Inside an enterprise AI agent: A governed, observable loop architecture](inside-an-enterprise-ai-agent-a-governed-observable-loop-architecture-40babd30.md) |
 | 2026-11-12 | Zendesk Engineering | [Building an Open Service Directory registry for your platform’s support services](building-an-open-service-directory-registry-for-your-platform-s-support-services-c18f603c.md) |
 | 2026-11-12 | Educative Blog | [Debugging Interview: How to Prepare for the Bug Bash Round](debugging-interview-how-to-prepare-for-the-bug-bash-round-9d37a1b1.md) |
+| 2026-11-12 | Stack Overflow Engineering | [How do you hire a human? Q&A with Tom Harvey, Stack Overflow technical recruiter - Stack Overflow](how-do-you-hire-a-human-q-a-with-tom-harvey-stack-overflow-technical-recruiter-s-f07aa913.md) |
 | 2026-11-11 | Uber Engineering | [Introducing Shard Manager](introducing-shard-manager-d96fb03a.md) |
 | 2026-11-11 | Martin Fowler | [Tests as data](tests-as-data-18d4d40c.md) |
 | 2026-11-11 | Google Research Blog | [Using wearables to enable cardiovascular-kidney-metabolic (CKM) risk profiling for personalized coaching](using-wearables-to-enable-cardiovascular-kidney-metabolic-ckm-risk-profiling-for-9a0e58e7.md) |
@@ -414,6 +545,7 @@
 | 2026-11-10 | Lyft Engineering | [Hiring Junior Engineers](hiring-junior-engineers-a2031f88.md) |
 | 2026-11-10 | Expedia Group Tech Blog | [How I Taught an AI to Read My Logs](how-i-taught-an-ai-to-read-my-logs-8bb3c2d3.md) |
 | 2026-11-10 | AWS Architecture Blog | [Self-service regional failover with Amazon Application Recovery Controller Region Switch and centralized ingress controls](self-service-regional-failover-with-amazon-application-recovery-controller-regio-6a9f7e56.md) |
+| 2026-11-10 | Stack Overflow Engineering | [Customer support is the gnarliest AI problem - Stack Overflow](customer-support-is-the-gnarliest-ai-problem-stack-overflow-29ccc2ef.md) |
 | 2026-11-09 | Spotify Engineering | [AI Product Management at Spotify: A View From Three Angles](ai-product-management-at-spotify-a-view-from-three-angles-39f9910a.md) |
 | 2026-11-09 | Microsoft DevBlogs | [Do AI coding agents care about SemVer? - Microsoft for Developers](do-ai-coding-agents-care-about-semver-microsoft-for-developers-6039a8e5.md) |
 | 2026-11-09 | Netflix TechBlog | [Fact-Checking at Scale: Building a More Accurate and Efficient Synopsis Factuality System](fact-checking-at-scale-building-a-more-accurate-and-efficient-synopsis-factualit-098f8932.md) |
@@ -423,8 +555,11 @@
 | 2026-11-09 | AWS News Blog | [AWS Weekly Roundup: AgentCore Runtime V2, Amazon DynamoDB bulk put items, and more (November 9, 2026)](aws-weekly-roundup-agentcore-runtime-v2-amazon-dynamodb-bulk-put-items-and-more--cc7861f4.md) |
 | 2026-11-09 | AWS Architecture Blog | [Transforming fleet analytics for Novus Hi-Tech through agentic AI](transforming-fleet-analytics-for-novus-hi-tech-through-agentic-ai-80b9b69a.md) |
 | 2026-11-09 | AWS Architecture Blog | [How DeepL keeps closest-exit routing during maintenance with AWS Cloud WAN](how-deepl-keeps-closest-exit-routing-during-maintenance-with-aws-cloud-wan-9d9efbd0.md) |
+| 2026-11-09 | Stack Overflow Engineering | [Never Share Your Password Again — The OAuth 2.0 Solution - Stack Overflow](never-share-your-password-again-the-oauth-2-0-solution-stack-overflow-387f7925.md) |
 | 2026-11-06 | The Pragmatic Engineer | [The Pragmatic Summit 2027](the-pragmatic-summit-2027-d09844d4.md) |
 | 2026-11-06 | Jane Street Tech Blog | [Writing a DSL for high performance parallel programming in OxCaml](writing-a-dsl-for-high-performance-parallel-programming-in-oxcaml-36ea49a5.md) |
+| 2026-11-06 | Uber Engineering | [Securing AI Agents: Lessons From Real-World Deployment](securing-ai-agents-lessons-from-real-world-deployment-1f0f98aa.md) |
+| 2026-11-06 | Stack Overflow Engineering | [Welcome to life in the chip age - Stack Overflow](welcome-to-life-in-the-chip-age-stack-overflow-471bd4c5.md) |
 | 2026-11-05 | Dropbox Tech Blog | [How two engineer side projects became the agent taking action inside Dropbox](how-two-engineer-side-projects-became-the-agent-taking-action-inside-dropbox-13e4297a.md) |
 | 2026-11-05 | Dropbox Tech Blog | [How AI-assisted development helped us build the new Dropbox experience](how-ai-assisted-development-helped-us-build-the-new-dropbox-experience-1c18e540.md) |
 | 2026-11-05 | Microsoft DevBlogs | [Your best AX fixes are hiding in agent trajectories - Microsoft for Developers](your-best-ax-fixes-are-hiding-in-agent-trajectories-microsoft-for-developers-41280b2e.md) |
@@ -434,6 +569,7 @@
 | 2026-11-05 | The Pragmatic Engineer | [Scaling Slack and GitHub with Maude Lemaire](scaling-slack-and-github-with-maude-lemaire-7fb652c9.md) |
 | 2026-11-05 | Zendesk Engineering | [Inside the Open Service Directory specification: the agreement behind a support listing](inside-the-open-service-directory-specification-the-agreement-behind-a-support-l-d796a11f.md) |
 | 2026-11-05 | Cockroach Labs Blog | [Introducing the CockroachDB plugin for ChatGPT and Codex: Database expertise for the agentic era](introducing-the-cockroachdb-plugin-for-chatgpt-and-codex-database-expertise-for--dc17c162.md) |
+| 2026-11-05 | Elastic Blog | [Distributed by design: Why Agile Combat Employment needs 1 platform, not a dozen](distributed-by-design-why-agile-combat-employment-needs-1-platform-not-a-dozen-b800115d.md) |
 | 2026-11-04 | Google Research Blog | [Agile Deliberation: How AI helps humans define the gray areas](agile-deliberation-how-ai-helps-humans-define-the-gray-areas-c4f5d295.md) |
 | 2026-11-04 | Confluent Blog | [What’s New in Q4’26 Confluent Data Streaming Platform: The Most Complete, Performant, and Open Foundation for Streamhouse](what-s-new-in-q4-26-confluent-data-streaming-platform-the-most-complete-performa-e55e466b.md) |
 | 2026-11-04 | Confluent Blog | [A Tale of Two Houses: A Comparison Between Streamhouse and Lakehouse](a-tale-of-two-houses-a-comparison-between-streamhouse-and-lakehouse-d4bec229.md) |
@@ -546,46 +682,69 @@
 | 2026-09-24 | Martin Fowler | [Fragments: September 24](fragments-september-24-1edd9ca3.md) |
 | 2026-09-24 | Martin Fowler | [Healthy Feedback](healthy-feedback-563a504a.md) |
 | 2026-09-24 | Google Research Blog | [Automating coherent long-form video generation](automating-coherent-long-form-video-generation-da79314d.md) |
+| 2026-09-24 | Elastic Blog | [Elastic Cloud on Azure gets a speed boost: Compute-optimized instances on Azure Cobalt ARM](elastic-cloud-on-azure-gets-a-speed-boost-compute-optimized-instances-on-azure-c-8f5e063c.md) |
 | 2026-09-23 | Dropbox Tech Blog | [Dropbox CTO Ali Dasdan on moving from AI adoption to transformation](dropbox-cto-ali-dasdan-on-moving-from-ai-adoption-to-transformation-dd57e9d9.md) |
 | 2026-09-22 | Expedia Group Tech Blog | [Building the Operating Model for Agentic AI at Expedia Group](building-the-operating-model-for-agentic-ai-at-expedia-group-d0cb634a.md) |
+| 2026-09-22 | Uber Engineering | [Taming the ML Firehose: Scaling Feature Consistency](taming-the-ml-firehose-scaling-feature-consistency-b694e426.md) |
 | 2026-09-21 | Dropbox Tech Blog | [Introducing Our New Dropbox API Documentation](introducing-our-new-dropbox-api-documentation-88570325.md) |
 | 2026-09-21 | Gusto Engineering | [Judgment-Based API Governance at Scale](judgment-based-api-governance-at-scale-9da08135.md) |
 | 2026-09-18 | Google Cloud Developers & Practitioners Blog | [The DevFest Community Workshop Experience: Building Real Agents Together](the-devfest-community-workshop-experience-building-real-agents-together-fa5d28d5.md) |
 | 2026-09-18 | Okta Developer Blog | [Classic Engine Feature EOL: SSR, Desktop SSO, Device Trust](classic-engine-feature-eol-ssr-desktop-sso-device-trust-516913ca.md) |
+| 2026-09-18 | Google Research Blog | [MilleMiglia: A realistic instance generator for middle-mile logistics](millemiglia-a-realistic-instance-generator-for-middle-mile-logistics-90801afb.md) |
 | 2026-09-17 | Airbnb Engineering (Medium) | [The guest journey, updated in real time: extending Airbnb’s sequence recommender with Chronon](the-guest-journey-updated-in-real-time-extending-airbnb-s-sequence-recommender-w-5104302c.md) |
 | 2026-09-17 | Uber Engineering | [How Uber Protects Against Retry Storms](how-uber-protects-against-retry-storms-04a9cf07.md) |
 | 2026-09-17 | Canva Developers Blog (Engineering) | [Worker Backpressure (Part 1) - Canva Engineering Blog](worker-backpressure-part-1-canva-engineering-blog-a565bfb6.md) |
 | 2026-09-17 | Martin Fowler | [I don't like LLMs](i-don-t-like-llms-bd4ec752.md) |
+| 2026-09-17 | Google Research Blog | [The future of practice: Enabling teachers to create learning interactives with generative UI](the-future-of-practice-enabling-teachers-to-create-learning-interactives-with-ge-26cb6872.md) |
 | 2026-09-16 | Yelp Engineering Blog | [ML based ranking using Nrtsearch](ml-based-ranking-using-nrtsearch-8d4eb894.md) |
 | 2026-09-16 | Martin Fowler | [Fragments: September 16](fragments-september-16-bdbf442f.md) |
 | 2026-09-15 | Airbnb Engineering (Medium) | [Beyond the model: Engineering AI infra with scientific judgement](beyond-the-model-engineering-ai-infra-with-scientific-judgement-bda70612.md) |
 | 2026-09-15 | Cockroach Labs Blog | [Cockroach Labs](cockroach-labs-eb2976aa.md) |
+| 2026-09-15 | Martin Fowler | [Nail your narrative](nail-your-narrative-8356199c.md) |
+| 2026-09-15 | Google Research Blog | [Bypassing inference bottlenecks: Accelerating complex AI search with Retrieve-for-Train](bypassing-inference-bottlenecks-accelerating-complex-ai-search-with-retrieve-for-e0b2eaa9.md) |
 | 2026-09-14 | Jane Street Tech Blog | [A study of sequence weighting at scale](a-study-of-sequence-weighting-at-scale-183a67e0.md) |
 | 2026-09-10 | Lyft Engineering | [Refreshing the Travel-Time Map Behind Lyft’s Marketplace: Rebuilding Neighborhood Reachability…](refreshing-the-travel-time-map-behind-lyft-s-marketplace-rebuilding-neighborhood-8d79b074.md) |
 | 2026-09-10 | Jane Street Tech Blog | [Can you design a chip? Announcing the protocol emulator ASIC competition](can-you-design-a-chip-announcing-the-protocol-emulator-asic-competition-8bf1d6c2.md) |
+| 2026-09-10 | Google Research Blog | [ToolGrad: Efficient tool-use dataset generation with textual "gradients"](toolgrad-efficient-tool-use-dataset-generation-with-textual-gradients-edd61c31.md) |
 | 2026-09-09 | Gusto Engineering | [MCP, Explained by a Cat Plotting World Domination 😼](mcp-explained-by-a-cat-plotting-world-domination-a2bc5a6e.md) |
+| 2026-09-09 | Martin Fowler | [Social Media Engagement: summer 2026](social-media-engagement-summer-2026-42b432de.md) |
+| 2026-09-08 | Martin Fowler | [Do you even need a presentation?](do-you-even-need-a-presentation-38e1528c.md) |
 | 2026-09-03 | Instacart Tech | [Agentic Machine Learning Modeling at Instacart](agentic-machine-learning-modeling-at-instacart-8ba3acb9.md) |
+| 2026-09-03 | Google Research Blog | [Transfer learning for genomic prediction in underrepresented populations](transfer-learning-for-genomic-prediction-in-underrepresented-populations-98769dd2.md) |
+| 2026-09-03 | Google Research Blog | [A connectomics milestone: Mapping the complete male fruit fly brain](a-connectomics-milestone-mapping-the-complete-male-fruit-fly-brain-3aacd163.md) |
 | 2026-09-02 | Zoom Developer Blog | [Zoom Telehealth Starter Kit for web, powered by the Video SDK - Zoom Developer Blog](zoom-telehealth-starter-kit-for-web-powered-by-the-video-sdk-zoom-developer-blog-0fc3df61.md) |
+| 2026-09-02 | Martin Fowler | [bliki: Paracelsus Maxim](bliki-paracelsus-maxim-6ccaaf41.md) |
 | 2026-09-01 | Zalando Engineering | [Zalando Engineering Blog - Scaling Reliable Experimentation in a Two-Sided AdTech Marketplace: ZMS Budget Split](zalando-engineering-blog-scaling-reliable-experimentation-in-a-two-sided-adtech--8fec62ad.md) |
+| 2026-09-01 | Google Research Blog | [Mapping global methane emissions from space with deep learning](mapping-global-methane-emissions-from-space-with-deep-learning-41128811.md) |
 | 2026-08-31 | Dropbox Tech Blog | [Testing cookie behavior across hundreds of web surfaces with our in-house auditor](testing-cookie-behavior-across-hundreds-of-web-surfaces-with-our-in-house-audito-482ec457.md) |
+| 2026-08-31 | Google Research Blog | [TimesFM-3: A zero-shot foundation model for multivariate forecasting](timesfm-3-a-zero-shot-foundation-model-for-multivariate-forecasting-14a087bd.md) |
+| 2026-08-27 | Uber Engineering | [Running a Software Factory Efficiently at Uber Scale](running-a-software-factory-efficiently-at-uber-scale-0a437174.md) |
+| 2026-08-27 | Google Research Blog | [Planetary prediction engine: Automating global models via Earth AI](planetary-prediction-engine-automating-global-models-via-earth-ai-c7aa58a9.md) |
+| 2026-08-26 | Google Research Blog | [GlucoFM: Foundation model for continuous glucose monitoring](glucofm-foundation-model-for-continuous-glucose-monitoring-3d2661b6.md) |
 | 2026-08-25 | Airbnb Engineering (Medium) | [Project Lighthouse — Part 3: Introducing project-lighthouse-anonymize](project-lighthouse-part-3-introducing-project-lighthouse-anonymize-2b18129b.md) |
 | 2026-08-25 | Okta Developer Blog | [Supercharge Auth with Signals and the New Okta Angular SDK](supercharge-auth-with-signals-and-the-new-okta-angular-sdk-397650c1.md) |
 | 2026-08-25 | Expedia Group Tech Blog | [The Context Tax of Agentic Development](the-context-tax-of-agentic-development-6e36ddb0.md) |
 | 2026-08-25 | Heroku Blog | [6 Lesser-Known Heroku CLI Commands You Probably Aren’t Using](6-lesser-known-heroku-cli-commands-you-probably-aren-t-using-2671d2c7.md) |
+| 2026-08-25 | Google Research Blog | [AgentHands: Generating interactive hand gestures for spatially grounded agent conversations in XR](agenthands-generating-interactive-hand-gestures-for-spatially-grounded-agent-con-2f6c0598.md) |
 | 2026-08-24 | Mozilla Hacks | [Intent to Ship: JPEG XL – Mozilla Hacks - the Web developer blog](intent-to-ship-jpeg-xl-mozilla-hacks-the-web-developer-blog-2f17d08c.md) |
 | 2026-08-24 | Okta Developer Blog | [Add Cross App Access to Your OIDC Resource Application](add-cross-app-access-to-your-oidc-resource-application-4e92669e.md) |
 | 2026-08-21 | Okta Developer Blog | [Add Cross App Access to Your OIDC Requesting Application](add-cross-app-access-to-your-oidc-requesting-application-c50991ef.md) |
 | 2026-08-21 | Heroku Blog | [Fine-Grained Access Control Now Available for All Heroku Customers](fine-grained-access-control-now-available-for-all-heroku-customers-b9990c5e.md) |
+| 2026-08-21 | Google Research Blog | [An AI tool for prioritizing candidate biomarkers from wearable sensor data](an-ai-tool-for-prioritizing-candidate-biomarkers-from-wearable-sensor-data-44c3aad4.md) |
+| 2026-08-21 | Google Research Blog | [How mobility gives language models a deeper understanding of place](how-mobility-gives-language-models-a-deeper-understanding-of-place-76f9e71c.md) |
 | 2026-08-20 | Yelp Engineering Blog | [Building Menu Vision: Real-Time Dish Recognition](building-menu-vision-real-time-dish-recognition-47b5653f.md) |
 | 2026-08-20 | Okta Developer Blog | [I Found My Coordinates: Code, Community, and Okta](i-found-my-coordinates-code-community-and-okta-c22ee631.md) |
 | 2026-08-19 | Airbnb Engineering (Medium) | [How we knew COVID was over (and what our models had to unlearn)](how-we-knew-covid-was-over-and-what-our-models-had-to-unlearn-69d14ad4.md) |
 | 2026-08-19 | Medium Engineering | [How we think about text classification in the LLM era](how-we-think-about-text-classification-in-the-llm-era-20d79bcd.md) |
 | 2026-08-18 | Dropbox Tech Blog | [Improving infrastructure efficiency for growing demand in the age of AI](improving-infrastructure-efficiency-for-growing-demand-in-the-age-of-ai-d8b7352e.md) |
+| 2026-08-17 | Google Research Blog | [Seeing beyond BMI: Estimating cardiometabolic risk with smartphone imagery](seeing-beyond-bmi-estimating-cardiometabolic-risk-with-smartphone-imagery-eb9205c6.md) |
 | 2026-08-14 | Zalando Engineering | [Zalando Engineering Blog - Agentic Engineering at Zalando: a snapshot](zalando-engineering-blog-agentic-engineering-at-zalando-a-snapshot-596a2bdd.md) |
 | 2026-08-12 | Airbnb Engineering (Medium) | [Flexible Authentication: Reimagining authentication for millions of users at Airbnb](flexible-authentication-reimagining-authentication-for-millions-of-users-at-airb-4b2bac76.md) |
 | 2026-08-12 | Uber Engineering | [Running Cost-Efficient Export Workloads at Uber](running-cost-efficient-export-workloads-at-uber-b6c03414.md) |
 | 2026-08-12 | Indeed Engineering | [Calibrating LLM-Based Population Estimates with Human Validation - Indeed Engineering Blog](calibrating-llm-based-population-estimates-with-human-validation-indeed-engineer-7f574e78.md) |
+| 2026-08-12 | Google Research Blog | [Empty shelves or lost keys? Recall is the bottleneck for parametric factuality](empty-shelves-or-lost-keys-recall-is-the-bottleneck-for-parametric-factuality-4bec668c.md) |
 | 2026-08-11 | Expedia Group Tech Blog | [How Keras 3 Helped Modernise Expedia Group’s Lodging Ranking Stack](how-keras-3-helped-modernise-expedia-group-s-lodging-ranking-stack-b1673bfc.md) |
+| 2026-08-11 | Google Research Blog | [Advancing AMIE towards expert-level audio-visual clinical consultations](advancing-amie-towards-expert-level-audio-visual-clinical-consultations-605e3ba5.md) |
 | 2026-08-10 | Gusto Engineering | [Building Virtuous PDF: How Gusto Replaced a Deprecated Library with a Modern PDF Microservice](building-virtuous-pdf-how-gusto-replaced-a-deprecated-library-with-a-modern-pdf--8be6c460.md) |
 | 2026-08-05 | Jane Street Tech Blog | [Can you reverse engineer an ASIC?](can-you-reverse-engineer-an-asic-867f35f4.md) |
 | 2026-08-04 | Yelp Engineering Blog | [Migrating a Large Flow Monorepo to TypeScript](migrating-a-large-flow-monorepo-to-typescript-0867ca8a.md) |
@@ -593,42 +752,57 @@
 | 2026-08-03 | Gusto Engineering | [Eval-Driven Design Systems (Part 1)](eval-driven-design-systems-part-1-f9299559.md) |
 | 2026-07-31 | Expedia Group Tech Blog | [Focus on the Feature, Not the Fixture: GenAI powered GraphQL mocks](focus-on-the-feature-not-the-fixture-genai-powered-graphql-mocks-20cb1f11.md) |
 | 2026-07-30 | Uber Engineering | [Scaling Exact COUNT(DISTINCT) for High-Cardinality Non-Rollup Metrics in Distributed Data Pipelines](scaling-exact-count-distinct-for-high-cardinality-non-rollup-metrics-in-distribu-7a607aa0.md) |
+| 2026-07-30 | Google Research Blog | [Science One Framework: A verifiable autonomous research framework via Chain-of-Evidence](science-one-framework-a-verifiable-autonomous-research-framework-via-chain-of-ev-ea10becd.md) |
 | 2026-07-28 | Okta Developer Blog | [Build a Flask App with Okta for Secure OIDC Login and Authorized API Calls](build-a-flask-app-with-okta-for-secure-oidc-login-and-authorized-api-calls-933b0d2c.md) |
 | 2026-07-24 | Squarespace Engineering | [Stain the Page: How I Prototype with AI — Squarespace Engineering Blog](stain-the-page-how-i-prototype-with-ai-squarespace-engineering-blog-a747800c.md) |
 | 2026-07-24 | Zalando Engineering | [Zalando Engineering Blog - From Homegrown to Flink: Migrating a Stateful Ad Event Join at Scale](zalando-engineering-blog-from-homegrown-to-flink-migrating-a-stateful-ad-event-j-c64d6dc9.md) |
 | 2026-07-23 | Medium Engineering | [How we built the new Table of Contents feature](how-we-built-the-new-table-of-contents-feature-73b6aa7c.md) |
 | 2026-07-22 | Canva Developers Blog (Engineering) | [Session revocations at scale - Canva Engineering Blog](session-revocations-at-scale-canva-engineering-blog-341a2fec.md) |
+| 2026-07-22 | Google Research Blog | [SymptomAI: Towards a conversational AI agent for everyday symptom assessment](symptomai-towards-a-conversational-ai-agent-for-everyday-symptom-assessment-38b99845.md) |
+| 2026-07-22 | Google Research Blog | [Towards a quantum computer that learns from its errors](towards-a-quantum-computer-that-learns-from-its-errors-d74b20cb.md) |
 | 2026-07-20 | Dropbox Tech Blog | [How our universal content processing platform Riviera evolved for AI and beyond](how-our-universal-content-processing-platform-riviera-evolved-for-ai-and-beyond-e9e103bd.md) |
 | 2026-07-17 | Okta Developer Blog | [Enable Your SAML Requesting App for Cross App Access](enable-your-saml-requesting-app-for-cross-app-access-bb83b593.md) |
 | 2026-07-16 | Yelp Engineering Blog | [Migrating from Apollo Tooling to GraphQL Codegen at Yelp](migrating-from-apollo-tooling-to-graphql-codegen-at-yelp-5b911a89.md) |
 | 2026-07-16 | Okta Developer Blog | [Build a Secure C# MCP App with Cross App Access (XAA)](build-a-secure-c-mcp-app-with-cross-app-access-xaa-70983e72.md) |
 | 2026-07-16 | Heroku Blog | [How To Set Up a Staging Environment on Heroku in 3 Easy Steps](how-to-set-up-a-staging-environment-on-heroku-in-3-easy-steps-5b13abe2.md) |
+| 2026-07-15 | Google Research Blog | [Towards demystifying the creativity of diffusion models](towards-demystifying-the-creativity-of-diffusion-models-633f453f.md) |
 | 2026-07-14 | Instacart Tech | [Blueberry: Force Multiplier For The On-Call Engineer](blueberry-force-multiplier-for-the-on-call-engineer-7dd655c7.md) |
 | 2026-07-14 | Slack Engineering | [Shipyard: How We Built Slack’s Next-Generation EC2 Platform](shipyard-how-we-built-slack-s-next-generation-ec2-platform-11534a78.md) |
 | 2026-07-14 | Yelp Engineering Blog | [Training Orchestrator: Unifying Model Training at Yelp](training-orchestrator-unifying-model-training-at-yelp-3786ef94.md) |
 | 2026-07-14 | Expedia Group Tech Blog | [How Expedia Group Builds AI That Lasts at Scale](how-expedia-group-builds-ai-that-lasts-at-scale-795163bf.md) |
 | 2026-07-09 | Uber Engineering | [GitFarm: Git® as a Service for Large-Scale Monorepos](gitfarm-git-as-a-service-for-large-scale-monorepos-0b0a5e24.md) |
 | 2026-07-09 | Lyft Engineering | [From Day 1 to Production: Building Lyft’s Analytics & Rides Intelligence Assistant as Onboarding…](from-day-1-to-production-building-lyft-s-analytics-rides-intelligence-assistant--52ba8c60.md) |
+| 2026-07-09 | Google Research Blog | [SensorFM: Towards a general intelligence and interface for wearable health data](sensorfm-towards-a-general-intelligence-and-interface-for-wearable-health-data-85c98818.md) |
 | 2026-07-08 | Indeed Engineering | [Bootstrap Confidence Intervals for LLM Evaluation - Indeed Engineering Blog](bootstrap-confidence-intervals-for-llm-evaluation-indeed-engineering-blog-e4ab688d.md) |
 | 2026-07-07 | Okta Developer Blog | [Introducing Okta Journeys: A Better Way for Developers to Learn Identity](introducing-okta-journeys-a-better-way-for-developers-to-learn-identity-df6b4ac0.md) |
+| 2026-07-07 | Google Research Blog | [The power of collaboration: How we can reduce traffic congestion](the-power-of-collaboration-how-we-can-reduce-traffic-congestion-d4a5348e.md) |
 | 2026-07-06 | Okta Developer Blog | [Build, Test, and Publish a Cross App Access App in the Okta Integration Network](build-test-and-publish-a-cross-app-access-app-in-the-okta-integration-network-e75e6c49.md) |
 | 2026-07-03 | Okta Developer Blog | [Enabling Cross App Access for SAML-Based Resource Apps](enabling-cross-app-access-for-saml-based-resource-apps-0670276b.md) |
 | 2026-07-01 | Instacart Tech | [Variance Reduction Below the Randomization Grain](variance-reduction-below-the-randomization-grain-f8ea6a3d.md) |
 | 2026-07-01 | Heroku Blog | [Securing Heroku CLI Credentials with System Keychain Storage](securing-heroku-cli-credentials-with-system-keychain-storage-5bd248b5.md) |
 | 2026-06-30 | Okta Developer Blog | [The Builder Revolution: Why We're Shifting to Builder Advocacy](the-builder-revolution-why-we-re-shifting-to-builder-advocacy-c6b0681b.md) |
+| 2026-06-30 | Google Research Blog | [Expanding our Heat Resilience data to 50+ global cities](expanding-our-heat-resilience-data-to-50-global-cities-7725e524.md) |
+| 2026-06-30 | Google Research Blog | [Introducing TabFM: A zero-shot foundation model for tabular data](introducing-tabfm-a-zero-shot-foundation-model-for-tabular-data-c1ef3664.md) |
 | 2026-06-29 | Instacart Tech | [Leveraging PyFixest for High-Cardinality Marketplace Modeling at Instacart](leveraging-pyfixest-for-high-cardinality-marketplace-modeling-at-instacart-a1ecdc06.md) |
 | 2026-06-29 | Okta Developer Blog | [How Verifiable Digital Credentials Are Reshaping Trust Architecture](how-verifiable-digital-credentials-are-reshaping-trust-architecture-be56e910.md) |
+| 2026-06-26 | Google Research Blog | [Accelerating Gemini Nano models on Pixel with frozen Multi-Token Prediction](accelerating-gemini-nano-models-on-pixel-with-frozen-multi-token-prediction-2cd2c898.md) |
 | 2026-06-25 | Dropbox Tech Blog | [How we used DSPy to turn AI evaluations into better responses in Dash chat](how-we-used-dspy-to-turn-ai-evaluations-into-better-responses-in-dash-chat-7e6adbbf.md) |
+| 2026-06-25 | Google Research Blog | [Optimizing cloud economics with linear elastic caching](optimizing-cloud-economics-with-linear-elastic-caching-4230e545.md) |
 | 2026-06-24 | Okta Developer Blog | [Long Story Short: I Found My Place Between Code and Community](long-story-short-i-found-my-place-between-code-and-community-a1f2425a.md) |
 | 2026-06-24 | Heroku Blog | [A 15-Second Health Check for Your Heroku Connect Data Pipeline](a-15-second-health-check-for-your-heroku-connect-data-pipeline-b155d6fa.md) |
 | 2026-06-24 | Zoom Developer Blog | [Zoom Developer Summit 2026 recap: Intelligence in Motion, Beyond the Meeting - Zoom Developer Blog](zoom-developer-summit-2026-recap-intelligence-in-motion-beyond-the-meeting-zoom--9d4aefc7.md) |
+| 2026-06-24 | Google Research Blog | [Thinking to recall: How reasoning unlocks parametric knowledge in LLMs](thinking-to-recall-how-reasoning-unlocks-parametric-knowledge-in-llms-3d0ddc04.md) |
 | 2026-06-23 | Squarespace Engineering | [The Importance of Documentation in B2B API Adoption — Squarespace Engineering Blog](the-importance-of-documentation-in-b2b-api-adoption-squarespace-engineering-blog-3fd98723.md) |
 | 2026-06-23 | Zalando Engineering | [Zalando Engineering Blog - Client-Side Load Balancing at a Million Requests Per Second](zalando-engineering-blog-client-side-load-balancing-at-a-million-requests-per-se-43e91032.md) |
 | 2026-06-23 | Mozilla Hacks | [PACT: Anonymous Credentials for the Web – Mozilla Hacks - the Web developer blog](pact-anonymous-credentials-for-the-web-mozilla-hacks-the-web-developer-blog-79f8344e.md) |
 | 2026-06-18 | Google Cloud Developers & Practitioners Blog | [Scaling the Next Generation of Global Innovation: How Google Supports Top Startups Around the World](scaling-the-next-generation-of-global-innovation-how-google-supports-top-startup-60a03df0.md) |
 | 2026-06-18 | Google Cloud Developers & Practitioners Blog | [Agent Factory Recap: 100X engineering with AI agents in Google Antigravity 2.0](agent-factory-recap-100x-engineering-with-ai-agents-in-google-antigravity-2-0-f5d7d006.md) |
+| 2026-06-16 | Uber Engineering | [Cart Assistant: Agentic Grocery Shopping on Uber Eats](cart-assistant-agentic-grocery-shopping-on-uber-eats-270f5a93.md) |
+| 2026-06-16 | Google Research Blog | [From pixels to planning: Earth AI for nature restoration](from-pixels-to-planning-earth-ai-for-nature-restoration-52d1ff04.md) |
 | 2026-06-15 | Google Cloud Developers & Practitioners Blog | [How I learned Go in a Day with Antigravity 2.0 and How You Can Do the Same](how-i-learned-go-in-a-day-with-antigravity-2-0-and-how-you-can-do-the-same-6bf1a3bb.md) |
 | 2026-06-15 | Jane Street Tech Blog | [Using OxCaml to implement type-safe reference counting between OCaml and Python](using-oxcaml-to-implement-type-safe-reference-counting-between-ocaml-and-python-36127602.md) |
+| 2026-06-12 | Google Research Blog | [Research into how AI can help users understand skin conditions](research-into-how-ai-can-help-users-understand-skin-conditions-9922ce4a.md) |
+| 2026-06-12 | Google Research Blog | [A low-carbon computing platform from your retired phones](a-low-carbon-computing-platform-from-your-retired-phones-743435fe.md) |
 | 2026-06-11 | Slack Engineering | [Agentic Testing: Where Agents Fit in the E2E Testing Stack](agentic-testing-where-agents-fit-in-the-e2e-testing-stack-37c9e006.md) |
 | 2026-06-11 | Google Cloud Developers & Practitioners Blog | [10 Indispensable Prompts Our Team Refuses to Build Without](10-indispensable-prompts-our-team-refuses-to-build-without-b5d456a4.md) |
 | 2026-06-11 | Uber Engineering | [Simplifying Data and Product Integrations with a Data Abstraction Layer](simplifying-data-and-product-integrations-with-a-data-abstraction-layer-54b95135.md) |
@@ -636,16 +810,27 @@
 | 2026-06-10 | Google Cloud Developers & Practitioners Blog | [Choosing your surface: Antigravity 2.0, Antigravity CLI, Antigravity IDE, or Antigravity SDK](choosing-your-surface-antigravity-2-0-antigravity-cli-antigravity-ide-or-antigra-458f7937.md) |
 | 2026-06-10 | Lyft Engineering | [Metric Semantic Layer: How Lyft Governs and Scales Key Data Definitions](metric-semantic-layer-how-lyft-governs-and-scales-key-data-definitions-3c5b3076.md) |
 | 2026-06-10 | Lyft Engineering | [From Chaos to Clarity: How We Built a Unified, Self-Routing Support Ops Ticketing System at Lyft](from-chaos-to-clarity-how-we-built-a-unified-self-routing-support-ops-ticketing--337f5cfa.md) |
+| 2026-06-10 | Google Research Blog | [New framework for auditing machine unlearning](new-framework-for-auditing-machine-unlearning-0db7513b.md) |
 | 2026-06-09 | Okta Developer Blog | [Okta Developer Connect San Francisco 2026 Recap](okta-developer-connect-san-francisco-2026-recap-a8871f30.md) |
+| 2026-06-07 | Jane Street Tech Blog | [Formal methods and the future of programming](formal-methods-and-the-future-of-programming-552b3cc9.md) |
 | 2026-06-05 | Okta Developer Blog | [The One Where I Found My Way to DevRel](the-one-where-i-found-my-way-to-devrel-290948c3.md) |
+| 2026-06-05 | Google Research Blog | [Unlocking dependable responses with Gemini Enterprise Agent Platform’s Agentic RAG](unlocking-dependable-responses-with-gemini-enterprise-agent-platform-s-agentic-r-bc21abe2.md) |
+| 2026-06-04 | Uber Engineering | [Building a File Semantic Analyzer: Guarding Outbound Data at Scale with AI](building-a-file-semantic-analyzer-guarding-outbound-data-at-scale-with-ai-6f56536b.md) |
+| 2026-06-04 | Google Research Blog | [Towards passive heart health monitoring via smartphone camera](towards-passive-heart-health-monitoring-via-smartphone-camera-b680e738.md) |
 | 2026-06-03 | Instacart Tech | [From Scoring to Spelling: Rebuilding Ads Retrieval at Instacart](from-scoring-to-spelling-rebuilding-ads-retrieval-at-instacart-d794a9cc.md) |
 | 2026-06-03 | Indeed Engineering | [Distilling Long-Tail User Behavior into Scalable Embeddings for Job Search - Indeed Engineering Blog](distilling-long-tail-user-behavior-into-scalable-embeddings-for-job-search-indee-a3140fa6.md) |
+| 2026-06-03 | Google Research Blog | [The next chapter in flood resilience: Open sourcing Google’s hydrology framework](the-next-chapter-in-flood-resilience-open-sourcing-google-s-hydrology-framework-71b92e47.md) |
 | 2026-06-02 | Instacart Tech | [Semantic IDs: Product Understanding at Scale](semantic-ids-product-understanding-at-scale-766b8d89.md) |
 | 2026-05-28 | Slack Engineering | [Slack AI: The Path to Multi-Cloud](slack-ai-the-path-to-multi-cloud-6c75284c.md) |
+| 2026-05-28 | Google Research Blog | [A New Era of Discovery: Google Research at I/O 2026](a-new-era-of-discovery-google-research-at-i-o-2026-2d40258a.md) |
 | 2026-05-27 | Yelp Engineering Blog | [Beyond the Menu Tree: How Yelp Built a Smarter Customer Success Chatbot with AI](beyond-the-menu-tree-how-yelp-built-a-smarter-customer-success-chatbot-with-ai-8f0c47f1.md) |
+| 2026-05-27 | Google Research Blog | [Private analytics via zero-trust aggregation](private-analytics-via-zero-trust-aggregation-a9e47f97.md) |
 | 2026-05-26 | Medium Engineering | [Outcomes we want to see from AI at Medium Engineering](outcomes-we-want-to-see-from-ai-at-medium-engineering-5a14ae4a.md) |
+| 2026-05-26 | Jane Street Tech Blog | [strace-ui, Bonsai_term, and the TUI renaissance](strace-ui-bonsai-term-and-the-tui-renaissance-0d718ab7.md) |
 | 2026-05-22 | Instacart Tech | [How AI Changes the Role of Applied Scientists](how-ai-changes-the-role-of-applied-scientists-17e4315d.md) |
 | 2026-05-21 | Mozilla Hacks | [Announcing Web Serial Support in Firefox – Mozilla Hacks - the Web developer blog](announcing-web-serial-support-in-firefox-mozilla-hacks-the-web-developer-blog-571a1bf7.md) |
+| 2026-05-21 | Uber Engineering | [Solving the Identity Crisis for AI Agents](solving-the-identity-crisis-for-ai-agents-d21c78f4.md) |
+| 2026-05-19 | Google Research Blog | [Empirical Research Assistance (ERA): From Nature publication to catalyzing Computational Discovery](empirical-research-assistance-era-from-nature-publication-to-catalyzing-computat-42da85fd.md) |
 | 2026-05-18 | Medium Engineering | [How we improved image download sizes on Medium with just four characters](how-we-improved-image-download-sizes-on-medium-with-just-four-characters-d67b7994.md) |
 | 2026-05-14 | Instacart Tech | [Scaling Personalized Marketing for Multi-Tenant Commerce Platforms](scaling-personalized-marketing-for-multi-tenant-commerce-platforms-471f3d18.md) |
 | 2026-05-14 | Uber Engineering | [Beyond Prediction: Solving the Multiple Knapsack Problem at Scale: How Uber Optimizes Incentives](beyond-prediction-solving-the-multiple-knapsack-problem-at-scale-how-uber-optimi-85c71984.md) |
@@ -655,62 +840,127 @@
 | 2026-05-05 | Slack Engineering | [From SSH to REST: A Security-Driven Modernization of Slack’s EMR Data Pipelines](from-ssh-to-rest-a-security-driven-modernization-of-slack-s-emr-data-pipelines-bdb42dce.md) |
 | 2026-05-05 | Mozilla Hacks | [Trustworthy JavaScript for the Open Web – Mozilla Hacks - the Web developer blog](trustworthy-javascript-for-the-open-web-mozilla-hacks-the-web-developer-blog-118e4e09.md) |
 | 2026-05-04 | Instacart Tech | [Empowering Carrot Ads with Domain Adaptive Learning](empowering-carrot-ads-with-domain-adaptive-learning-14a87c80.md) |
+| 2026-05-01 | Google Research Blog | [Catalyzing scientific impact through global partnerships and open resources](catalyzing-scientific-impact-through-global-partnerships-and-open-resources-a9ea3569.md) |
+| 2026-04-29 | Google Research Blog | [Four ways Google Research scientists have been using Empirical Research Assistance](four-ways-google-research-scientists-have-been-using-empirical-research-assistan-04ab2a50.md) |
 | 2026-04-23 | Lyft Engineering | [How We Built a Smarter Pickup Experience for Gated Communities](how-we-built-a-smarter-pickup-experience-for-gated-communities-a5e10272.md) |
+| 2026-04-22 | Jane Street Tech Blog | [Using group theory to explore the space of positional encodings for attention](using-group-theory-to-explore-the-space-of-positional-encodings-for-attention-2fa14a64.md) |
+| 2026-04-22 | Google Research Blog | [It's all about the angle: Your photos, re-composed](it-s-all-about-the-angle-your-photos-re-composed-358b884e.md) |
+| 2026-04-21 | Google Research Blog | [ReasoningBank: Enabling agents to learn from experience](reasoningbank-enabling-agents-to-learn-from-experience-a52bbfc2.md) |
+| 2026-04-16 | Google Research Blog | [Designing synthetic datasets for the real world: Mechanism design and reasoning from first principles](designing-synthetic-datasets-for-the-real-world-mechanism-design-and-reasoning-f-bad26781.md) |
+| 2026-04-16 | Google Research Blog | [AI-generated synthetic neurons speed up brain mapping](ai-generated-synthetic-neurons-speed-up-brain-mapping-5fde089c.md) |
 | 2026-04-13 | Slack Engineering | [Managing context in long-run agentic applications](managing-context-in-long-run-agentic-applications-faf455bb.md) |
+| 2026-04-13 | Google Research Blog | [Towards developing future-ready skills with generative AI](towards-developing-future-ready-skills-with-generative-ai-510bdc8d.md) |
+| 2026-04-09 | Google Research Blog | [ConvApparel: Measuring and bridging the realism gap in user simulators](convapparel-measuring-and-bridging-the-realism-gap-in-user-simulators-87907835.md) |
+| 2026-04-08 | Google Research Blog | [Improving the academic workflow: Introducing two AI agents for better figures and peer review](improving-the-academic-workflow-introducing-two-ai-agents-for-better-figures-and-61b41a42.md) |
 | 2026-04-07 | Squarespace Engineering | [How To Use Standard HTML Video & Audio Lazy-Loading on the Web Today — Squarespace Engineering Blog](how-to-use-standard-html-video-audio-lazy-loading-on-the-web-today-squarespace-e-ca4de789.md) |
+| 2026-04-03 | Google Research Blog | [Evaluating alignment of behavioral dispositions in LLMs](evaluating-alignment-of-behavioral-dispositions-in-llms-8a68248f.md) |
 | 2026-03-31 | Slack Engineering | [From Custom to Open: Scalable Network Probing and HTTP/3 Readiness with Prometheus](from-custom-to-open-scalable-network-probing-and-http-3-readiness-with-prometheu-415455a5.md) |
+| 2026-03-31 | Google Research Blog | [Building better AI benchmarks: How many raters are enough?](building-better-ai-benchmarks-how-many-raters-are-enough-beec930b.md) |
+| 2026-03-31 | Google Research Blog | [Safeguarding cryptocurrency by disclosing quantum vulnerabilities responsibly](safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly-6ada7af0.md) |
 | 2026-03-30 | Squarespace Engineering | [Squarespace & Web Standards: How We Helped Bring HTML Video & Audio Lazy Loading to Today’s Browsers — Squarespace Engineering Blog](squarespace-web-standards-how-we-helped-bring-html-video-audio-lazy-loading-to-t-88b6087f.md) |
 | 2026-03-25 | Mozilla Hacks | [Firefox Developer Edition and Beta: Try out Mozilla’s .rpm package! – Mozilla Hacks - the Web developer blog](firefox-developer-edition-and-beta-try-out-mozilla-s-rpm-package-mozilla-hacks-t-f994361a.md) |
+| 2026-03-25 | Google Research Blog | [Vibe Coding XR: Accelerating AI + XR prototyping with XR Blocks and Gemini](vibe-coding-xr-accelerating-ai-xr-prototyping-with-xr-blocks-and-gemini-dadb1fd8.md) |
+| 2026-03-24 | Google Research Blog | [TurboQuant: Redefining AI efficiency with extreme compression](turboquant-redefining-ai-efficiency-with-extreme-compression-fa8ff1bf.md) |
+| 2026-03-24 | Google Research Blog | [Mapping the modern world: How S2Vec learns the language of our cities](mapping-the-modern-world-how-s2vec-learns-the-language-of-our-cities-d4fc9eeb.md) |
 | 2026-03-19 | Slack Engineering | [How Slack Rebuilt Notifications 📣](how-slack-rebuilt-notifications-412a11c1.md) |
 | 2026-03-19 | Heroku Blog | [Heroku March 2026 Update](heroku-march-2026-update-00382d2f.md) |
 | 2026-03-19 | Heroku Blog | [Modernizing the Command Line: Heroku CLI v11](modernizing-the-command-line-heroku-cli-v11-632f1aff.md) |
+| 2026-03-19 | Heroku Blog | [Bigger Slugs and Greater Build Timeout Flexibility](bigger-slugs-and-greater-build-timeout-flexibility-fd04261c.md) |
 | 2026-03-17 | Medium Engineering | [Making AI Write Android Code Our Way: A Practical Guide to Agent Skills](making-ai-write-android-code-our-way-a-practical-guide-to-agent-skills-26910bad.md) |
+| 2026-03-17 | Heroku Blog | [Behind the Scenes: How Maintaining Cloud Native Buildpacks Powers Platforms Like Heroku](behind-the-scenes-how-maintaining-cloud-native-buildpacks-powers-platforms-like--8e4f13fc.md) |
+| 2026-03-17 | Google Research Blog | [Google Research at The Check Up: from healthcare innovation to real-world care settings](google-research-at-the-check-up-from-healthcare-innovation-to-real-world-care-se-02fb94c1.md) |
+| 2026-03-17 | Google Research Blog | [Improving breast cancer screening workflows with machine learning](improving-breast-cancer-screening-workflows-with-machine-learning-951914a7.md) |
 | 2026-03-16 | Zendesk Engineering | [What happens when code becomes abundant](what-happens-when-code-becomes-abundant-66b917df.md) |
+| 2026-03-16 | Google Research Blog | [Testing LLMs on superconductivity research questions](testing-llms-on-superconductivity-research-questions-d369e5d0.md) |
+| 2026-03-12 | Heroku Blog | [From Fragmented Logs to Full-Stack Visibility with SolarWinds Papertrail](from-fragmented-logs-to-full-stack-visibility-with-solarwinds-papertrail-b7bd2276.md) |
+| 2026-03-12 | Google Research Blog | [Protecting cities with AI-driven flash flood forecasting](protecting-cities-with-ai-driven-flash-flood-forecasting-ec25455d.md) |
+| 2026-03-12 | Google Research Blog | [Introducing Groundsource: Turning news reports into data with Gemini](introducing-groundsource-turning-news-reports-into-data-with-gemini-8f345766.md) |
 | 2026-03-11 | Uber Engineering | [How Uber Built an Agentic System to Automate Design Specs in Minutes](how-uber-built-an-agentic-system-to-automate-design-specs-in-minutes-3dbb7704.md) |
+| 2026-03-11 | Google Research Blog | [Exploring the feasibility of conversational diagnostic AI in a real-world clinical study](exploring-the-feasibility-of-conversational-diagnostic-ai-in-a-real-world-clinic-712daa8b.md) |
 | 2026-03-06 | Indeed Engineering | [Become Builders, Not Coders - Indeed Engineering Blog](become-builders-not-coders-indeed-engineering-blog-01efb4f0.md) |
+| 2026-03-06 | Heroku Blog | [Preparing for Shorter SSL/TLS Certificate Lifetimes](preparing-for-shorter-ssl-tls-certificate-lifetimes-08fe7371.md) |
+| 2026-03-06 | Google Research Blog | [WAXAL: A large-scale open resource for African language speech technology](waxal-a-large-scale-open-resource-for-african-language-speech-technology-28995abf.md) |
+| 2026-03-06 | Google Research Blog | [Where wild things roam: Identifying wildlife with SpeciesNet](where-wild-things-roam-identifying-wildlife-with-speciesnet-99943c88.md) |
+| 2026-03-04 | Google Research Blog | [Teaching LLMs to reason like Bayesians](teaching-llms-to-reason-like-bayesians-d385b256.md) |
 | 2026-03-03 | Indeed Engineering | [Bringing Lighthouse to the App: Building Performance Metrics for React Native - Indeed Engineering Blog](bringing-lighthouse-to-the-app-building-performance-metrics-for-react-native-ind-9f60588e.md) |
 | 2026-02-26 | Instacart Tech | [Our Early Journey to Transform Instacart’s Discovery Recommendations with LLMs](our-early-journey-to-transform-instacart-s-discovery-recommendations-with-llms-bc534dd0.md) |
 | 2026-02-26 | Mozilla Hacks | [Why is WebAssembly a second-class language on the web? – Mozilla Hacks - the Web developer blog](why-is-webassembly-a-second-class-language-on-the-web-mozilla-hacks-the-web-deve-02491a15.md) |
+| 2026-02-26 | Uber Engineering | [Superuser Gateway: Guardrails for Privileged Command Execution](superuser-gateway-guardrails-for-privileged-command-execution-99dbfda8.md) |
 | 2026-02-25 | Zendesk Engineering | [How to lead with compassion without losing yourself](how-to-lead-with-compassion-without-losing-yourself-3c245c0a.md) |
 | 2026-02-24 | Mozilla Hacks | [Goodbye innerHTML, Hello setHTML: Stronger XSS Protection in Firefox 148 – Mozilla Hacks - the Web developer blog](goodbye-innerhtml-hello-sethtml-stronger-xss-protection-in-firefox-148-mozilla-h-b58243c9.md) |
+| 2026-02-24 | Jane Street Tech Blog | [Can you reverse engineer our neural network?](can-you-reverse-engineer-our-neural-network-e4277e48.md) |
+| 2026-02-19 | Heroku Blog | [Whats New in Heroku AI: New Models and a Flexible Standard Plan](whats-new-in-heroku-ai-new-models-and-a-flexible-standard-plan-2a20343f.md) |
+| 2026-02-17 | Heroku Blog | [Code Execution Sandbox for Agents on Heroku](code-execution-sandbox-for-agents-on-heroku-8cf8dc4c.md) |
+| 2026-02-17 | Google Research Blog | [Teaching AI to read a map](teaching-ai-to-read-a-map-e75a08c7.md) |
+| 2026-02-13 | Heroku Blog | [Building AI-Powered Observability with Heroku Managed Inference and Agents](building-ai-powered-observability-with-heroku-managed-inference-and-agents-c455e7cd.md) |
 | 2026-02-12 | Mozilla Hacks | [Launching Interop 2026 – Mozilla Hacks - the Web developer blog](launching-interop-2026-mozilla-hacks-the-web-developer-blog-5f12a076.md) |
+| 2026-02-11 | Jane Street Tech Blog | [Results from the Advent of FPGA Challenge](results-from-the-advent-of-fpga-challenge-411498e8.md) |
+| 2026-02-11 | Heroku Blog | [Heroku and GitHub Enterprise Server: Stronger Security, Seamless Delivery](heroku-and-github-enterprise-server-stronger-security-seamless-delivery-108c67c6.md) |
+| 2026-02-11 | Google Research Blog | [Scheduling in a changing world: Maximizing throughput with time-varying capacity](scheduling-in-a-changing-world-maximizing-throughput-with-time-varying-capacity-5a3ce6ec.md) |
 | 2026-02-10 | Okta Developer Blog | [Make Secure App-to-App Connections Using Cross App Access](make-secure-app-to-app-connections-using-cross-app-access-72d40eb6.md) |
+| 2026-02-10 | Google Research Blog | [Beyond one-on-one: Authoring, simulating, and testing dynamic human-AI group conversations](beyond-one-on-one-authoring-simulating-and-testing-dynamic-human-ai-group-conver-3ae57d0c.md) |
+| 2026-02-09 | Google Research Blog | [How AI trained on birds is surfacing underwater mysteries](how-ai-trained-on-birds-is-surfacing-underwater-mysteries-f0556a1c.md) |
+| 2026-02-06 | Heroku Blog | [An Update on Heroku](an-update-on-heroku-b13f44a2.md) |
+| 2026-02-05 | Jane Street Tech Blog | [I design with Claude more than Figma now](i-design-with-claude-more-than-figma-now-a7f99437.md) |
+| 2026-02-05 | Google Research Blog | [How AI tools can redefine universal design to increase accessibility](how-ai-tools-can-redefine-universal-design-to-increase-accessibility-ac16755f.md) |
+| 2026-02-04 | Google Research Blog | [​Sequential Attention: Making AI models leaner and faster without sacrificing accuracy](sequential-attention-making-ai-models-leaner-and-faster-without-sacrificing-accu-262858e6.md) |
+| 2026-02-03 | Google Research Blog | [Collaborating on a nationwide randomized study of AI in real-world virtual care](collaborating-on-a-nationwide-randomized-study-of-ai-in-real-world-virtual-care-2b495a33.md) |
+| 2026-01-29 | Heroku Blog | [Building AI Search on Heroku](building-ai-search-on-heroku-9874e196.md) |
+| 2026-01-28 | Google Research Blog | [Towards a science of scaling agent systems: When and why agent systems work](towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work-9566a2d6.md) |
+| 2026-01-27 | Google Research Blog | [ATLAS: Practical scaling laws for multilingual models](atlas-practical-scaling-laws-for-multilingual-models-69dc99be.md) |
+| 2026-01-23 | Google Research Blog | [Introducing GIST: The Next Stage in Smart Sampling](introducing-gist-the-next-stage-in-smart-sampling-b7c4c01b.md) |
+| 2026-01-22 | Google Research Blog | [Small models, big results: Achieving superior intent extraction through decomposition](small-models-big-results-achieving-superior-intent-extraction-through-decomposit-17893d1f.md) |
+| 2026-01-06 | Jane Street Tech Blog | [Fun with Algebraic Effects - from Toy Examples to Hardcaml Simulations](fun-with-algebraic-effects-from-toy-examples-to-hardcaml-simulations-279cbc4c.md) |
+| 2025-12-03 | Jane Street Tech Blog | [Getting from tested to battle-tested](getting-from-tested-to-battle-tested-694943ae.md) |
+| 2025-11-24 | Jane Street Tech Blog | [Advent of FPGA — A Jane Street Challenge](advent-of-fpga-a-jane-street-challenge-39b3599e.md) |
 | 2025-11-11 | Indeed Engineering | [Normalized Entropy or Apply Rate? Evaluation Metrics for Online Modeling Experiments - Indeed Engineering Blog](normalized-entropy-or-apply-rate-evaluation-metrics-for-online-modeling-experime-310861b7.md) |
 | 2025-10-29 | Medium Engineering | [We’re Hiring a Principal Backend Engineer to Shape the Future of Medium](we-re-hiring-a-principal-backend-engineer-to-shape-the-future-of-medium-aa195494.md) |
 | 2025-10-20 | Canva Developers Blog (Engineering) | [AI Interview Success: An Interviewer's Inside Guide - Canva Engineering Blog](ai-interview-success-an-interviewer-s-inside-guide-canva-engineering-blog-976f80d7.md) |
 | 2025-10-10 | Squarespace Engineering | [Making Documentation Simpler and Practical: Our Docs-as-Code Journey — Squarespace Engineering Blog](making-documentation-simpler-and-practical-our-docs-as-code-journey-squarespace--ffac2934.md) |
 | 2025-10-06 | Medium Engineering | [Medium Android App — Migrating from Apollo Kotlin 3 to 4: Lessons Learned](medium-android-app-migrating-from-apollo-kotlin-3-to-4-lessons-learned-43b78d06.md) |
 | 2025-10-02 | Uber Engineering | [How Uber Standardized Mobile Analytics for Cross-Platform Insights](how-uber-standardized-mobile-analytics-for-cross-platform-insights-69f4cf82.md) |
+| 2025-09-18 | Uber Engineering | [Adding Determinism and Safety to Uber IAM Policy Changes](adding-determinism-and-safety-to-uber-iam-policy-changes-9441a9e2.md) |
 | 2025-09-09 | Medium Engineering | [Engineering stories behind the Medium Daily Digest Algorithm: Part 2](engineering-stories-behind-the-medium-daily-digest-algorithm-part-2-4e8d9cc4.md) |
 | 2025-09-07 | Zendesk Engineering | [Heartbeats](heartbeats-052b1a46.md) |
+| 2025-08-27 | Jane Street Tech Blog | [What the interns have wrought, 2025 edition](what-the-interns-have-wrought-2025-edition-4ccd0e83.md) |
 | 2025-08-19 | Mozilla Hacks | [CRLite: Fast, private, and comprehensive certificate revocation checking in Firefox – Mozilla Hacks - the Web developer blog](crlite-fast-private-and-comprehensive-certificate-revocation-checking-in-firefox-0a30c896.md) |
 | 2025-08-12 | Uber Engineering | [uReview: Scalable, Trustworthy GenAI for Code Review at Uber](ureview-scalable-trustworthy-genai-for-code-review-at-uber-c0f350a6.md) |
 | 2025-08-06 | Canva Developers Blog (Engineering) | [From Intern Project to Production: How I Shipped the Draw Tool for Canva's Present Mode - Canva Engineering Blog](from-intern-project-to-production-how-i-shipped-the-draw-tool-for-canva-s-presen-e6cb3f5b.md) |
+| 2025-07-02 | Jane Street Tech Blog | [A Higgs-bugson in the Linux Kernel](a-higgs-bugson-in-the-linux-kernel-40b9f58f.md) |
 | 2025-06-30 | Zendesk Engineering | [Unleashing the Magic of Zendesk Datastore Management: Your One-Stop Self-Service Hub!](unleashing-the-magic-of-zendesk-datastore-management-your-one-stop-self-service--a44e2318.md) |
 | 2025-06-26 | Twitch Engineering Blog | [Leveling Up Customer Experience Monitoring at Twitch: The QoUX Journey](leveling-up-customer-experience-monitoring-at-twitch-the-qoux-journey-bd12bcd0.md) |
 | 2025-06-20 | Canva Developers Blog (Engineering) | [Measuring Commercial Impact at Scale at Canva - Canva Engineering Blog](measuring-commercial-impact-at-scale-at-canva-canva-engineering-blog-342b4ce8.md) |
 | 2025-06-19 | Zendesk Engineering | [A Journey to Empowerment: How Zendesk Engineers Transformed Infrastructure Provisioning](a-journey-to-empowerment-how-zendesk-engineers-transformed-infrastructure-provis-c716b1f6.md) |
+| 2025-06-18 | Uber Engineering | [Automating Kerberos Keytab Rotation at Uber](automating-kerberos-keytab-rotation-at-uber-19345e2c.md) |
+| 2025-06-14 | Jane Street Tech Blog | [Introducing OxCaml](introducing-oxcaml-62106b10.md) |
 | 2025-06-11 | Canva Developers Blog (Engineering) | [Yes, You Can Use AI in Our Interviews. In fact, we insist - Canva Engineering Blog](yes-you-can-use-ai-in-our-interviews-in-fact-we-insist-canva-engineering-blog-88d61cb9.md) |
 | 2025-06-08 | Zendesk Engineering | [Connecting Applications to Self-Service Datastores](connecting-applications-to-self-service-datastores-0832e8a2.md) |
 | 2025-06-03 | Indeed Engineering | [The Agentic Identity Journey - Indeed Engineering Blog](the-agentic-identity-journey-indeed-engineering-blog-8f2fab18.md) |
 | 2025-05-15 | Uber Engineering | [Building Uber’s Multi-Cloud Secrets Management Platform to Enhance Security](building-uber-s-multi-cloud-secrets-management-platform-to-enhance-security-f7dd6858.md) |
 | 2025-05-13 | Squarespace Engineering | [Leveraging Change Data Capture For Database Migrations At Scale — Squarespace Engineering Blog](leveraging-change-data-capture-for-database-migrations-at-scale-squarespace-engi-c08e96c8.md) |
 | 2025-03-25 | Mozilla Hacks | [Improving Firefox Stability in the Enterprise by Reducing DLL Injection – Mozilla Hacks - the Web developer blog](improving-firefox-stability-in-the-enterprise-by-reducing-dll-injection-mozilla--3ff41fae.md) |
+| 2025-03-22 | Jane Street Tech Blog | [Advent of Hardcaml](advent-of-hardcaml-e70591bd.md) |
 | 2025-02-24 | Canva Developers Blog (Engineering) | [Behind the scenes of Canva's DesignDNA campaign - Canva Engineering Blog](behind-the-scenes-of-canva-s-designdna-campaign-canva-engineering-blog-cb3fe09c.md) |
 | 2025-02-13 | Mozilla Hacks | [Launching Interop 2025 – Mozilla Hacks - the Web developer blog](launching-interop-2025-mozilla-hacks-the-web-developer-blog-e67d0a8b.md) |
 | 2025-01-28 | Canva Developers Blog (Engineering) | [Image replacement in Canva designs using reverse image search - Canva Engineering Blog](image-replacement-in-canva-designs-using-reverse-image-search-canva-engineering--39499127.md) |
+| 2025-01-24 | Jane Street Tech Blog | [How we accidentally built a better build system for OCaml](how-we-accidentally-built-a-better-build-system-for-ocaml-c537b7fb.md) |
 | 2025-01-06 | Canva Developers Blog (Engineering) | [The foundations of Canva’s continuous data platform with Snowpipe Streaming - Canva Engineering Blog](the-foundations-of-canva-s-continuous-data-platform-with-snowpipe-streaming-canv-08e26a80.md) |
 | 2024-12-05 | Twitch Engineering Blog | [Views pwn Tables as data interfaces](views-pwn-tables-as-data-interfaces-90c0a0ca.md) |
 | 2024-12-04 | Mozilla Hacks | [Introducing Uniffi for React Native: Rust-Powered Turbo Modules – Mozilla Hacks - the Web developer blog](introducing-uniffi-for-react-native-rust-powered-turbo-modules-mozilla-hacks-the-c89a3d8f.md) |
 | 2024-11-14 | Uber Engineering | [Unified Checkout: Streamlining Uber’s Payment Ecosystem](unified-checkout-streamlining-uber-s-payment-ecosystem-7564f78b.md) |
 | 2024-10-16 | Mozilla Hacks | [Llamafile v0.8.14: a new UI, performance gains, and more – Mozilla Hacks - the Web developer blog](llamafile-v0-8-14-a-new-ui-performance-gains-and-more-mozilla-hacks-the-web-deve-103b749c.md) |
 | 2024-10-11 | Cockroach Labs Blog | [Cockroach Labs](cockroach-labs-50e421d3.md) |
+| 2024-10-04 | Jane Street Tech Blog | [Developer education at Jane Street](developer-education-at-jane-street-5906cce1.md) |
+| 2024-09-26 | Elastic Blog | [How are GenAI and data analytics reshaping the public sector?](how-are-genai-and-data-analytics-reshaping-the-public-sector-e1962a10.md) |
 | 2024-09-24 | Uber Engineering | [How to Measure Design System at Scale](how-to-measure-design-system-at-scale-1552be56.md) |
 | 2024-09-12 | Uber Engineering | [Transforming Executive Travel: Delegate Booking with Uber](transforming-executive-travel-delegate-booking-with-uber-167b0376.md) |
+| 2024-08-29 | Jane Street Tech Blog | [ICFP 2024](icfp-2024-f1d6bd1b.md) |
+| 2024-08-26 | Jane Street Tech Blog | [What the interns have wrought, 2024 edition](what-the-interns-have-wrought-2024-edition-96e07441.md) |
 | 2024-08-08 | Mozilla Hacks | [0Din: A GenAI Bug Bounty Program – Securing Tomorrow’s AI Together – Mozilla Hacks - the Web developer blog](0din-a-genai-bug-bounty-program-securing-tomorrow-s-ai-together-mozilla-hacks-th-1580c7df.md) |
 | 2024-08-07 | Mozilla Hacks | [Announcing Official Puppeteer Support for Firefox – Mozilla Hacks - the Web developer blog](announcing-official-puppeteer-support-for-firefox-mozilla-hacks-the-web-develope-8dcadf40.md) |
 | 2024-08-06 | Indeed Engineering | [How Indeed Replaced Its CI Platform with Gitlab CI - Indeed Engineering Blog](how-indeed-replaced-its-ci-platform-with-gitlab-ci-indeed-engineering-blog-c70b0c5c.md) |
 | 2024-07-25 | Uber Engineering | [Pickup in 3 minutes: Uber’s implementation of Live Activity on iOS](pickup-in-3-minutes-uber-s-implementation-of-live-activity-on-ios-f7849f1e.md) |
+| 2024-07-22 | Jane Street Tech Blog | [Visualizing piecewise linear neural networks](visualizing-piecewise-linear-neural-networks-b13a94ce.md) |
 | 2024-07-12 | Squarespace Engineering | [Unfold's Modern Mobile Release Process and the Subtle Art of Making Them Boring — Squarespace Engineering Blog](unfold-s-modern-mobile-release-process-and-the-subtle-art-of-making-them-boring--80bb9077.md) |
 | 2024-07-03 | Indeed Engineering | [Secure Workload Identity with SPIRE and OIDC: A Guide for Kubernetes and Istio Users - Indeed Engineering Blog](secure-workload-identity-with-spire-and-oidc-a-guide-for-kubernetes-and-istio-us-fc0ff05d.md) |
 | 2024-06-27 | Mozilla Hacks | [Snapshots for IPC Fuzzing – Mozilla Hacks - the Web developer blog](snapshots-for-ipc-fuzzing-mozilla-hacks-the-web-developer-blog-118766e7.md) |
@@ -727,93 +977,204 @@
 | 2023-12-06 | Squarespace Engineering | [Outro: What You Did and What’s Next — Squarespace Engineering Blog](outro-what-you-did-and-what-s-next-squarespace-engineering-blog-80d707f7.md) |
 | 2023-12-05 | Squarespace Engineering | [Part 4: Test, Edit, And Publish Content — Squarespace Engineering Blog](part-4-test-edit-and-publish-content-squarespace-engineering-blog-4dc45760.md) |
 | 2023-11-28 | Squarespace Engineering | [Part 3: Draft Content That’s Accurate, Consistent, And Concise — Squarespace Engineering Blog](part-3-draft-content-that-s-accurate-consistent-and-concise-squarespace-engineer-97b4e82f.md) |
+| 2023-11-07 | Elastic Blog | [Elastic 8.11 includes ES/QL and Elastic Learned Sparse EncodeR (ELSER)](elastic-8-11-includes-es-ql-and-elastic-learned-sparse-encoder-elser-ce124502.md) |
 | 2023-10-18 | Shopify Engineering | [Introducing Ruvy - Shopify](introducing-ruvy-shopify-01bc9ac2.md) |
 | 2023-09-28 | Twitch Engineering Blog | [Twitch State of Engineering 2023](twitch-state-of-engineering-2023-e0877936.md) |
 | 2023-09-22 | Elastic Blog | [Managed Service Provider (MSP), Elastic Partners, Elastic Solutions](managed-service-provider-msp-elastic-partners-elastic-solutions-3010521b.md) |
 | 2023-09-19 | Stitch Fix Technology | [Towards Service Deployment Agility / Stitch Fix Technology – Multithreaded](towards-service-deployment-agility-stitch-fix-technology-multithreaded-e3cc0450.md) |
+| 2023-09-12 | Elastic Blog | [More goodness in 8.10 for CCS & Elastic AI Assistant for Security](more-goodness-in-8-10-for-ccs-elastic-ai-assistant-for-security-61663c26.md) |
+| 2023-09-12 | Jane Street Tech Blog | [What the interns have wrought, 2023 edition](what-the-interns-have-wrought-2023-edition-ee388c81.md) |
 | 2023-09-11 | Shopify Engineering | [Building a ShopifyQL Code Editor - Shopify](building-a-shopifyql-code-editor-shopify-127d1789.md) |
+| 2023-09-01 | Jane Street Tech Blog | [Oxidizing OCaml: Data Race Freedom](oxidizing-ocaml-data-race-freedom-cdddcbcb.md) |
+| 2023-08-29 | Elastic Blog | [Elastic wins Google Cloud's Global Technology Partner of the Year Award](elastic-wins-google-cloud-s-global-technology-partner-of-the-year-award-0ca14545.md) |
 | 2023-08-16 | High Scalability | [The Swedbank Outage shows that Change Controls don't work - High Scalability -](the-swedbank-outage-shows-that-change-controls-don-t-work-high-scalability-c66b96b8.md) |
 | 2023-07-26 | Shopify Engineering | [Shopify’s platform is the Web platform - Shopify](shopify-s-platform-is-the-web-platform-shopify-451d5a04.md) |
 | 2023-07-16 | High Scalability | [Lessons Learned Running Presto at Meta Scale - High Scalability -](lessons-learned-running-presto-at-meta-scale-high-scalability-dacebac2.md) |
 | 2023-07-16 | High Scalability | [Gossip Protocol Explained - High Scalability -](gossip-protocol-explained-high-scalability-42b7226d.md) |
+| 2023-07-06 | Jane Street Tech Blog | [We’re sponsoring SoME3](we-re-sponsoring-some3-9005b764.md) |
+| 2023-06-21 | Jane Street Tech Blog | [Oxidizing OCaml: Rust-Style Ownership](oxidizing-ocaml-rust-style-ownership-d98cbd35.md) |
 | 2023-06-16 | Groupon Product and Engineering | [Cloud Cost Mindset](cloud-cost-mindset-fdcdb569.md) |
 | 2023-06-13 | Stitch Fix Technology | [Ariadne: building a custom observability UI for personalized search / Stitch Fix Technology – Multithreaded](ariadne-building-a-custom-observability-ui-for-personalized-search-stitch-fix-te-f85ea463.md) |
 | 2023-06-08 | Stitch Fix Technology | [Accelerating AI: Implementing Multi-GPU Distributed Training for Personalized Recommendations / Stitch Fix Technology – Multithreaded](accelerating-ai-implementing-multi-gpu-distributed-training-for-personalized-rec-82ebc769.md) |
+| 2023-05-26 | Jane Street Tech Blog | [Oxidizing OCaml: Locality](oxidizing-ocaml-locality-adecd2b3.md) |
+| 2023-05-25 | Elastic Blog | [Enhance synthetics monitoring, semantic search, and security with Elastic 8.8](enhance-synthetics-monitoring-semantic-search-and-security-with-elastic-8-8-7334d880.md) |
+| 2023-04-14 | Jane Street Tech Blog | [Building reproducible Python environments with XARs](building-reproducible-python-environments-with-xars-73ad6964.md) |
 | 2023-03-06 | Stitch Fix Technology | [A New Era of Creativity: Expert-in-the-loop Generative AI at Stitch Fix / Stitch Fix Technology – Multithreaded](a-new-era-of-creativity-expert-in-the-loop-generative-ai-at-stitch-fix-stitch-fi-8c59b091.md) |
 | 2023-02-22 | High Scalability | [Consistent hashing algorithm - High Scalability -](consistent-hashing-algorithm-high-scalability-b5f0a708.md) |
 | 2023-02-14 | Shopify Engineering | [ShopifyQL Notebooks: Simplifying Querying with Commerce Data Models - Shopify](shopifyql-notebooks-simplifying-querying-with-commerce-data-models-shopify-b2f494e2.md) |
 | 2023-02-01 | Stitch Fix Technology | [Polymorphic, Recursive Interfaces Using Go Generics / Stitch Fix Technology – Multithreaded](polymorphic-recursive-interfaces-using-go-generics-stitch-fix-technology-multith-c89643a6.md) |
+| 2023-01-10 | Elastic Blog | [Accelerate root cause analysis, response times, and more with Elastic 8.6](accelerate-root-cause-analysis-response-times-and-more-with-elastic-8-6-2d32b87a.md) |
+| 2023-01-09 | Jane Street Tech Blog | [What if writing tests was a joyful experience?](what-if-writing-tests-was-a-joyful-experience-c9e6e36d.md) |
 | 2023-01-03 | Stitch Fix Technology | [2022 Intern Projects / Stitch Fix Technology – Multithreaded](2022-intern-projects-stitch-fix-technology-multithreaded-52c7334c.md) |
+| 2023-01-03 | Elastic Blog | [Looking back at 2022 — Elastic year in review](looking-back-at-2022-elastic-year-in-review-708deb0e.md) |
 | 2022-12-16 | High Scalability | [What is Cloud Computing? According to ChatGPT. - High Scalability -](what-is-cloud-computing-according-to-chatgpt-high-scalability-3fc5bb49.md) |
 | 2022-12-14 | Stitch Fix Technology | [Leveraging the Plain Old Python Function / Stitch Fix Technology – Multithreaded](leveraging-the-plain-old-python-function-stitch-fix-technology-multithreaded-de2ddd72.md) |
+| 2022-12-07 | Jane Street Tech Blog | [Accelerating zk-SNARKs - MSM and NTT algorithms on FPGAs with Hardcaml](accelerating-zk-snarks-msm-and-ntt-algorithms-on-fpgas-with-hardcaml-cfaf9664.md) |
 | 2022-12-02 | High Scalability | [Stuff The Internet Says On Scalability For December 2nd, 2022 - High Scalability -](stuff-the-internet-says-on-scalability-for-december-2nd-2022-high-scalability-fbc1c8a1.md) |
+| 2022-11-23 | Jane Street Tech Blog | [Visualizing information propagation in markets](visualizing-information-propagation-in-markets-7f09e67c.md) |
+| 2022-11-17 | Jane Street Tech Blog | [Computations that differentiate, debug, and document themselves](computations-that-differentiate-debug-and-document-themselves-ffff12da.md) |
+| 2022-11-01 | Elastic Blog | [Elastic 8.5: New capabilities with our data analytics platform](elastic-8-5-new-capabilities-with-our-data-analytics-platform-3d20342c.md) |
 | 2022-10-24 | High Scalability | [The Cloud is Not a Railroad - An Argument Against the Vertical Separation of Cloud Providers - High Scalability -](the-cloud-is-not-a-railroad-an-argument-against-the-vertical-separation-of-cloud-6166a709.md) |
 | 2022-10-14 | Stitch Fix Technology | [Client Time Series Model: a Multi-Target Recommender System based on Temporally-Masked Encoders / Stitch Fix Technology – Multithreaded](client-time-series-model-a-multi-target-recommender-system-based-on-temporally-m-7b781e3d.md) |
 | 2022-10-05 | Shopify Engineering | [The Engineering Story Behind Flex Comp - Shopify](the-engineering-story-behind-flex-comp-shopify-0177e417.md) |
+| 2022-10-05 | Elastic Blog | [ElasticON, Elastic’s biggest event of the year, is back and coming to a city near you](elasticon-elastic-s-biggest-event-of-the-year-is-back-and-coming-to-a-city-near--37045ece.md) |
 | 2022-09-29 | Stitch Fix Technology | [Algo Hour - Large Scale Data & ML Monitoring with whylogs / Alessya Visnjic / Stitch Fix Technology – Multithreaded](algo-hour-large-scale-data-ml-monitoring-with-whylogs-alessya-visnjic-stitch-fix-b3778440.md) |
 | 2022-09-20 | Groupon Product and Engineering | [LoadBalancer Services using Kubernetes in Docker (kind)](loadbalancer-services-using-kubernetes-in-docker-kind-44e0ad49.md) |
 | 2022-09-12 | Groupon Product and Engineering | [Migrating to Optimizely at Groupon](migrating-to-optimizely-at-groupon-e7b9c4d0.md) |
 | 2022-09-02 | Stitch Fix Technology | [Experts in-the-Loop at Stitch Fix / Stitch Fix Technology – Multithreaded](experts-in-the-loop-at-stitch-fix-stitch-fix-technology-multithreaded-617c5bb7.md) |
 | 2022-09-01 | Groupon Product and Engineering | [Exporting Node Modules in 2022](exporting-node-modules-in-2022-e99212a1.md) |
+| 2022-08-30 | Jane Street Tech Blog | [Introducing the Jane Street Graduate Research Fellowship](introducing-the-jane-street-graduate-research-fellowship-54362f9d.md) |
+| 2022-08-25 | Jane Street Tech Blog | [What the interns have wrought, 2022 edition](what-the-interns-have-wrought-2022-edition-92f405a8.md) |
+| 2022-08-24 | Elastic Blog | [Elastic 8.4: New capabilities with our data analytics platform](elastic-8-4-new-capabilities-with-our-data-analytics-platform-dc962aca.md) |
 | 2022-07-11 | High Scalability | [Stuff The Internet Says On Scalability For July 11th, 2022 - High Scalability -](stuff-the-internet-says-on-scalability-for-july-11th-2022-high-scalability-6040a9d4.md) |
+| 2022-06-28 | Elastic Blog | [Search, observe, and protect everything, across any environment with Elastic 8.3](search-observe-and-protect-everything-across-any-environment-with-elastic-8-3-44bc26b3.md) |
 | 2022-06-22 | Twitch Engineering Blog | [Smarter, Better, Faster: Using Machine Learning to Review Emotes](smarter-better-faster-using-machine-learning-to-review-emotes-2074ca46.md) |
 | 2022-04-26 | Twitch Engineering Blog | [Ingesting Live Video Streams at Global Scale](ingesting-live-video-streams-at-global-scale-e4c154f1.md) |
+| 2022-04-21 | Elastic Blog | [Embracing the future of search relevance](embracing-the-future-of-search-relevance-83744eea.md) |
 | 2022-04-12 | Twitch Engineering Blog | [Breaking the Monolith at Twitch: Part 2](breaking-the-monolith-at-twitch-part-2-387c319d.md) |
 | 2022-03-30 | Twitch Engineering Blog | [Breaking the Monolith at Twitch: Part One](breaking-the-monolith-at-twitch-part-one-e00d143b.md) |
 | 2022-03-22 | Groupon Product and Engineering | [Varnish to Redis Migration](varnish-to-redis-migration-2b36540d.md) |
+| 2022-03-04 | Jane Street Tech Blog | [Research internships in our Tools and Compilers group](research-internships-in-our-tools-and-compilers-group-2160dbcd.md) |
+| 2022-01-14 | Jane Street Tech Blog | [How Jane Street Pairs Interns to Projects and Teams During the Software Engineering Internship](how-jane-street-pairs-interns-to-projects-and-teams-during-the-software-engineer-f35c1696.md) |
+| 2022-01-11 | Jane Street Tech Blog | [Magic-trace: Diagnosing tricky performance issues easily with Intel Processor Trace](magic-trace-diagnosing-tricky-performance-issues-easily-with-intel-processor-tra-371799b1.md) |
 | 2022-01-10 | Twitch Engineering Blog | [Automated Chaos Testing on the Front-end](automated-chaos-testing-on-the-front-end-9dc036b3.md) |
 | 2021-12-22 | Groupon Product and Engineering | [CX90: Rethinking, Redesigning and Reimplementing the Groupon User Experience](cx90-rethinking-redesigning-and-reimplementing-the-groupon-user-experience-2134a425.md) |
 | 2021-12-20 | Groupon Product and Engineering | [Felix, the “DevOps” between designers and developers](felix-the-devops-between-designers-and-developers-4b7fb675.md) |
+| 2021-12-07 | Elastic Blog | [Elastic 7.16: Gain deeper visibility into cloud-native services to drive results that matter](elastic-7-16-gain-deeper-visibility-into-cloud-native-services-to-drive-results--e15aa251.md) |
 | 2021-11-30 | Twitch Engineering Blog | [Using Algorithms to Meet Accessibility Requirements for Color Contrast](using-algorithms-to-meet-accessibility-requirements-for-color-contrast-0b339705.md) |
 | 2021-11-16 | Twitch Engineering Blog | [Defend Your Castle: High Availability for High-Stakes Cloud Services](defend-your-castle-high-availability-for-high-stakes-cloud-services-d0f6cb2a.md) |
 | 2021-11-11 | Groupon Product and Engineering | [The Responsibility of Tech: Reflections from Grace Hopper Celebration](the-responsibility-of-tech-reflections-from-grace-hopper-celebration-873c0b35.md) |
 | 2021-11-04 | Twitch Engineering Blog | [Simulated Bootstrapped A/A tests](simulated-bootstrapped-a-a-tests-44799944.md) |
 | 2021-10-29 | Groupon Product and Engineering | [Pinion — The Load Framework Part-2](pinion-the-load-framework-part-2-a687c5f2.md) |
+| 2021-10-21 | Jane Street Tech Blog | [Hiring a Developer Educator](hiring-a-developer-educator-98ae3fbf.md) |
 | 2021-10-18 | Educative Blog | [Grokking System Design Interview 2027: Modern Prep for AI Loops](grokking-system-design-interview-2027-modern-prep-for-ai-loops-86696a9c.md) |
 | 2021-10-18 | Educative Blog | [Grokking System Design Interview 2027: Modern Prep for AI Loops](grokking-system-design-interview-2027-modern-prep-for-ai-loops-c0631190.md) |
 | 2021-10-13 | Elastic Blog | [Elastic's platform: Maximizing data utility in public sector](elastic-s-platform-maximizing-data-utility-in-public-sector-117484b8.md) |
+| 2021-10-06 | Elastic Blog | [Elastic Search Platform: More data, more insight, lower cost](elastic-search-platform-more-data-more-insight-lower-cost-f6b6dc24.md) |
+| 2021-10-05 | Elastic Blog | [Elastic{ON} Global 2021: Search, solve, and succeed with Elastic](elastic-on-global-2021-search-solve-and-succeed-with-elastic-4d3a6c1a.md) |
 | 2021-09-16 | Twitch Engineering Blog | [The Quest for Fresher Stream Summaries](the-quest-for-fresher-stream-summaries-5e2bae9f.md) |
 | 2021-09-07 | Twitch Engineering Blog | [Guiding a monolith with a gentle touch: pairing codeowners and lint rules](guiding-a-monolith-with-a-gentle-touch-pairing-codeowners-and-lint-rules-f520fda5.md) |
 | 2021-09-03 | Groupon Product and Engineering | [3 Guidelines to Reduce Implementation Flaws](3-guidelines-to-reduce-implementation-flaws-a2ec4aab.md) |
+| 2021-08-26 | Jane Street Tech Blog | [Goodbye Core_kernel](goodbye-core-kernel-7a9e6816.md) |
+| 2021-08-09 | Jane Street Tech Blog | [What the interns have wrought, 2021 edition](what-the-interns-have-wrought-2021-edition-06fe1cf7.md) |
+| 2021-06-15 | Jane Street Tech Blog | [Looking for a developer experience engineer](looking-for-a-developer-experience-engineer-4ceb4620.md) |
 | 2021-03-12 | Shopify Engineering | [Capturing Every Change From Shopify’s Sharded Monolith - Shopify](capturing-every-change-from-shopify-s-sharded-monolith-shopify-c10fdef4.md) |
 | 2021 | Data Engineering Research Papers | [Lakehouse: A New Generation of Open Platforms that Unify Data Warehousing and Advanced Analytics](lakehouse-a-new-generation-of-open-platforms-that-unify-data-warehousing-and-adv-83e1aa1b.md) |
+| 2020-12-01 | Jane Street Tech Blog | [Growing the Hardcaml toolset](growing-the-hardcaml-toolset-7e6bc5e6.md) |
+| 2020-11-24 | Jane Street Tech Blog | [Announcing Our Market Prediction Kaggle Competition](announcing-our-market-prediction-kaggle-competition-74bfc1d8.md) |
+| 2020-10-06 | Jane Street Tech Blog | [Finding memory leaks with Memtrace](finding-memory-leaks-with-memtrace-2bd8e3c9.md) |
+| 2020-09-15 | Jane Street Tech Blog | [Memory allocator showdown](memory-allocator-showdown-2a1a0462.md) |
+| 2020-08-31 | Jane Street Tech Blog | [Announcing Signals and Threads, a new podcast from Jane Street](announcing-signals-and-threads-a-new-podcast-from-jane-street-a45e9547.md) |
+| 2020-08-17 | Jane Street Tech Blog | [What the interns have wrought, 2020 edition](what-the-interns-have-wrought-2020-edition-b49ea268.md) |
+| 2020-07-24 | Jane Street Tech Blog | [The Jane Street Interview Process — 2020 Edition](the-jane-street-interview-process-2020-edition-a32e7c42.md) |
+| 2020-06-22 | Jane Street Tech Blog | [Really low latency multipliers and cryptographic puzzles](really-low-latency-multipliers-and-cryptographic-puzzles-d2d92af8.md) |
+| 2020-06-01 | Jane Street Tech Blog | [Using ASCII waveforms to test hardware designs](using-ascii-waveforms-to-test-hardware-designs-4288908b.md) |
+| 2020-04-17 | Jane Street Tech Blog | [Chrome extensions: Finding the missing proof](chrome-extensions-finding-the-missing-proof-02276f0e.md) |
 | 2020-04-06 | Twitch Engineering Blog | [Twitch Studio Beta updates](twitch-studio-beta-updates-80fb88cf.md) |
+| 2020-02-20 | Jane Street Tech Blog | [Watch all of Jane Street’s tech talks](watch-all-of-jane-street-s-tech-talks-0aecdefc.md) |
+| 2020-02-03 | Jane Street Tech Blog | [Troubleshooting systemd with SystemTap](troubleshooting-systemd-with-systemtap-abc3c9e1.md) |
 | 2020 | Data Engineering Research Papers | [Delta Lake: High-Performance ACID Table Storage over Cloud Object Stores](delta-lake-high-performance-acid-table-storage-over-cloud-object-stores-607fc6ba.md) |
+| 2019-12-16 | Jane Street Tech Blog | [Using Python and OCaml in the same Jupyter notebook](using-python-and-ocaml-in-the-same-jupyter-notebook-c0fe3f69.md) |
+| 2019-12-06 | Jane Street Tech Blog | [Deep-Learning the Hardest Go Problem in the World](deep-learning-the-hardest-go-problem-in-the-world-2f1efe0d.md) |
+| 2019-10-14 | Jane Street Tech Blog | [Commas in big numbers everywhere: An OpenType adventure](commas-in-big-numbers-everywhere-an-opentype-adventure-bb06e5b9.md) |
+| 2019-08-30 | Jane Street Tech Blog | [What the interns have wrought, 2019 edition](what-the-interns-have-wrought-2019-edition-698fa43f.md) |
+| 2019-08-19 | Jane Street Tech Blog | [Using OCaml to drive a Raspberry Pi robot car](using-ocaml-to-drive-a-raspberry-pi-robot-car-4a39a97f.md) |
+| 2019-08-16 | Jane Street Tech Blog | [Do applied programming languages research at Jane Street!](do-applied-programming-languages-research-at-jane-street-72d07ae2.md) |
 | 2019-07-24 | Twitch Engineering Blog | [ThisEmoteDoesNotExist: Training a GAN for Twitch Emotes](thisemotedoesnotexist-training-a-gan-for-twitch-emotes-0dac2f0b.md) |
+| 2019-07-12 | Jane Street Tech Blog | [A look at OCaml 4.08](a-look-at-ocaml-4-08-0aaa6816.md) |
+| 2019-07-09 | Jane Street Tech Blog | [Of Pythons and Camels](of-pythons-and-camels-9a51ecbf.md) |
+| 2019-05-13 | Jane Street Tech Blog | [Thoughts from AAAI 2019](thoughts-from-aaai-2019-a8230d17.md) |
+| 2019-04-17 | Jane Street Tech Blog | [Learning ML Depth-First](learning-ml-depth-first-ffd4e0d8.md) |
 | 2019-04-10 | Twitch Engineering Blog | [Go memory ballast: How I learnt to stop worrying and love the heap](go-memory-ballast-how-i-learnt-to-stop-worrying-and-love-the-heap-a3408696.md) |
 | 2019-03-15 | Twitch Engineering Blog | [How Twitch Addresses Scalability and Authentication](how-twitch-addresses-scalability-and-authentication-523a4a5d.md) |
+| 2019-02-28 | Jane Street Tech Blog | [Machining the ultimate hackathon prize](machining-the-ultimate-hackathon-prize-1c99f8bc.md) |
+| 2019-02-28 | Jane Street Tech Blog | [Accelerating Self-Play Learning in Go](accelerating-self-play-learning-in-go-a54a74c0.md) |
 | 2019-02-26 | Twitch Engineering Blog | [Twitch for Android: From Meme to Dream](twitch-for-android-from-meme-to-dream-64813bf1.md) |
+| 2019-01-29 | Jane Street Tech Blog | [L2 Regularization and Batch Norm](l2-regularization-and-batch-norm-d67c5c02.md) |
+| 2019-01-15 | Jane Street Tech Blog | [A tutorial for building web applications with Incr_dom](a-tutorial-for-building-web-applications-with-incr-dom-0faddd93.md) |
 | 2019 | Data Science Research Papers | [Reconciling modern machine-learning practice and the classical bias-variance trade-off](reconciling-modern-machine-learning-practice-and-the-classical-bias-variance-tra-7cacd92c.md) |
 | 2018-12-19 | Twitch Engineering Blog | [How VP9 delivers value for Twitch’s esports live streaming](how-vp9-delivers-value-for-twitch-s-esports-live-streaming-fd4fcc6b.md) |
+| 2018-09-26 | Jane Street Tech Blog | [How to shuffle a big dataset](how-to-shuffle-a-big-dataset-9a54cd84.md) |
+| 2018-09-20 | Jane Street Tech Blog | [Deep learning experiments in OCaml](deep-learning-experiments-in-ocaml-c2f2fd88.md) |
+| 2018-08-06 | Jane Street Tech Blog | [What the interns have wrought, 2018 edition](what-the-interns-have-wrought-2018-edition-805f03e5.md) |
+| 2018-06-29 | Jane Street Tech Blog | [Plans for OCaml 4.08](plans-for-ocaml-4-08-0e8f762f.md) |
 | 2018-05-14 | Twitch Engineering Blog | [Artisanal Objective-C Sum Types](artisanal-objective-c-sum-types-8f2fb92f.md) |
+| 2018-04-22 | Jane Street Tech Blog | [Repeatable exploratory programming](repeatable-exploratory-programming-3e43f776.md) |
+| 2018-04-04 | Jane Street Tech Blog | [OCaml all the way down](ocaml-all-the-way-down-a659071e.md) |
+| 2018-03-27 | Jane Street Tech Blog | [Putting the I back in IDE: Towards a Github Explorer](putting-the-i-back-in-ide-towards-a-github-explorer-cf6897c5.md) |
+| 2018-02-16 | Jane Street Tech Blog | [Learn OCaml in NYC](learn-ocaml-in-nyc-3debe71c.md) |
+| 2018-02-15 | Jane Street Tech Blog | [Proofs (and Refutations) using Z3](proofs-and-refutations-using-z3-0f962d53.md) |
+| 2018-01-16 | Twitch Engineering Blog | [Twirp: a sweet new RPC framework for Go](twirp-a-sweet-new-rpc-framework-for-go-0983518d.md) |
 | 2018 | Data Science Research Papers | [BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding](bert-pre-training-of-deep-bidirectional-transformers-for-language-understanding-9ea616bf.md) |
+| 2018 | Data Warehousing & Data Engineering Papers | [F1 Query: Declarative Querying at Scale](f1-query-declarative-querying-at-scale-d97c6523.md) |
+| 2018 | Data Warehousing & Data Engineering Papers | [Apache Calcite: A Foundational Framework for Optimized Query Processing Over Heterogeneous Data Sources](apache-calcite-a-foundational-framework-for-optimized-query-processing-over-hete-52f95c07.md) |
+| 2018 | Data Warehousing & Data Engineering Papers | [Structured Streaming: A Declarative API for Real-Time Applications in Apache Spark](structured-streaming-a-declarative-api-for-real-time-applications-in-apache-spar-f0bee906.md) |
+| 2018 | Data Warehousing & Data Engineering Papers | [Automating Large-Scale Data Quality Verification](automating-large-scale-data-quality-verification-a50a8545.md) |
+| 2017-12-20 | Jane Street Tech Blog | [Work on the OCaml compiler at Jane Street!](work-on-the-ocaml-compiler-at-jane-street-1d524cf2.md) |
+| 2017-12-01 | Twitch Engineering Blog | [Twitch invites you to take on the ICME 2018 Grand Challenge](twitch-invites-you-to-take-on-the-icme-2018-grand-challenge-7fcbf42e.md) |
+| 2017-10-31 | Jane Street Tech Blog | [Does batch size matter?](does-batch-size-matter-ee425bf0.md) |
+| 2017-10-29 | Jane Street Tech Blog | [How Jane Street Does Code Review (Jane Street Tech Talk)](how-jane-street-does-code-review-jane-street-tech-talk-85dce46d.md) |
+| 2017-10-23 | Twitch Engineering Blog | [Live Video Transmuxing/Transcoding: FFmpeg vs TwitchTranscoder, Part II](live-video-transmuxing-transcoding-ffmpeg-vs-twitchtranscoder-part-ii-a82980c2.md) |
+| 2017-10-10 | Twitch Engineering Blog | [Live Video Transmuxing/Transcoding: FFmpeg vs TwitchTranscoder, Part I](live-video-transmuxing-transcoding-ffmpeg-vs-twitchtranscoder-part-i-14cffdee.md) |
+| 2017-09-26 | Jane Street Tech Blog | [Jane Street Tech Talk, Verifying Network Data Planes](jane-street-tech-talk-verifying-network-data-planes-3ce54a48.md) |
+| 2017-08-28 | Jane Street Tech Blog | [Real world machine learning (part 1)](real-world-machine-learning-part-1-7219fe1e.md) |
+| 2017-08-25 | Jane Street Tech Blog | [How to design a tree diffing algorithm](how-to-design-a-tree-diffing-algorithm-d4d97e83.md) |
+| 2017-08-24 | Jane Street Tech Blog | [Ironing out your development style](ironing-out-your-development-style-3d6bb487.md) |
+| 2017-08-16 | Jane Street Tech Blog | [Hiring an FPGA engineer](hiring-an-fpga-engineer-5ae90ac7.md) |
+| 2017-04-25 | Twitch Engineering Blog | [Investigating React Native](investigating-react-native-fedb5527.md) |
+| 2017-04-04 | Twitch Engineering Blog | [Segment-based rate control of video encoder for live ABR streaming](segment-based-rate-control-of-video-encoder-for-live-abr-streaming-bc2fd561.md) |
+| 2017-03-24 | Twitch Engineering Blog | [CocoaPods for Development-Time Modularity](cocoapods-for-development-time-modularity-0be6a3b1.md) |
 | 2017 | Data Science Research Papers | [LightGBM: A Highly Efficient Gradient Boosting Decision Tree](lightgbm-a-highly-efficient-gradient-boosting-decision-tree-7b4cae14.md) |
 | 2017 | Data Science Research Papers | [Attention Is All You Need](attention-is-all-you-need-dd93e904.md) |
+| 2016-10-18 | Twitch Engineering Blog | [Twitch comes to GHC 2016](twitch-comes-to-ghc-2016-b939f166.md) |
+| 2016-10-11 | Twitch Engineering Blog | [How Twitch uses PostgreSQL](how-twitch-uses-postgresql-63a8205e.md) |
+| 2016-09-20 | Twitch Engineering Blog | [iOS versioning](ios-versioning-eb26d6e2.md) |
+| 2016-08-08 | Twitch Engineering Blog | [Improving Chat Rendering Performance](improving-chat-rendering-performance-6c7a6ba0.md) |
+| 2016-08-04 | Twitch Engineering Blog | [Twitch goes to GopherCon 2016](twitch-goes-to-gophercon-2016-b139fa3c.md) |
+| 2016-07-29 | Twitch Engineering Blog | [Twitch Hosts Girls Who Code](twitch-hosts-girls-who-code-69582add.md) |
+| 2016-07-15 | Twitch Engineering Blog | [High Performing Native Chat on Twitch](high-performing-native-chat-on-twitch-82540df0.md) |
+| 2016-07-12 | Twitch Engineering Blog | [What makes a great data science team?](what-makes-a-great-data-science-team-cf70335f.md) |
+| 2016-07-05 | Twitch Engineering Blog | [Go’s march to low-latency GC](go-s-march-to-low-latency-gc-edd3481c.md) |
+| 2016-03-09 | Twitch Engineering Blog | [Building a Better Twitch — Updating to HTTPS](building-a-better-twitch-updating-to-https-7ba38cf8.md) |
 | 2016 | Data Science Research Papers | [XGBoost: A Scalable Tree Boosting System](xgboost-a-scalable-tree-boosting-system-d3d24e04.md) |
 | 2016 | Distributed Systems & Data Papers | [Delta State Replicated Data Types](delta-state-replicated-data-types-bf24531d.md) |
+| 2015-12-18 | Twitch Engineering Blog | [Twitch Engineering: An Introduction and Overview](twitch-engineering-an-introduction-and-overview-f9bf0014.md) |
 | 2015 | Data Engineering Research Papers | [The Dataflow Model: A Practical Approach to Balancing Correctness, Latency, and Cost](the-dataflow-model-a-practical-approach-to-balancing-correctness-latency-and-cos-72285a27.md) |
 | 2015 | Data Science Research Papers | [Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift](batch-normalization-accelerating-deep-network-training-by-reducing-internal-cova-e164a345.md) |
 | 2015 | Data Science Research Papers | [Deep Residual Learning for Image Recognition](deep-residual-learning-for-image-recognition-acbf8358.md) |
 | 2015 | Data Engineering Research Papers | [Spark SQL: Relational Data Processing in Spark](spark-sql-relational-data-processing-in-spark-08a9d765.md) |
 | 2015 | Data Science Research Papers | [Hidden Technical Debt in Machine Learning Systems](hidden-technical-debt-in-machine-learning-systems-d8727404.md) |
+| 2015 | Data Warehousing & Data Engineering Papers | [Impala: A Modern, Open-Source SQL Engine for Hadoop](impala-a-modern-open-source-sql-engine-for-hadoop-2149d5f9.md) |
+| 2015 | Data Warehousing & Data Engineering Papers | [Apache Flink: Stream and Batch Processing in a Single Engine](apache-flink-stream-and-batch-processing-in-a-single-engine-acf1f0b4.md) |
 | 2014 | Data Science Research Papers | [Adam: A Method for Stochastic Optimization](adam-a-method-for-stochastic-optimization-18b66c24.md) |
 | 2014 | Data Science Research Papers | [Dropout: A Simple Way to Prevent Neural Networks from Overfitting](dropout-a-simple-way-to-prevent-neural-networks-from-overfitting-39d3feb8.md) |
 | 2014 | Data Science Research Papers | [Generative Adversarial Networks](generative-adversarial-networks-f8048365.md) |
+| 2014 | Data Warehousing & Data Engineering Papers | [Mesa: Geo-Replicated, Near Real-Time, Scalable Data Warehousing](mesa-geo-replicated-near-real-time-scalable-data-warehousing-bd3ce595.md) |
+| 2014 | Data Warehousing & Data Engineering Papers | [Druid: A Real-time Analytical Data Store](druid-a-real-time-analytical-data-store-5ae028be.md) |
 | 2013 | Data Science Research Papers | [Efficient Estimation of Word Representations in Vector Space](efficient-estimation-of-word-representations-in-vector-space-804a8641.md) |
 | 2013 | Data Science Research Papers | [Auto-Encoding Variational Bayes](auto-encoding-variational-bayes-57987884.md) |
 | 2013 | Distributed Systems & Data Papers | [Naiad: A Timely Dataflow System](naiad-a-timely-dataflow-system-b56f632c.md) |
+| 2013 | Data Warehousing & Data Engineering Papers | [F1: A Distributed SQL Database That Scales](f1-a-distributed-sql-database-that-scales-936e1054.md) |
+| 2013 | Data Warehousing & Data Engineering Papers | [Shark: SQL and Rich Analytics at Scale](shark-sql-and-rich-analytics-at-scale-4b036035.md) |
+| 2013 | Data Warehousing & Data Engineering Papers | [MillWheel: Fault-Tolerant Stream Processing at Internet Scale](millwheel-fault-tolerant-stream-processing-at-internet-scale-6bf49609.md) |
 | 2012-01-11 | Shopify Engineering | [Webhook Best Practices - Shopify](webhook-best-practices-shopify-af7094ac.md) |
 | 2012 | Data Engineering Research Papers | [Spanner: Google's Globally-Distributed Database](spanner-google-s-globally-distributed-database-68b689a8.md) |
 | 2012 | Data Engineering Research Papers | [Resilient Distributed Datasets: A Fault-Tolerant Abstraction for In-Memory Cluster Computing](resilient-distributed-datasets-a-fault-tolerant-abstraction-for-in-memory-cluste-6b71353a.md) |
+| 2012 | Data Warehousing & Data Engineering Papers | [The Vertica Analytic Database: C-Store 7 Years Later](the-vertica-analytic-database-c-store-7-years-later-584f91a9.md) |
 | 2011 | Data Science Research Papers | [Scikit-learn: Machine Learning in Python](scikit-learn-machine-learning-in-python-89f850c1.md) |
 | 2011 | Data Engineering Research Papers | [Kafka: a Distributed Messaging System for Log Processing](kafka-a-distributed-messaging-system-for-log-processing-a01c66c9.md) |
+| 2011 | Data Warehousing & Data Engineering Papers | [Efficiently Compiling Efficient Query Plans for Modern Hardware](efficiently-compiling-efficient-query-plans-for-modern-hardware-d98aceac.md) |
+| 2011 | Data Warehousing & Data Engineering Papers | [Megastore: Providing Scalable, Highly Available Storage for Interactive Services](megastore-providing-scalable-highly-available-storage-for-interactive-services-333aac75.md) |
 | 2010 | Data Engineering Research Papers | [Dremel: Interactive Analysis of Web-Scale Datasets](dremel-interactive-analysis-of-web-scale-datasets-a0fe7ba3.md) |
 | 2010 | Data Engineering Research Papers | [Pregel: A System for Large-Scale Graph Processing](pregel-a-system-for-large-scale-graph-processing-2b52584d.md) |
 | 2010 | Distributed Systems & Data Papers | [Spark: Cluster Computing with Working Sets](spark-cluster-computing-with-working-sets-2ae92ee7.md) |
+| 2010 | Data Warehousing & Data Engineering Papers | [Large-scale Incremental Processing Using Distributed Transactions and Notifications](large-scale-incremental-processing-using-distributed-transactions-and-notificati-79919438.md) |
+| 2010 | Data Warehousing & Data Engineering Papers | [Cassandra: A Decentralized Structured Storage System](cassandra-a-decentralized-structured-storage-system-00b36969.md) |
 | 2008 | Data Science Research Papers | [Visualizing Data using t-SNE](visualizing-data-using-t-sne-419fab5e.md) |
 | 2007 | Distributed Systems & Data Papers | [Dynamo: Amazon's Highly Available Key-value Store](dynamo-amazon-s-highly-available-key-value-store-db02ea51.md) |
 | 2006 | Data Engineering Research Papers | [Bigtable: A Distributed Storage System for Structured Data](bigtable-a-distributed-storage-system-for-structured-data-8e727122.md) |
 | 2005 | Data Engineering Research Papers | [C-Store: A Column-oriented DBMS](c-store-a-column-oriented-dbms-c46701dc.md) |
+| 2005 | Data Warehousing & Data Engineering Papers | [MonetDB/X100: Hyper-Pipelining Query Execution](monetdb-x100-hyper-pipelining-query-execution-78da81da.md) |
 | 2004 | Data Engineering Research Papers | [MapReduce: Simplified Data Processing on Large Clusters](mapreduce-simplified-data-processing-on-large-clusters-756fe985.md) |
 | 2003 | Data Engineering Research Papers | [The Google File System](the-google-file-system-41dd7f80.md) |
 | 2003 | Data Science Research Papers | [Latent Dirichlet Allocation](latent-dirichlet-allocation-794ccfe0.md) |

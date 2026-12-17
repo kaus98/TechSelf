@@ -30,8 +30,6 @@ Leveraging Snowpipe Streaming to build a continuous data platform.
 
 ---
 
-- 
-
 [Jack Caperon⁠(opens in a new tab or window)](https://www.linkedin.com/in/jdcaperon/)Jan 6, 2025
 
 ---

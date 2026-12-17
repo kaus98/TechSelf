@@ -30,8 +30,6 @@ How We Redesigned Technical Interviews for the AI Era
 
 ---
 
-- 
-
 [Simon Newton⁠(opens in a new tab or window)](https://www.linkedin.com/in/nomis52/)Jun 11, 2025
 
 ---

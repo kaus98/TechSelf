@@ -14,25 +14,6 @@ tags: []
 
 _Original: https://cloud.google.com/blog/topics/developers-practitioners/how-to-fix-your-teams-api-keys_
 
-Developers & Practitioners
-
-November 21, 2026
-
-- 
-- 
-- 
-- 
-
-##### Sergio Villani
-
-Technical Solutions, Cloud AI
-
-##### Try Gemini today
-
-The front door to AI in the workplace
-
-Try now
-
 Most Gemini prototypes start the same way. You grab an API key from [Google AI Studio](https://aistudio.google.com/), then paste it into your coding agent to start building a prototype. That speed is the point, and shouldn’t be slowed down.
 
 The trouble starts later, when the prototype gets real users and the key comes along unchanged. By then it usually isn't one key. Every developer has their own, often several, sitting in .env files, shell profiles and chat threads. The app has one more, baked into its config.
@@ -63,19 +44,25 @@ If one of those describes you, do the switch this week.
 
 Before changing anything, find out where your keys are. The repo includes a small scanner that looks for strings shaped like Google API keys and for api_key= set to a literal value. It reports the file and line but never the key itself. It also exits with an error, so you can drop it into CI:
 
-Loading...
+```bash
+python -m step1_keyless_auth.scan_for_keys .
+```
 
 ### Step one: Give each person one login
 
 Each person on the team runs one command:
 
-Loading...
+```bash
+gcloud auth application-default login
+```
 
 A browser window opens, you sign in with your work account and gcloud stores a short-lived credential on your machine. Every Google Cloud SDK finds it automatically. There is no key to copy, paste or leak.
 
 Then point your tools at the team project:
 
-Loading...
+```bash
+export GOOGLE_CLOUD_PROJECT=my-startup-dev
+```
 
 Someone has to grant you access to the project first. Step four shows how.
 
@@ -85,17 +72,49 @@ That single credential works for every model in [Model Garden](https://cloud.goo
 
 **Gemini**, with the [Google Gen AI SDK](https://github.com/googleapis/python-genai). If your prototype builds the client with api_key=..., this is the only change:
 
-Loading...
+```python
+from google import genai
+
+client = genai.Client(enterprise=True, project="my-startup-dev", location="global")
+resp = client.models.generate_content(model="gemini-4-hydrogen", contents="Hi")
+print(resp.text)
+```
 
 enterprise=True sends the call to Gemini Platform instead of AI Studio. Older samples call the same flag vertexai=True, and current SDK versions accept both.
 
 **Claude**, with [Anthropic's SDK](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/claude/use-claude) and the same login:
 
-Loading...
+```python
+from anthropic import AnthropicVertex
+
+client = AnthropicVertex(project_id="my-startup-dev", region="global")
+msg = client.messages.create(
+    model="claude-sonnet-5-5",
+    max_tokens=512,
+    messages=[{"role": "user", "content": "Hi"}],
+)
+print(msg.content[0].text)
+```
 
 **Open models** such as OpenAI's [gpt-oss](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/maas/openai/gpt-oss-120b), with the OpenAI SDK pointed at Google Cloud:
 
-Loading...
+```python
+import google.auth, google.auth.transport.requests
+from openai import OpenAI
+
+creds, _ = google.auth.default(scopes=["https://www.googleapis.com/auth/cloud-platform"])
+creds.refresh(google.auth.transport.requests.Request())
+
+client = OpenAI(
+    base_url="https://aiplatform.googleapis.com/v1/projects/my-startup-dev/locations/global/endpoints/openapi",
+    api_key=creds.token,  # a one-hour token from your login, not a stored key
+)
+resp = client.chat.completions.create(
+    model="openai/gpt-oss-120b-maas",
+    messages=[{"role": "user", "content": "Hi"}],
+)
+print(resp.choices[0].message.content)
+```
 
 Two things to know:
 
@@ -112,7 +131,15 @@ The good news is that the code from Step 2 doesn't change. On your laptop, ADC p
 
 Create the service account and deploy with it:
 
-Loading...
+```bash
+gcloud iam service-accounts create agent-runtime \
+  --display-name="Runtime identity for the app"
+
+gcloud run deploy my-agent \
+  --image=us-docker.pkg.dev/my-startup-prod/agents/api:v1 \
+  --service-account=agent-runtime@my-startup-prod.iam.gserviceaccount.com \
+  --region=us-central1
+```
 
 Keep people and production apart. Developers work in my-startup-dev under their own logins, and the app runs in my-startup-prod under its service account. A mistake in one doesn't spend the other's budget.
 
@@ -124,11 +151,19 @@ Calling models takes one role, [roles/aiplatform.user](https://cloud.google.com/
 
 For people, grant it to a Google group, not to individuals. Onboarding and offboarding then become a group membership change:
 
-Loading...
+```bash
+gcloud projects add-iam-policy-binding my-startup-dev \
+  --member="group:ai-builders@my-startup.com" \
+  --role="roles/aiplatform.user"
+```
 
 For the app, grant it to the service account:
 
-Loading...
+```bash
+gcloud projects add-iam-policy-binding my-startup-prod \
+  --member="serviceAccount:agent-runtime@my-startup-prod.iam.gserviceaccount.com" \
+  --role="roles/aiplatform.user"
+```
 
 It takes about 30 seconds longer than granting Editor. If anything is compromised later, the attacker gets one narrow role instead of the whole project. When someone leaves, remove them from the group and their access ends everywhere at once.
 
@@ -148,15 +183,30 @@ Some keys won't go away, like Stripe, Slack or your email provider. They belong 
 
 Test keys go to the developer group:
 
-Loading...
+```bash
+gcloud secrets create stripe-test-key --data-file=-
+gcloud secrets add-iam-policy-binding stripe-test-key \
+  --member="group:ai-builders@my-startup.com" \
+  --role="roles/secretmanager.secretAccessor"
+```
 
 Anyone in the group can then fetch the key with their own login:
 
-Loading...
+```bash
+gcloud secrets versions access latest --secret=stripe-test-key
+```
 
 Live keys stay in the production project, readable only by the app's service account. The app reads them at startup:
 
-Loading...
+```python
+from google.cloud import secretmanager
+
+sm = secretmanager.SecretManagerServiceClient()
+resp = sm.access_secret_version(
+    name="projects/my-startup-prod/secrets/stripe-live-key/versions/latest"
+)
+stripe_key = resp.payload.data.decode("utf-8")
+```
 
 Reading --data-file=- from standard input keeps the value out of your shell history. Every read is tied to a named person or service account, and rotating a key means adding one new version. Nothing is redeployed and no file is copied between laptops.
 
@@ -172,7 +222,10 @@ Standard budget alerts send email while the bill keeps climbing. A [spend cap bu
 
 You can create one in the console under **Budgets & alerts** by choosing **Spend cap enforcement**, or through the Budget API. The repo wraps the API call and has a dry-run flag so you can inspect the request first:
 
-Loading...
+```bash
+python -m bonus_spend_cap.create_spend_cap \
+  --billing-account 012345-6789AB-CDEF01 --amount 500 --dry-run
+```
 
 Know the limits before relying on it. Each cap covers a single project and a single service. Agent Platform, the Gemini API, Cloud Run and Cloud Run functions are eligible today. Enforcement runs on estimated cost and is not instant. Any overage is billed as normal, so set the number below the amount you can actually afford to lose. A cap also pauses usage covered by commitments, and after you lift it the service can take up to an hour to recover.
 
@@ -186,7 +239,11 @@ As soon as real users can type into your app, someone will try to make it ignore
 
 If your product lets the model write and run code, for example to analyze a customer's spreadsheet, that code should not run inside your application process. With [code execution](https://cloud.google.com/vertex-ai/generative-ai/docs/code-execution), the model runs Python in a Google-managed sandbox and hands back the result:
 
-Loading...
+```
+config=types.GenerateContentConfig(
+    tools=[types.Tool(code_execution=types.ToolCodeExecution())],
+)
+```
 
 The generated code never sees your environment variables, your files or your database.
 
@@ -215,40 +272,3 @@ None of this slows down building. You keep the speed of the prototype and every 
 Have a scenario you'd like us to cover next? Reach us at [Google Cloud for Startups](https://cloud.google.com/startup).
 
 Posted in
-
-- Developers & Practitioners
-- AI & Machine Learning
-
-##### Related articles
-
-![https://storage.googleapis.com/gweb-cloudblog-publish/images/build-reliable-guardrails-for-multi-agent-co.max-700x700.jpg](https://storage.googleapis.com/gweb-cloudblog-publish/images/build-reliable-guardrails-for-multi-agent-co.max-700x700.jpg)
-
-Developers & Practitioners
-
-### Designing Better Loops: How to Build Reliable Guardrails for Multi-Agent Coding
-
-By Joe Shirey • 10-minute read
-
-![https://storage.googleapis.com/gweb-cloudblog-publish/images/Business_Intelligence.max-700x700.jpg](https://storage.googleapis.com/gweb-cloudblog-publish/images/Business_Intelligence.max-700x700.jpg)
-
-Business Intelligence
-
-### Build and query Looker from Antigravity
-
-By Mike DeAngelo • 6-minute read
-
-![https://storage.googleapis.com/gweb-cloudblog-publish/images/decision-models-in-adk-hero.max-700x700.jpg](https://storage.googleapis.com/gweb-cloudblog-publish/images/decision-models-in-adk-hero.max-700x700.jpg)
-
-Developers & Practitioners
-
-### Decision models in ADK
-
-By Yuhan Gao • 9-minute read
-
-![https://storage.googleapis.com/gweb-cloudblog-publish/images/Developers_guide_hero__Nano_Banana_3_1920108.max-700x700.png](https://storage.googleapis.com/gweb-cloudblog-publish/images/Developers_guide_hero__Nano_Banana_3_1920108.max-700x700.png)
-
-Developers & Practitioners
-
-### Developer's guide to Nano Banana 3
-
-By Katie Nguyen • 8-minute read

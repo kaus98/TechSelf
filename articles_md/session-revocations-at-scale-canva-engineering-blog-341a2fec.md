@@ -30,8 +30,6 @@ How Canva keeps hundreds of millions of user sessions fast and secure
 
 ---
 
-- 
-
 [Llew Vallis⁠(opens in a new tab or window)](https://www.linkedin.com/in/llew-vallis-153b50246)Jul 22, 2026
 
 ---

@@ -14,20 +14,7 @@ tags: []
 
 _Original: https://cloud.google.com/blog/topics/developers-practitioners/agent-factory-recap-100x-engineering-with-ai-agents-in-google-antigravity-20_
 
-Developers & Practitioners
-
-June 18, 2026
-
-- 
-- 
-- 
-- 
-
-![https://storage.googleapis.com/gweb-cloudblog-publish/images/hero_with_tree.max-2500x2500.png](https://storage.googleapis.com/gweb-cloudblog-publish/images/hero_with_tree.max-2500x2500.png)
-
-##### Shir Meir Lador
-
-Head of AI Engineering, Google Cloud Developer Relations
+![](https://storage.googleapis.com/gweb-cloudblog-publish/images/hero_with_tree.max-2500x2500.png)
 
 In this episode of the Agent Factory, I sat down with Rody Davis, one of Google’s top agentic engineers. We dive into the massive shift from traditional IDEs to agent-first platforms, the reality of code reviews in an AI-driven world, and how to use "skills" to perform at a 100X level.
 
@@ -59,7 +46,7 @@ A core philosophy in Rody’s workflow is the use of "Skills." He views skills a
 
 Timestamp: [04:17](https://www.youtube.com/watch?v=Dk4MD6TNiWE&list=PLIivdWyY5sqLXR1eSkiM5bE6pFlXC-OSs&index=1&t=257s)
 
-![https://storage.googleapis.com/gweb-cloudblog-publish/images/skills_better2.max-2200x2200.jpg](https://storage.googleapis.com/gweb-cloudblog-publish/images/skills_better2.max-2200x2200.jpg)
+![](https://storage.googleapis.com/gweb-cloudblog-publish/images/skills_better2.max-2200x2200.jpg)
 
 Rody walks us through the customizations tab in Antigravity 2.0, showing how to extend an agent's capabilities:
 
@@ -73,7 +60,7 @@ Timestamp: [05:27](https://www.youtube.com/watch?v=Dk4MD6TNiWE&t=327s)
 
 Rody compares maintaining a codebase to being a Bonsai artist: constantly pruning to keep things simple. He advocates for flat architectures where state, UI, and data are strictly separated. This makes it easier for a human to "steer" the agent; if the agent starts putting files in the wrong place, the architectural violation is immediately obvious.
 
-![https://storage.googleapis.com/gweb-cloudblog-publish/images/bonsai.max-2200x2200.jpg](https://storage.googleapis.com/gweb-cloudblog-publish/images/bonsai.max-2200x2200.jpg)
+![](https://storage.googleapis.com/gweb-cloudblog-publish/images/bonsai.max-2200x2200.jpg)
 
 ### Do you review 100% of agent-generated code?
 
@@ -87,7 +74,7 @@ Timestamp: [09:05](https://www.youtube.com/watch?v=Dk4MD6TNiWE&t=545s)
 
 To solve the problem of managing files across multiple Git projects, Rody used Antigravity to build a custom macOS Finder extension in Swift. This tool allows him to filter files by time boxes (today, last week, etc.), demonstrating how agents can build specialized utilities that reduce daily friction.
 
-![https://storage.googleapis.com/gweb-cloudblog-publish/images/extensionscroped.max-2000x2000.jpg](https://storage.googleapis.com/gweb-cloudblog-publish/images/extensionscroped.max-2000x2000.jpg)
+![](https://storage.googleapis.com/gweb-cloudblog-publish/images/extensionscroped.max-2000x2000.jpg)
 
 ### Do AI engineers still write code by hand?
 
@@ -101,7 +88,7 @@ Timestamp: [11:42](https://www.youtube.com/watch?v=Dk4MD6TNiWE&t=702s)
 
 Rody showcases his personal website, which uses [Gemma 4](https://cloud.google.com/blog/topics/developers-practitioners/agent-factory-recap-how-gemma-4-taught-itself-physics?e=48754805) and Embedding Gemma to provide dynamic content recommendations offline. By vectorizing post summaries at compile time, the site can suggest related content via a local vector database without needing a live backend server.
 
-![https://storage.googleapis.com/gweb-cloudblog-publish/images/gemma4websitecroped.max-2200x2200.jpg](https://storage.googleapis.com/gweb-cloudblog-publish/images/gemma4websitecroped.max-2200x2200.jpg)
+![](https://storage.googleapis.com/gweb-cloudblog-publish/images/gemma4websitecroped.max-2200x2200.jpg)
 
 ## The Factory Floor
 
@@ -118,11 +105,11 @@ In this demo, Rody uses a single stream-of-thought voice prompt to build a full-
 - Orchestrated the entire stack via Docker Compose.
 - Localized the app into five different languages simultaneously.
 
-![https://storage.googleapis.com/gweb-cloudblog-publish/images/subagentscropped.max-1400x1400.jpg](https://storage.googleapis.com/gweb-cloudblog-publish/images/subagentscropped.max-1400x1400.jpg)
+![](https://storage.googleapis.com/gweb-cloudblog-publish/images/subagentscropped.max-1400x1400.jpg)
 
 ### Unbundling the IDE Ecosystem
 
-![https://storage.googleapis.com/gweb-cloudblog-publish/images/image2_FHRmWV2.max-800x800.png](https://storage.googleapis.com/gweb-cloudblog-publish/images/image2_FHRmWV2.max-800x800.png)
+![](https://storage.googleapis.com/gweb-cloudblog-publish/images/image2_FHRmWV2.max-800x800.png)
 
 Timestamp: [15:35](https://www.youtube.com/watch?v=Dk4MD6TNiWE&t=935s)
 
@@ -136,7 +123,7 @@ Rody shares his process for turning documentation into skills. He wrote a Go CLI
 
 ### Rapid Fire: Future Tech Predictions
 
-![https://storage.googleapis.com/gweb-cloudblog-publish/images/hotjob.max-2100x2100.png](https://storage.googleapis.com/gweb-cloudblog-publish/images/hotjob.max-2100x2100.png)
+![](https://storage.googleapis.com/gweb-cloudblog-publish/images/hotjob.max-2100x2100.png)
 
 Timestamp: [27:35](https://www.youtube.com/watch?v=Dk4MD6TNiWE&t=1655s)
 
@@ -170,39 +157,3 @@ Are you ready to build anything? We’ve officially launched the **#NapkinChalle
 - **Shir Meir Lador** → [X](https://goo.gle/Shir-on-X), [LinkedIn](https://goo.gle/Shir-on-LinkedIn)
 
 Posted in
-
-- Developers & Practitioners
-
-##### Related articles
-
-![https://storage.googleapis.com/gweb-cloudblog-publish/images/build-reliable-guardrails-for-multi-agent-co.max-700x700.jpg](https://storage.googleapis.com/gweb-cloudblog-publish/images/build-reliable-guardrails-for-multi-agent-co.max-700x700.jpg)
-
-Developers & Practitioners
-
-### Designing Better Loops: How to Build Reliable Guardrails for Multi-Agent Coding
-
-By Joe Shirey • 10-minute read
-
-![https://storage.googleapis.com/gweb-cloudblog-publish/images/Business_Intelligence.max-700x700.jpg](https://storage.googleapis.com/gweb-cloudblog-publish/images/Business_Intelligence.max-700x700.jpg)
-
-Business Intelligence
-
-### Build and query Looker from Antigravity
-
-By Mike DeAngelo • 6-minute read
-
-![https://storage.googleapis.com/gweb-cloudblog-publish/images/decision-models-in-adk-hero.max-700x700.jpg](https://storage.googleapis.com/gweb-cloudblog-publish/images/decision-models-in-adk-hero.max-700x700.jpg)
-
-Developers & Practitioners
-
-### Decision models in ADK
-
-By Yuhan Gao • 9-minute read
-
-![https://storage.googleapis.com/gweb-cloudblog-publish/images/Developers_guide_hero__Nano_Banana_3_1920108.max-700x700.png](https://storage.googleapis.com/gweb-cloudblog-publish/images/Developers_guide_hero__Nano_Banana_3_1920108.max-700x700.png)
-
-Developers & Practitioners
-
-### Developer's guide to Nano Banana 3
-
-By Katie Nguyen • 8-minute read

@@ -30,8 +30,6 @@ From the Other Side of the Screen: What We're Looking For in Your AI-Assisted In
 
 ---
 
-- 
-
 [Karl Hörnlund⁠(opens in a new tab or window)](https://www.linkedin.com/in/khornlund/)Oct 20, 2025
 
 ---

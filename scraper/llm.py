@@ -28,7 +28,8 @@ def chat(messages, max_tokens=800, temperature=0.3, timeout=300):
     headers = {"Content-Type": "application/json"}
     if API_KEY:
         headers["Authorization"] = f"Bearer {API_KEY}"
-    payload = {"model": MODEL, "messages": messages, "max_tokens": max_tokens, "temperature": temperature}
+    payload = {"model": MODEL, "messages": messages, "max_tokens": max_tokens, "temperature": temperature,
+               "chat_template_kwargs": {"enable_thinking": False}}
     try:
         response = requests.post(url, headers=headers, json=payload, timeout=timeout, verify=VERIFY_SSL)
     except requests.RequestException as e:

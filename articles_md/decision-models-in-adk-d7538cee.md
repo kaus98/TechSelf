@@ -14,24 +14,7 @@ tags: []
 
 _Original: https://cloud.google.com/blog/topics/developers-practitioners/decision-models-in-adk_
 
-Developers & Practitioners
-
-December 10, 2026
-
-- 
-- 
-- 
-- 
-
-![https://storage.googleapis.com/gweb-cloudblog-publish/images/decision-models-in-adk-hero.max-2500x2500.jpg](https://storage.googleapis.com/gweb-cloudblog-publish/images/decision-models-in-adk-hero.max-2500x2500.jpg)
-
-##### Yuhan Gao
-
-Software Engineer
-
-##### Patrick Marlow
-
-Group Product Manager
+![](https://storage.googleapis.com/gweb-cloudblog-publish/images/decision-models-in-adk-hero.max-2500x2500.jpg)
 
 The new classifier API in Agent Development Kit (ADK) offers specialized decision models to help you make fast, low-cost agent decisions without full LLM calls. In this post, we'll show you the model-agnostic API, two real-world code samples, and our benchmark results so that you can try a decision model in your own workflow.
 
@@ -53,9 +36,32 @@ Every classifier answers the same three kinds of question:
 
 You can ask several questions about the same input in one call:
 
-lang-py
-
-Loading...
+```python
+from google.adk.labs.classifiers import Binary, Choice, GeminiDecisionsClassifier
+
+classifier = GeminiDecisionsClassifier()
+
+response = await classifier.classify(
+    input="Our API has returned 500s for 20 minutes and orders are failing.",
+    questions={
+        "team": Choice(
+            instructions="Which team should handle this ticket?",
+            criteria={
+                "billing": "Invoices, refunds, or subscription charges",
+                "technical": "Bugs, errors, outages, or API problems",
+                "general": "Product questions and anything else",
+            },
+        ),
+        "urgent": Binary(
+            instructions="Does this block the customer's production use?",
+        ),
+    },
+)
+
+response.answers["team"].choice          # "technical"
+response.answers["team"].probabilities   # {"technical": 0.97, "billing": 0.02, ...}
+response.answers["urgent"].probability   # 0.96
+```
 
 You always get back one of your own labels, along with a probability that you can check against a threshold. You can swap the model in one line: the `OpenAIDecisionsClassifier()`, `TypesafeClassifier()`, or `LlmClassifier(model="gemini-4-hydrogen")` instances all return the same answer types.
 
@@ -63,9 +69,48 @@ You always get back one of your own labels, along with a probability that you ca
 
 In ADK workflows, a node can choose which edge runs next. The `ClassifierNode` class makes that choice with a classifier: it asks one `Choice` or `Binary` question about its input and routes on the answer. Because you pass the classifier in, the same workflow runs on whichever decision model you configure.
 
-lang-py
-
-Loading...
+```python
+from google.adk import Workflow
+from google.adk.labs.classifiers import Binary, Choice, ClassifierNode, GeminiDecisionsClassifier
+
+classifier = GeminiDecisionsClassifier()
+
+triage = ClassifierNode(
+    name="triage",
+    classifier=classifier,
+    question=Choice(
+        instructions="Which team should handle this support ticket?",
+        criteria={
+            "billing": "Invoices, refunds, or subscription charges",
+            "technical": "Bugs, errors, outages, or API problems",
+            "general": "Product questions and anything else",
+        },
+    ),
+)
+
+is_urgent = ClassifierNode(
+    name="is_urgent",
+    classifier=classifier,
+    question=Binary(
+        instructions="Is this an outage, or does it block production use?"
+    ),
+    threshold=0.7,
+    answer_key="urgency_answer",  # saves the full answer in session state
+)
+
+root_agent = Workflow(
+    name="support",
+    edges=[
+        ("START", triage),
+        (triage, {
+            "billing": billing_agent,
+            "technical": is_urgent,
+            "general": faq_agent,
+        }),
+        (is_urgent, {True: page_oncall, False: eng_queue}),
+    ],
+)
+```
 
 This approach is safer than routing with an LLM agent for a few reasons:
 
@@ -81,9 +126,34 @@ ADK can ask the user to confirm a tool call with the `require_confirmation` para
 
 Instead of the `True` value, you can pass a function that decides from the call's arguments, and a classifier can be that function:
 
-lang-py
-
-Loading...
+```python
+from google.adk import Agent
+from google.adk.labs.classifiers import Binary, GeminiDecisionsClassifier 
+from google.adk.tools import FunctionTool
+
+classifier = GeminiDecisionsClassifier()
+
+changes_data = Binary(
+    instructions="Would this SQL statement delete or change data?"
+)
+
+async def needs_confirmation(query: str) -> bool:
+    try:
+        response = await classifier.classify(
+            input=query, questions={"changes_data": changes_data}
+        )
+        return response.answers["changes_data"].probability >= 0.5
+    except Exception:
+        return True  # fail closed: an outage asks the user
+
+root_agent = Agent(
+    name="customer_db_assistant",
+    tools=[
+        FunctionTool(run_sql, require_confirmation=needs_confirmation),
+        send_email,
+    ],
+)
+```
 
 Now "Which customers are on the pro plan?" runs immediately, while "Delete every customer on the free plan" waits for the user to approve it. If the classifier is down, then the call also waits for approval, so an outage can't let a dangerous call through. Because the check runs on every call to the tool, it has to be fast. Decision models are built for this use case: they answer in a single forward pass instead of generating a reply.
 
@@ -125,39 +195,3 @@ The classifier API is in the `google.adk.labs.classifiers` module in ADK Python 
 Add a `ClassifierNode` instance to one of your workflows, see how much faster your routing gets, and tell us how it went: open an [issue](https://github.com/google/adk-python/issues) or [discussion](https://github.com/google/adk-python/discussions) in the [`google/adk-python`](https://github.com/google/adk-python) repository, or build an adapter for another decision model and send a pull request!
 
 Posted in
-
-- Developers & Practitioners
-
-##### Related articles
-
-![https://storage.googleapis.com/gweb-cloudblog-publish/images/build-reliable-guardrails-for-multi-agent-co.max-700x700.jpg](https://storage.googleapis.com/gweb-cloudblog-publish/images/build-reliable-guardrails-for-multi-agent-co.max-700x700.jpg)
-
-Developers & Practitioners
-
-### Designing Better Loops: How to Build Reliable Guardrails for Multi-Agent Coding
-
-By Joe Shirey • 10-minute read
-
-![https://storage.googleapis.com/gweb-cloudblog-publish/images/Business_Intelligence.max-700x700.jpg](https://storage.googleapis.com/gweb-cloudblog-publish/images/Business_Intelligence.max-700x700.jpg)
-
-Business Intelligence
-
-### Build and query Looker from Antigravity
-
-By Mike DeAngelo • 6-minute read
-
-![https://storage.googleapis.com/gweb-cloudblog-publish/images/Developers_guide_hero__Nano_Banana_3_1920108.max-700x700.png](https://storage.googleapis.com/gweb-cloudblog-publish/images/Developers_guide_hero__Nano_Banana_3_1920108.max-700x700.png)
-
-Developers & Practitioners
-
-### Developer's guide to Nano Banana 3
-
-By Katie Nguyen • 8-minute read
-
-![https://storage.googleapis.com/gweb-cloudblog-publish/images/Networking.max-700x700.jpg](https://storage.googleapis.com/gweb-cloudblog-publish/images/Networking.max-700x700.jpg)
-
-Networking
-
-### Built for enterprise reliability: Inside Google's self-healing global network for the AI era
-
-By Gopinath Balakrishnan • 8-minute read

@@ -30,8 +30,6 @@ Canva’s 4B vision-language model performs 30+ content and quality checks on 10
 
 ---
 
-- 
-
 [Sachinthaka Abeywardana⁠(opens in a new tab or window)](https://www.linkedin.com/in/sachinabeywardana/)Nov 30, 2026
 
 ---

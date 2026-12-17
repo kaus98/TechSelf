@@ -14,24 +14,7 @@ tags: []
 
 _Original: https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding_
 
-Developers & Practitioners
-
-December 12, 2026
-
-- 
-- 
-- 
-- 
-
-![https://storage.googleapis.com/gweb-cloudblog-publish/images/build-reliable-guardrails-for-multi-agent-.max-1400x1400.jpg](https://storage.googleapis.com/gweb-cloudblog-publish/images/build-reliable-guardrails-for-multi-agent-.max-1400x1400.jpg)
-
-##### Joe Shirey
-
-Developer Relations Research Engineer
-
-##### Amanda Fitch
-
-Developer Relations Research Engineer
+![](https://storage.googleapis.com/gweb-cloudblog-publish/images/build-reliable-guardrails-for-multi-agent-.max-1400x1400.jpg)
 
 *Co-authors:****Jason Davenport**, Engineering Manager  
 **Wei Hsia,** Developer Relations Research Engineer*
@@ -55,7 +38,7 @@ We tested the following four hypotheses:
 - H3: Do independent answer keys and mutation gates stop the shortcuts that get past developer tests?
 - H4: Does workspace snapshotting with central merge gates beat replacing Git on disk?
 
-![https://storage.googleapis.com/gweb-cloudblog-publish/images/designing-better-loops-how-to-build-reliab.max-1200x1200.jpg](https://storage.googleapis.com/gweb-cloudblog-publish/images/designing-better-loops-how-to-build-reliab.max-1200x1200.jpg)
+![](https://storage.googleapis.com/gweb-cloudblog-publish/images/designing-better-loops-how-to-build-reliab.max-1200x1200.jpg)
 
 The preceding diagram maps the problems that you don't see in a chat window: scoring code against hidden keys, comparing assembly lines to dynamic swarms, combining syntax trees and Jujutsu with Git, and stopping review echo chambers in the same model family.
 
@@ -81,7 +64,7 @@ In our 720-run coding trial, an enforced AI design check repaired all 149 requir
 
 The breakdown was even more obvious in our two-officer agentic security council simulation, FlowBench-100 (90 runs, 9,000 contract evaluations, 18,000 decisions).
 
-![https://storage.googleapis.com/gweb-cloudblog-publish/images/designing-better-loops-how-to-build-reliable.max-900x900_m3P8MxF.jpg](https://storage.googleapis.com/gweb-cloudblog-publish/images/designing-better-loops-how-to-build-reliable.max-900x900_m3P8MxF.jpg)
+![](https://storage.googleapis.com/gweb-cloudblog-publish/images/designing-better-loops-how-to-build-reliable.max-900x900_m3P8MxF.jpg)
 
 When both officers used the same checklist, Officer 2 questioned fewer than 5% of Officer 1's approvals and blocked 0% of its missed attacks. Meanwhile, on real threats, Officer 2 almost never overturned a rejection or warning. We call this pattern an asymmetric approval cascade, and it got even worse when a smaller model reviewed the work before a stronger one.
 
@@ -140,39 +123,3 @@ There are some caveats to this study. Our scenario matrix used self-contained Py
 - Review the [technical report on GitHub](https://github.com/GoogleCloudLabs/swarm-coordinator/tree/main/docs/technical-report). The report provides all of the various details on what we did, why, and the results.
 
 Posted in
-
-- Developers & Practitioners
-
-##### Related articles
-
-![https://storage.googleapis.com/gweb-cloudblog-publish/images/Business_Intelligence.max-700x700.jpg](https://storage.googleapis.com/gweb-cloudblog-publish/images/Business_Intelligence.max-700x700.jpg)
-
-Business Intelligence
-
-### Build and query Looker from Antigravity
-
-By Mike DeAngelo • 6-minute read
-
-![https://storage.googleapis.com/gweb-cloudblog-publish/images/decision-models-in-adk-hero.max-700x700.jpg](https://storage.googleapis.com/gweb-cloudblog-publish/images/decision-models-in-adk-hero.max-700x700.jpg)
-
-Developers & Practitioners
-
-### Decision models in ADK
-
-By Yuhan Gao • 9-minute read
-
-![https://storage.googleapis.com/gweb-cloudblog-publish/images/Developers_guide_hero__Nano_Banana_3_1920108.max-700x700.png](https://storage.googleapis.com/gweb-cloudblog-publish/images/Developers_guide_hero__Nano_Banana_3_1920108.max-700x700.png)
-
-Developers & Practitioners
-
-### Developer's guide to Nano Banana 3
-
-By Katie Nguyen • 8-minute read
-
-![https://storage.googleapis.com/gweb-cloudblog-publish/images/Networking.max-700x700.jpg](https://storage.googleapis.com/gweb-cloudblog-publish/images/Networking.max-700x700.jpg)
-
-Networking
-
-### Built for enterprise reliability: Inside Google's self-healing global network for the AI era
-
-By Gopinath Balakrishnan • 8-minute read

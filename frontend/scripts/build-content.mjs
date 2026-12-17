@@ -11,6 +11,20 @@ const ARTICLES_SRC = resolve(here, '../../articles_md')
 const SUMMARIES_SRC = resolve(here, '../../summaries')
 const OUT = resolve(here, '../public/content')
 const TOP_SIMILAR = 5
+const MIN_LINK = 10
+const RATINGS_SRC = resolve(here, '../../importance/ratings.json')
+const TOPICS_SRC = resolve(here, '../../topics/topics.md')
+
+// Importance (0.0-10.0) and topic scores written by scraper/rank.py.
+function loadRatings() {
+  return existsSync(RATINGS_SRC) ? JSON.parse(readFileSync(RATINGS_SRC, 'utf8')) : {}
+}
+
+function loadTopics() {
+  if (!existsSync(TOPICS_SRC)) return []
+  return [...readFileSync(TOPICS_SRC, 'utf8').matchAll(/^- \*\*(.+?)\*\* — (.+)$/gm)]
+    .map(m => ({ name: m[1], description: m[2] }))
+}
 
 const STOPWORDS = new Set(('a about after all also and any are as at be been being but by can could did do does each for from ' +
   'had has have how if in into is it its just like more most not now of on only or other our out over so some such than that ' +
@@ -91,9 +105,12 @@ function summaryFor(slug) {
 }
 
 const files = readdirSync(ARTICLES_SRC).filter(f => f.endsWith('.md') && f.toLowerCase() !== 'index.md')
+const ratings = loadRatings()
+const topics = loadTopics()
 const docs = files.map(file => {
   const slug = basename(file, '.md')
   const { meta, body } = parse(readFileSync(join(ARTICLES_SRC, file), 'utf8'))
+  const rating = ratings[slug]
   return {
     slug,
     file,
@@ -106,7 +123,10 @@ const docs = files.map(file => {
     published: meta.published || '',
     fetchedAt: meta.fetched_at || '',
     excerpt: excerpt(cleanBody(body)),
+    readMinutes: Math.max(1, Math.round(cleanBody(body).split(/\s+/).length / 220)),
     hasSummary: Boolean(summaryFor(slug)),
+    importance: rating ? rating.importance : null,
+    topicScores: rating ? rating.topic_scores : {},
     counts: termCounts(meta.title || slug, cleanBody(body)),
   }
 })
@@ -116,7 +136,15 @@ const articles = docs
   .map(({ counts, file, vec, norm, ...a }) => ({ ...a, similar: similar.get(a.slug) || [] }))
   .sort((a, b) => (b.published || '').localeCompare(a.published || '') || a.title.localeCompare(b.title))
 
-rmSync(OUT, { recursive: true, force: true })
+// Windows can hold files open (dev server, indexers), which makes a folder delete fail with ENOTEMPTY.
+// Retry the folder delete, then clear its contents file by file as a fallback.
+try {
+  rmSync(OUT, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 })
+} catch {
+  for (const entry of readdirSync(OUT, { withFileTypes: true, recursive: true })) {
+    if (entry.isFile()) rmSync(join(entry.parentPath ?? entry.path, entry.name), { force: true })
+  }
+}
 mkdirSync(join(OUT, 'articles'), { recursive: true })
 mkdirSync(join(OUT, 'summaries'), { recursive: true })
 for (const { slug, file } of docs) copyFileSync(join(ARTICLES_SRC, file), join(OUT, 'articles', `${slug}.md`))
@@ -124,5 +152,18 @@ for (const a of articles) {
   const path = summaryFor(a.slug)
   if (path) copyFileSync(path, join(OUT, 'summaries', `${a.slug}.md`))
 }
-writeFileSync(join(OUT, 'index.json'), JSON.stringify({ generatedAt: new Date().toISOString(), count: articles.length, articles }))
+writeFileSync(join(OUT, 'index.json'), JSON.stringify({ generatedAt: new Date().toISOString(), count: articles.length, topics, articles }))
+
+// Link graph: one undirected edge per pair of articles that appear in each other's similar list.
+const edges = new Map()
+for (const a of articles) {
+  for (const s of a.similar) {
+    if (s.match < MIN_LINK) continue
+    const key = [a.slug, s.slug].sort().join('|')
+    if (!edges.has(key)) edges.set(key, { source: a.slug, target: s.slug, weight: s.match })
+  }
+}
+const nodes = articles.map(({ slug, title, source, published, importance }) => ({ id: slug, title, source, published, importance }))
+writeFileSync(join(OUT, 'graph.json'), JSON.stringify({ nodes, edges: [...edges.values()] }))
+console.log(`Wrote graph with ${nodes.length} nodes and ${edges.size} edges`)
 console.log(`Wrote index for ${articles.length} articles to ${OUT}`)

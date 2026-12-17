@@ -14,20 +14,7 @@ tags: []
 
 _Original: https://cloud.google.com/blog/topics/developers-practitioners/designing-custom-evaluation-metrics-in-adk-for-nl2sql-data-agents_
 
-Developers & Practitioners
-
-December 1, 2026
-
-- 
-- 
-- 
-- 
-
-![https://storage.googleapis.com/gweb-cloudblog-publish/images/designing-custom-evaluation-metrics-in-adk.max-2500x2500.jpg](https://storage.googleapis.com/gweb-cloudblog-publish/images/designing-custom-evaluation-metrics-in-adk.max-2500x2500.jpg)
-
-##### Rupjit Chakraborty
-
-AI Engineer
+![](https://storage.googleapis.com/gweb-cloudblog-publish/images/designing-custom-evaluation-metrics-in-adk.max-2500x2500.jpg)
 
 Enterprise Natural Language to SQL (NL2SQL) systems have evolved from single-shot query translators into autonomous data agents. Built with frameworks like Google's [Agent Development Kit (ADK)](https://adk.dev/) and connected to cloud data warehouses like BigQuery, these agents inspect schemas, validate queries, and synthesize answers from live data.
 
@@ -45,7 +32,7 @@ To accurately evaluate modern data agents, you can combine built-in and custom m
 2. **Deterministic semantic equivalence (custom ADK metric):** Normalize both the gold-standard result set and the agent's predicted result set into a standard form to verify data equivalence at zero LLM token cost.
 3. **Rubric-Based evaluation (LLM-as-a-Judge metric):** Use the `rubric_based_final_response_quality_v1` criterion to confirm that any extra context columns are genuinely helpful and that the agent's natural-language summary matches the returned data.
 
-![https://storage.googleapis.com/gweb-cloudblog-publish/images/designing-custom-evaluation-metrics-in-adk-f.max-800x800.png](https://storage.googleapis.com/gweb-cloudblog-publish/images/designing-custom-evaluation-metrics-in-adk-f.max-800x800.png)
+![](https://storage.googleapis.com/gweb-cloudblog-publish/images/designing-custom-evaluation-metrics-in-adk-f.max-800x800.png)
 
 Before you design your custom deterministic metric in ADK, examine the five SQL scenarios where standard metrics fail.
 
@@ -59,9 +46,9 @@ An LLM-powered agent often improves output readability by aliasing column names 
 
 Gold Standard Query:
 
-lang-sql
-
-Loading...
+```
+SELECT prod_name, prod_sale_rev_fy25 FROM sales WHERE region = 'NA';
+```
 
 Gold Result Set:
 
@@ -72,9 +59,9 @@ Gold Result Set:
 
 LLM Predicted Query:
 
-lang-sql
-
-Loading...
+```
+SELECT prod_name AS "Product Name", prod_sale_rev_fy25 AS "Revenue FY2025" FROM sales WHERE region = 'NA';
+```
 
 LLM Result Set:
 
@@ -91,7 +78,9 @@ The sequence of columns in a `SELECT` clause doesn't change the semantic meaning
 
 Gold Standard Query:
 
-Loading...
+```
+SELECT user_id, email, last_login FROM users WHERE status = 'active';
+```
 
 Gold Result Set:
 
@@ -102,9 +91,9 @@ Gold Result Set:
 
 LLM Predicted Query:
 
-lang-sql
-
-Loading...
+```
+SELECT email, last_login, user_id FROM users WHERE status = 'active';
+```
 
 LLM Result Set:
 
@@ -121,9 +110,9 @@ Unless a prompt explicitly requires a sorted ranking with an `ORDER BY` clause, 
 
 Gold Standard Query:
 
-lang-sql
-
-Loading...
+```
+SELECT ticket_id, priority FROM support_tickets WHERE assignee = 'abc';
+```
 
 Gold Result Set:
 
@@ -135,9 +124,9 @@ Gold Result Set:
 
 LLM Predicted Query:
 
-lang-sql
-
-Loading...
+```
+SELECT ticket_id, priority FROM support_tickets WHERE assignee = 'abc';
+```
 
 LLM Result Set:
 
@@ -155,7 +144,9 @@ An agent's query might return values in a different but mathematically equivalen
 
 Gold Standard Query:
 
-Loading...
+```
+SELECT item, CAST(price AS DECIMAL(10, 2)) as price FROM products;
+```
 
 Gold Result Set:
 
@@ -166,9 +157,9 @@ Gold Result Set:
 
 LLM Predicted Query:
 
-lang-sql
-
-Loading...
+```
+SELECT item, price FROM products;
+```
 
 LLM Result Set:
 
@@ -185,9 +176,9 @@ Capable data agents often anticipate follow-up questions by including relevant c
 
 Gold Standard Query:
 
-lang-sql
-
-Loading...
+```
+SELECT project_name FROM projects WHERE status = 'active';
+```
 
 Gold Result Set:
 
@@ -198,9 +189,9 @@ Gold Result Set:
 
 LLM Predicted Query:
 
-lang-sql
-
-Loading...
+```
+SELECT project_name, project_lead, due_date FROM projects WHERE status = 'active';
+```
 
 LLM Result Set:
 
@@ -224,7 +215,7 @@ Our custom metric normalizes gold-standard and predicted result sets through a m
 5. **Order-invariant row hashing:** Project the predicted rows through the candidate column mapping and count the row tuples with the `collections.Counter `class so the comparison is invariant to row order.
 6. **Equality verdict:** Return a boolean match verdict with the matched column mapping for debugging. The ADK metric wrapper converts the verdict into a pass/fail `EvaluationResult` object.
 
-![https://storage.googleapis.com/gweb-cloudblog-publish/images/designing-custom-evaluation-metrics-in-adk-f.max-800x800_IpWDnpX.png](https://storage.googleapis.com/gweb-cloudblog-publish/images/designing-custom-evaluation-metrics-in-adk-f.max-800x800_IpWDnpX.png)
+![](https://storage.googleapis.com/gweb-cloudblog-publish/images/designing-custom-evaluation-metrics-in-adk-f.max-800x800_IpWDnpX.png)
 
 ## **Step-by-step implementation**
 
@@ -236,9 +227,37 @@ Import the required Python standard library modules alongside ADK's evaluation t
 
 The following code shows a sample implementation to configure imports and a class to normalize standard value in `nl2sql_custom_metric.py`:
 
-lang-py
-
-Loading...
+```python
+import collections
+from datetime import date, datetime
+from decimal import Decimal
+import itertools
+from typing import Any
+
+from google.adk.evaluation.eval_case import ConversationScenario, Invocation, get_all_tool_responses
+from google.adk.evaluation.eval_metrics import EvalMetric
+from google.adk.evaluation.evaluator import EvalStatus, EvaluationResult, PerInvocationResult
+
+class SemanticSQLEvaluator:
+  """Evaluates semantic equivalence between gold and predicted SQL result sets."""
+
+  def __init__(self, precision: int = 4):
+    self.precision = precision
+
+  def _norm(self, val: Any) -> Any:
+    if val is None or isinstance(val, bool):
+      return val
+    if isinstance(val, (float, Decimal, int)):
+      return round(float(val), self.precision)
+    if isinstance(val, (datetime, date)):
+      return val.isoformat()
+    if isinstance(val, str):
+      try:
+        return round(float(val.strip()), self.precision)
+      except ValueError:
+        return val.strip()
+    return str(val).strip()
+```
 
 ### **2. Shape validation and column alignment by value counts**
 
@@ -253,9 +272,29 @@ When you compute a `collections.Counter`` `object, this action helps you solve *
 
 The following code shows a sample implementation to shape validation and column alignment in `nl2sql_custom_metric.py`:
 
-lang-py
-
-Loading...
+```python
+def evaluate(
+      self, gold: list[dict[str, Any]], pred: list[dict[str, Any]], allow_superset: bool = True
+  ) -> tuple[bool, str]:
+    if not gold and not pred:
+      return True, "Both result sets are empty."
+    if not gold or not pred or len(gold) != len(pred):
+      return False, f"Row count mismatch: expected {len(gold)}, got {len(pred)}."
+
+    gold_cols, pred_cols = list(gold[0].keys()), list(pred[0].keys())
+    k, m = len(gold_cols), len(pred_cols)
+    if (not allow_superset and m != k) or (allow_superset and m < k):
+      return False, f"Column count mismatch: required {k}, got {m}."
+
+    g_mat = [[self._norm(row.get(c)) for c in gold_cols] for row in gold]
+    p_mat = [[self._norm(row.get(c)) for c in pred_cols] for row in pred]
+    g_cnts = [collections.Counter(r[c] for r in g_mat) for c in range(k)]
+    p_cnts = [collections.Counter(r[c] for r in p_mat) for c in range(m)]
+
+    candidates = [[p for p, pc in enumerate(p_cnts) if pc == gc] for gc in g_cnts]
+    if not all(candidates):
+      return False, "Column value distributions do not match."
+```
 
 ### **3. One-to-one column mapping and row hashing**
 
@@ -263,7 +302,14 @@ Matching individual column value counts is necessary but not sufficient, because
 
 The following code shows a sample implementation to configure one-to-one column mapping and row hashing in `nl2sql_custom_metric.py`:
 
-Loading...
+```
+gold_counter = collections.Counter(tuple(r) for r in g_mat)
+    for mapping in itertools.product(*candidates):
+      if len(set(mapping)) == k:
+        if collections.Counter(tuple(r[i] for i in mapping) for r in p_mat) == gold_counter:
+          return True, f"Matches via {[pred_cols[i] for i in mapping]}"
+    return False, "Row tuples do not align across any column mapping."
+```
 
 ### **4. Wrap the evaluator as an ADK custom metric**
 
@@ -279,9 +325,33 @@ The `semantic_sql_result_match` function checks the score and sets `EvalStatus`.
 
 The following code shows a sample implementation to wrap the evaluator as an ADK custom metric in `nl2sql_custom_metric.py`:
 
-lang-py
-
-Loading...
+```python
+def _extract_rows(inv: Invocation) -> list[dict[str, Any]]:
+  for resp in reversed(get_all_tool_responses(inv.intermediate_data)):
+    if resp.name == "execute_sql_query" and resp.response:
+      return resp.response.get("rows", [])
+  return []
+
+def semantic_sql_result_match(
+    eval_metric: EvalMetric,
+    actual_invocations: list[Invocation],
+    expected_invocations: list[Invocation] | None = None,
+    conversation_scenario: ConversationScenario | None = None,
+) -> EvaluationResult:
+  """ADK custom metric entry point registered via custom_metrics in eval_config.json."""
+  del eval_metric, conversation_scenario
+  evaluator = SemanticSQLEvaluator(precision=4)
+  results = []
+  for actual, expected in zip(actual_invocations, expected_invocations or []):
+    matched, _ = evaluator.evaluate(_extract_rows(expected), _extract_rows(actual))
+    score = 1.0 if matched else 0.0
+    status = EvalStatus.PASSED if score == 1.0 else EvalStatus.FAILED
+    results.append(PerInvocationResult(actual_invocation=actual, expected_invocation=expected, score=score, eval_status=status))
+  if not results:
+    return EvaluationResult()
+  overall = sum(r.score for r in results) / len(results)
+  return EvaluationResult(overall_score=overall, overall_eval_status=EvalStatus.PASSED if overall == 1.0 else EvalStatus.FAILED, per_invocation_results=results)
+```
 
 ### **5. Register the custom metric**
 
@@ -289,59 +359,102 @@ To register the `semantic_sql_result_match` metric inside your `eval_config.json
 
 The following code shows a sample implementation to register the custom metric in `eval_config.json`:
 
-Loading...
+```
+{
+  "criteria": {
+    "tool_trajectory_avg_score": {
+      "threshold": 1.0,
+      "match_type": "IN_ORDER",
+      "ignore_args": true
+    },
+    "semantic_sql_result_match": 1.0,
+    "rubric_based_final_response_quality_v1": {
+      "threshold": 0.8,
+      "judge_model_options": {
+        "judge_model": "gemini-2.5-flash"
+      },
+      "rubrics": [
+        {
+          "rubric_id": "accurate_and_helpful_summary",
+          "rubric_content": {
+            "text_property": "The response accurately summarizes the returned SQL rows, and any extra columns provide relevant user context."
+          }
+        }
+      ]
+    }
+  },
+  "custom_metrics": {
+    "semantic_sql_result_match": {
+      "code_config": {
+        "name": "nl2sql_custom_metric.semantic_sql_result_match"
+      },
+      "description": "Evaluates semantic equivalence between gold and predicted SQL result sets."
+    }
+  }
+}
+```
 
 In your evaluation set file (`nl2sql.evalset.json`), each test case records the user prompt, the expected `execute_sql_query` tool call and its gold-standard `tool_responses` rows, and the reference natural-language answer.
 
 The following code shows a sample implementation to define your evaluation set in `nl2sql.evalset.json`:
 
-Loading...
+```
+{
+  "eval_set_id": "nl2sql_eval_suite",
+  "eval_cases": [
+    {
+      "eval_id": "sales_revenue_na_alias_case",
+      "conversation": [
+        {
+          "invocation_id": "turn-1",
+          "user_content": {
+            "parts": [{"text": "Show product sales revenue for FY25 in the NA region."}],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [{"text": "In NA for FY25, Photon Blaster generated $150,000 and Gravity Boots generated $220,000."}],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "id": "call-1",
+                "name": "execute_sql_query",
+                "args": {"sql": "SELECT prod_name, prod_sale_rev_fy25 FROM sales WHERE region = 'NA';"}
+              }
+            ],
+            "tool_responses": [
+              {
+                "id": "call-1",
+                "name": "execute_sql_query",
+                "response": {
+                  "rows": [
+                    {"prod_name": "Photon Blaster", "prod_sale_rev_fy25": 150000},
+                    {"prod_name": "Gravity Boots", "prod_sale_rev_fy25": 220000}
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
+```
 
 ### **6. Run the custom metric in ADK**
 
 Assuming that your ADK agent module (my_nl2sql_agent) exposes an `execute_sql_query(sql: str) -> dict` tool that returns a` ``{"rows": [...]}`, you can run the complete three-layer evaluation suite from your terminal by using the `adk eval` CLI command.
 
-Loading...
+```
+PYTHONPATH=. adk eval my_nl2sql_agent nl2sql.evalset.json \
+  --config_file_path eval_config.json \
+  --print_detailed_results
+```
 
 ## **Next steps**
 
 Ready to test your own data agent? Install [Agent Development Kit (ADK)](https://adk.dev/), register the `semantic_sql_result_match` custom metric in your `eval_config.json` file. Explore the [ADK Custom Metrics documentation](https://adk.dev/evaluate/custom_metrics/) and [evaluation samples on GitHub](https://github.com/google/adk-python/tree/main/contributing/samples/evaluation) to start running evaluations today.
 
 Posted in
-
-- Developers & Practitioners
-- AI & Machine Learning
-
-##### Related articles
-
-![https://storage.googleapis.com/gweb-cloudblog-publish/images/build-reliable-guardrails-for-multi-agent-co.max-700x700.jpg](https://storage.googleapis.com/gweb-cloudblog-publish/images/build-reliable-guardrails-for-multi-agent-co.max-700x700.jpg)
-
-Developers & Practitioners
-
-### Designing Better Loops: How to Build Reliable Guardrails for Multi-Agent Coding
-
-By Joe Shirey • 10-minute read
-
-![https://storage.googleapis.com/gweb-cloudblog-publish/images/Business_Intelligence.max-700x700.jpg](https://storage.googleapis.com/gweb-cloudblog-publish/images/Business_Intelligence.max-700x700.jpg)
-
-Business Intelligence
-
-### Build and query Looker from Antigravity
-
-By Mike DeAngelo • 6-minute read
-
-![https://storage.googleapis.com/gweb-cloudblog-publish/images/decision-models-in-adk-hero.max-700x700.jpg](https://storage.googleapis.com/gweb-cloudblog-publish/images/decision-models-in-adk-hero.max-700x700.jpg)
-
-Developers & Practitioners
-
-### Decision models in ADK
-
-By Yuhan Gao • 9-minute read
-
-![https://storage.googleapis.com/gweb-cloudblog-publish/images/Developers_guide_hero__Nano_Banana_3_1920108.max-700x700.png](https://storage.googleapis.com/gweb-cloudblog-publish/images/Developers_guide_hero__Nano_Banana_3_1920108.max-700x700.png)
-
-Developers & Practitioners
-
-### Developer's guide to Nano Banana 3
-
-By Katie Nguyen • 8-minute read

@@ -30,8 +30,6 @@ Overview of the technical hurdles I overcame to evolve my intern project into a 
 
 ---
 
-- 
-
 [Edwina Adisusila⁠(opens in a new tab or window)](https://www.linkedin.com/in/edwina-adisusila/)Aug 6, 2025
 
 ---

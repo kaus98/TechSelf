@@ -30,8 +30,6 @@ Qualitative comparison of image embedding models to power a scalable similar-ima
 
 ---
 
-- 
-
 [Sam Jacobs⁠(opens in a new tab or window)](https://www.linkedin.com/in/sam-l-jacobs/)Jan 28, 2025
 
 ---

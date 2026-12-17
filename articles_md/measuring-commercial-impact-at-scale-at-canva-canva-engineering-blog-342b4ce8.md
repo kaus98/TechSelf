@@ -30,8 +30,6 @@ How We Built Canva's IMPACT App with Streamlit in Snowflake
 
 ---
 
-- 
-
 [Jun Ye⁠(opens in a new tab or window)](https://www.linkedin.com/in/jun-ye-0798/)Jun 20, 2025
 
 ---

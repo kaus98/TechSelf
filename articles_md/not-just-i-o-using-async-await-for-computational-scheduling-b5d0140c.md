@@ -22,20 +22,9 @@ _Original: https://www.infoq.com/presentations/async-rust-polars/?utm_campaign=i
 
 View Presentation
 
-- 
-- 
-- 
-
 Speed:
 
-- 
-- 
-- 
-- 
-
 Download
-
-- 
 
 46:59
 

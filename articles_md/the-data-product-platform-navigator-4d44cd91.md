@@ -49,7 +49,6 @@ Tom De Wolf is an Architect and Innovation Lead at ACA Group in Belgium, where h
 - The Platform Adoption Curve
 - Apply a Targeted Investment Strategy
 - Conclusion
-- 
 
 ---
 

@@ -2,13 +2,22 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
-import { ArrowLeft, ExternalLink, Calendar, User, Newspaper } from 'lucide-react'
+import { ArrowLeft, ExternalLink, Calendar, User, Newspaper, CheckCircle2, Circle } from 'lucide-react'
 import { useArticleIndex, loadArticle, loadSummary, formatDate } from '../lib/articles'
+import { useUserData, toggleRead, saveNote } from '../lib/userData'
 
 function ArticlePage() {
   const { slug } = useParams()
   const index = useArticleIndex()
+  const userData = useUserData()
   const [doc, setDoc] = useState(null)
+  const [draft, setDraft] = useState('')
+  const [noteStatus, setNoteStatus] = useState('')
+
+  useEffect(() => {
+    setDraft(userData.notes[slug] || '')
+    setNoteStatus('')
+  }, [slug])
 
   const articles = index.articles
   const position = useMemo(() => (articles || []).findIndex(a => a.slug === slug), [articles, slug])
@@ -40,6 +49,9 @@ function ArticlePage() {
   const newer = position > 0 ? articles[position - 1] : null
   const older = position < articles.length - 1 ? articles[position + 1] : null
   const similar = entry.similar.map(s => ({ ...bySlug.get(s.slug), match: s.match })).filter(s => s.slug)
+  const rankedTopics = index.topics
+    .map(t => ({ name: t.name, score: entry.topicScores?.[t.name] ?? 0 }))
+    .sort((a, b) => b.score - a.score)
 
   return (
     <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
@@ -54,11 +66,20 @@ function ArticlePage() {
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-secondary">
             {entry.author && <span className="inline-flex items-center gap-1"><User className="h-4 w-4" />{entry.author}</span>}
             {entry.published && <span className="inline-flex items-center gap-1"><Calendar className="h-4 w-4" />{formatDate(entry.published)}</span>}
+            <span className="inline-flex items-center gap-1">{entry.readMinutes} min read</span>
             {entry.category && <span className="inline-flex items-center gap-1 uppercase tracking-wide"><Newspaper className="h-4 w-4" />{entry.category}</span>}
           </div>
           <a href={entry.url} target="_blank" rel="noopener noreferrer" className="btn-secondary inline-flex items-center gap-2 px-3 py-2 text-sm font-medium no-underline">
             View original on {entry.source} <ExternalLink className="h-4 w-4" />
           </a>
+          <button
+            onClick={() => toggleRead(slug)}
+            aria-pressed={Boolean(userData.read[slug])}
+            className="btn-secondary inline-flex items-center gap-2 px-3 py-2 text-sm font-medium"
+          >
+            {userData.read[slug] ? <CheckCircle2 className="h-4 w-4" /> : <Circle className="h-4 w-4" />}
+            {userData.read[slug] ? 'Read' : 'Mark as read'}
+          </button>
         </header>
 
         {doc?.error && <p className="text-red-400">{doc.error}</p>}
@@ -67,7 +88,7 @@ function ArticlePage() {
         {doc?.summary && (
           <section className="card-dark space-y-3 p-6">
             <h2 className="text-lg font-semibold">AI summary</h2>
-            <div className="article-body text-sm">
+            <div className="article-body summary-body text-sm">
               <ReactMarkdown remarkPlugins={[remarkGfm]}>{doc.summary}</ReactMarkdown>
             </div>
           </section>
@@ -87,6 +108,37 @@ function ArticlePage() {
           </article>
         )}
 
+        <section className="card-dark space-y-3 p-6">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-lg font-semibold">My notes</h2>
+            {noteStatus && <span className="text-xs text-muted">{noteStatus}</span>}
+          </div>
+          <textarea
+            value={draft}
+            onChange={e => setDraft(e.target.value)}
+            rows={5}
+            placeholder="Add a note about this article…"
+            className="input-dark w-full resize-y text-sm"
+          />
+          <div className="flex gap-2">
+            <button
+              onClick={() => { saveNote(slug, draft); setNoteStatus('Saved') }}
+              className="btn-secondary px-3 py-1.5 text-sm"
+            >
+              Save note
+            </button>
+            {userData.notes[slug] && (
+              <button
+                onClick={() => { saveNote(slug, ''); setDraft(''); setNoteStatus('Deleted') }}
+                className="px-3 py-1.5 text-sm text-muted hover:text-foreground"
+              >
+                Delete note
+              </button>
+            )}
+          </div>
+          <p className="text-xs text-muted">Notes and read status are saved in this browser only.</p>
+        </section>
+
         <footer className="grid gap-4 border-t border-border pt-6 sm:grid-cols-2">
           {newer ? (
             <Link to={`/article/${newer.slug}`} className="card-dark p-4 no-underline hover:border-foreground/40">
@@ -104,6 +156,32 @@ function ArticlePage() {
       </div>
 
       <aside className="min-w-0 space-y-4 lg:sticky lg:top-24 lg:self-start">
+        <section className="card-dark space-y-4 p-5">
+          <div className="flex items-baseline justify-between gap-2">
+            <h2 className="text-sm font-semibold uppercase tracking-wide text-muted">Importance</h2>
+            <span className="text-2xl font-bold tabular-nums">
+              {entry.importance != null ? entry.importance.toFixed(1) : '—'}
+              {entry.importance != null && <span className="text-sm font-normal text-muted"> / 10</span>}
+            </span>
+          </div>
+          {rankedTopics.length > 0 && (
+            <ul className="space-y-3">
+              {rankedTopics.map(t => (
+                <li key={t.name}>
+                  <div className="mb-1 flex justify-between gap-2 text-xs">
+                    <Link to={`/topic/${encodeURIComponent(t.name)}`} className="text-foreground no-underline hover:underline">{t.name}</Link>
+                    <span className="tabular-nums text-muted">{entry.importance != null ? t.score.toFixed(1) : '—'}</span>
+                  </div>
+                  <div className="h-1.5 overflow-hidden rounded-full bg-secondary">
+                    <div className="h-full rounded-full bg-foreground" style={{ width: `${t.score * 10}%` }} />
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+          {entry.importance == null && <p className="text-xs text-muted">Not rated yet.</p>}
+        </section>
+
         <h2 className="text-sm font-semibold uppercase tracking-wide text-muted">Similar articles</h2>
         {similar.length === 0 && <p className="text-sm text-muted">No similar articles found.</p>}
         {similar.map(s => (
