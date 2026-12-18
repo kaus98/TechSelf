@@ -47,3 +47,125 @@ return dummy.next
 ```
 
 **Time:** O(N log k) · **Space:** O(k) for the heap
+
+## Code
+
+### Brute force
+
+**JavaScript**
+
+```javascript
+function mergeKLists(lists) {
+  const vals = []
+  for (const head of lists) {
+    for (let n = head; n; n = n.next) vals.push(n.val)
+  }
+  vals.sort((a, b) => a - b)
+  const dummy = new ListNode()
+  let tail = dummy
+  for (const v of vals) {
+    tail.next = new ListNode(v)
+    tail = tail.next
+  }
+  return dummy.next
+}
+```
+
+**Python**
+
+```python
+def mergeKLists(lists):
+    vals = []
+    for head in lists:
+        n = head
+        while n:
+            vals.append(n.val)
+            n = n.next
+    dummy = ListNode()
+    tail = dummy
+    for v in sorted(vals):
+        tail.next = ListNode(v)
+        tail = tail.next
+    return dummy.next
+```
+
+### Optimized
+
+**JavaScript**
+
+```javascript
+class MinHeap {
+  constructor(key = x => x) { this.a = []; this.key = key }
+  get size() { return this.a.length }
+  push(v) {
+    const a = this.a
+    const k = this.key
+    a.push(v)
+    let i = a.length - 1
+    while (i > 0) {
+      const p = (i - 1) >> 1
+      if (k(a[p]) <= k(a[i])) break
+      ;[a[p], a[i]] = [a[i], a[p]]
+      i = p
+    }
+  }
+  pop() {
+    const a = this.a
+    const k = this.key
+    const top = a[0]
+    const last = a.pop()
+    if (a.length) {
+      a[0] = last
+      let i = 0
+      for (;;) {
+        const l = 2 * i + 1
+        const r = l + 1
+        let m = i
+        if (l < a.length && k(a[l]) < k(a[m])) m = l
+        if (r < a.length && k(a[r]) < k(a[m])) m = r
+        if (m === i) break
+        ;[a[m], a[i]] = [a[i], a[m]]
+        i = m
+      }
+    }
+    return top
+  }
+}
+
+function mergeKLists(lists) {
+  const heap = new MinHeap(x => x.val)
+  for (const node of lists) {
+    if (node) heap.push({ val: node.val, node })
+  }
+  const dummy = new ListNode()
+  let tail = dummy
+  while (heap.size) {
+    const { node } = heap.pop()
+    tail.next = node
+    tail = node
+    if (node.next) heap.push({ val: node.next.val, node: node.next })
+  }
+  return dummy.next
+}
+```
+
+**Python**
+
+```python
+import heapq
+
+def mergeKLists(lists):
+    heap = []
+    for i, node in enumerate(lists):
+        if node:
+            heapq.heappush(heap, (node.val, i, node))
+    dummy = ListNode()
+    tail = dummy
+    while heap:
+        _, i, node = heapq.heappop(heap)
+        tail.next = node
+        tail = node
+        if node.next:
+            heapq.heappush(heap, (node.next.val, i, node.next))
+    return dummy.next
+```

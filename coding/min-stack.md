@@ -48,3 +48,79 @@ getMin(): return mins.top
 ```
 
 **Time:** O(1) for every operation · **Space:** O(n)
+
+## Code
+
+### Brute force
+
+**JavaScript**
+
+```javascript
+class MinStack {
+  constructor() { this.values = [] }
+  push(val) { this.values.push(val) }
+  pop() { this.values.pop() }
+  top() { return this.values[this.values.length - 1] }
+  getMin() { return Math.min(...this.values) }
+}
+```
+
+**Python**
+
+```python
+class MinStack:
+    def __init__(self):
+        self.values = []
+    def push(self, val):
+        self.values.append(val)
+    def pop(self):
+        self.values.pop()
+    def top(self):
+        return self.values[-1]
+    def getMin(self):
+        return min(self.values)
+```
+
+### Optimized
+
+**JavaScript**
+
+```javascript
+class MinStack {
+  constructor() {
+    this.values = []
+    this.mins = []
+  }
+  push(val) {
+    this.values.push(val)
+    const current = this.mins.length ? this.mins[this.mins.length - 1] : val
+    this.mins.push(Math.min(val, current))
+  }
+  pop() {
+    this.values.pop()
+    this.mins.pop()
+  }
+  top() { return this.values[this.values.length - 1] }
+  getMin() { return this.mins[this.mins.length - 1] }
+}
+```
+
+**Python**
+
+```python
+class MinStack:
+    def __init__(self):
+        self.values = []
+        self.mins = []
+    def push(self, val):
+        self.values.append(val)
+        current = self.mins[-1] if self.mins else val
+        self.mins.append(min(val, current))
+    def pop(self):
+        self.values.pop()
+        self.mins.pop()
+    def top(self):
+        return self.values[-1]
+    def getMin(self):
+        return self.mins[-1]
+```

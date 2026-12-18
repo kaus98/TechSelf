@@ -46,3 +46,65 @@ for f from n down to 0:
 ```
 
 **Time:** O(n) · **Space:** O(n)
+
+## Code
+
+### Brute force
+
+**JavaScript**
+
+```javascript
+function topKFrequent(nums, k) {
+  const counts = new Map()
+  for (const x of nums) counts.set(x, (counts.get(x) || 0) + 1)
+  return [...counts.keys()].sort((a, b) => counts.get(b) - counts.get(a)).slice(0, k)
+}
+```
+
+**Python**
+
+```python
+def topKFrequent(nums, k):
+    counts = {}
+    for x in nums:
+        counts[x] = counts.get(x, 0) + 1
+    return sorted(counts, key=lambda x: -counts[x])[:k]
+```
+
+### Optimized
+
+**JavaScript**
+
+```javascript
+function topKFrequent(nums, k) {
+  const counts = new Map()
+  for (const x of nums) counts.set(x, (counts.get(x) || 0) + 1)
+  const buckets = Array.from({ length: nums.length + 1 }, () => [])
+  for (const [value, count] of counts) buckets[count].push(value)
+  const result = []
+  for (let f = nums.length; f >= 0 && result.length < k; f--) {
+    for (const value of buckets[f]) {
+      if (result.length < k) result.push(value)
+    }
+  }
+  return result
+}
+```
+
+**Python**
+
+```python
+def topKFrequent(nums, k):
+    counts = {}
+    for x in nums:
+        counts[x] = counts.get(x, 0) + 1
+    buckets = [[] for _ in range(len(nums) + 1)]
+    for value, count in counts.items():
+        buckets[count].append(value)
+    result = []
+    for f in range(len(nums), -1, -1):
+        for value in buckets[f]:
+            if len(result) < k:
+                result.append(value)
+    return result
+```

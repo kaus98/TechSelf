@@ -52,3 +52,66 @@ return prev
 ```
 
 **Time:** O(n) · **Space:** O(1)
+
+## Code
+
+### Brute force
+
+**JavaScript**
+
+```javascript
+function reverseList(head) {
+  const vals = []
+  for (let n = head; n; n = n.next) vals.push(n.val)
+  let result = null
+  for (const v of vals) result = new ListNode(v, result)
+  return result
+}
+```
+
+**Python**
+
+```python
+def reverseList(head):
+    vals = []
+    n = head
+    while n:
+        vals.append(n.val)
+        n = n.next
+    result = None
+    for v in vals:
+        result = ListNode(v, result)
+    return result
+```
+
+### Optimized
+
+**JavaScript**
+
+```javascript
+function reverseList(head) {
+  let prev = null
+  let cur = head
+  while (cur) {
+    const next = cur.next
+    cur.next = prev
+    prev = cur
+    cur = next
+  }
+  return prev
+}
+```
+
+**Python**
+
+```python
+def reverseList(head):
+    prev = None
+    cur = head
+    while cur:
+        nxt = cur.next
+        cur.next = prev
+        prev = cur
+        cur = nxt
+    return prev
+```

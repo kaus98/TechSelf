@@ -45,3 +45,55 @@ return prev1
 ```
 
 **Time:** O(n) · **Space:** O(1)
+
+## Code
+
+### Brute force
+
+**JavaScript**
+
+```javascript
+function climbStairs(n) {
+  const ways = k => (k <= 2 ? k : ways(k - 1) + ways(k - 2))
+  return ways(n)
+}
+```
+
+**Python**
+
+```python
+def climbStairs(n):
+    def ways(k):
+        return k if k <= 2 else ways(k - 1) + ways(k - 2)
+    return ways(n)
+```
+
+### Optimized
+
+**JavaScript**
+
+```javascript
+function climbStairs(n) {
+  if (n <= 2) return n
+  let prev2 = 1
+  let prev1 = 2
+  for (let i = 3; i <= n; i++) {
+    const current = prev1 + prev2
+    prev2 = prev1
+    prev1 = current
+  }
+  return prev1
+}
+```
+
+**Python**
+
+```python
+def climbStairs(n):
+    if n <= 2:
+        return n
+    prev2, prev1 = 1, 2
+    for _ in range(3, n + 1):
+        prev2, prev1 = prev1, prev1 + prev2
+    return prev1
+```

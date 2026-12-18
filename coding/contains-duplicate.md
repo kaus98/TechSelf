@@ -43,3 +43,58 @@ return false
 ```
 
 **Time:** O(n) · **Space:** O(n)
+
+## Code
+
+### Brute force
+
+**JavaScript**
+
+```javascript
+function containsDuplicate(nums) {
+  for (let i = 0; i < nums.length; i++) {
+    for (let j = i + 1; j < nums.length; j++) {
+      if (nums[i] === nums[j]) return true
+    }
+  }
+  return false
+}
+```
+
+**Python**
+
+```python
+def containsDuplicate(nums):
+    for i in range(len(nums)):
+        for j in range(i + 1, len(nums)):
+            if nums[i] == nums[j]:
+                return True
+    return False
+```
+
+### Optimized
+
+**JavaScript**
+
+```javascript
+function containsDuplicate(nums) {
+  const seen = new Set()
+  for (const x of nums) {
+    if (seen.has(x)) return true
+    seen.add(x)
+  }
+  return false
+}
+```
+
+**Python**
+
+```python
+def containsDuplicate(nums):
+    seen = set()
+    for x in nums:
+        if x in seen:
+            return True
+        seen.add(x)
+    return False
+```

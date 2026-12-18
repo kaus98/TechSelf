@@ -50,3 +50,80 @@ return dummy.next
 ```
 
 **Time:** O(max(n, m)) · **Space:** O(max(n, m)) for the result
+
+## Code
+
+### Brute force
+
+**JavaScript**
+
+```javascript
+function addTwoNumbers(l1, l2) {
+  const toNumber = h => {
+    let s = ''
+    for (let n = h; n; n = n.next) s = n.val + s
+    return BigInt(s)
+  }
+  const sum = (toNumber(l1) + toNumber(l2)).toString()
+  let result = null
+  for (const ch of sum) result = new ListNode(Number(ch), result)
+  return result
+}
+```
+
+**Python**
+
+```python
+def addTwoNumbers(l1, l2):
+    def to_number(h):
+        s = ''
+        while h:
+            s = str(h.val) + s
+            h = h.next
+        return int(s)
+    result = None
+    for ch in str(to_number(l1) + to_number(l2)):
+        result = ListNode(int(ch), result)
+    return result
+```
+
+### Optimized
+
+**JavaScript**
+
+```javascript
+function addTwoNumbers(l1, l2) {
+  const dummy = new ListNode()
+  let tail = dummy
+  let carry = 0
+  let a = l1
+  let b = l2
+  while (a || b || carry) {
+    const total = carry + (a ? a.val : 0) + (b ? b.val : 0)
+    carry = Math.floor(total / 10)
+    tail.next = new ListNode(total % 10)
+    tail = tail.next
+    if (a) a = a.next
+    if (b) b = b.next
+  }
+  return dummy.next
+}
+```
+
+**Python**
+
+```python
+def addTwoNumbers(l1, l2):
+    dummy = ListNode()
+    tail = dummy
+    carry = 0
+    a, b = l1, l2
+    while a or b or carry:
+        total = carry + (a.val if a else 0) + (b.val if b else 0)
+        carry = total // 10
+        tail.next = ListNode(total % 10)
+        tail = tail.next
+        a = a.next if a else None
+        b = b.next if b else None
+    return dummy.next
+```

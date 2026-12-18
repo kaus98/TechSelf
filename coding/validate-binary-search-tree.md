@@ -45,3 +45,73 @@ return valid(root, -infinity, +infinity)
 ```
 
 **Time:** O(n) · **Space:** O(h)
+
+## Code
+
+### Brute force
+
+**JavaScript**
+
+```javascript
+function isValidBST(root) {
+  const values = n => (n ? [n.val, ...values(n.left), ...values(n.right)] : [])
+  const nodes = []
+  const collect = n => {
+    if (n) {
+      nodes.push(n)
+      collect(n.left)
+      collect(n.right)
+    }
+  }
+  collect(root)
+  return nodes.every(n => values(n.left).every(v => v < n.val) && values(n.right).every(v => v > n.val))
+}
+```
+
+**Python**
+
+```python
+def isValidBST(root):
+    def values(n):
+        return [n.val] + values(n.left) + values(n.right) if n else []
+
+    nodes = []
+
+    def collect(n):
+        if n:
+            nodes.append(n)
+            collect(n.left)
+            collect(n.right)
+
+    collect(root)
+    return all(all(v < n.val for v in values(n.left)) and all(v > n.val for v in values(n.right)) for n in nodes)
+```
+
+### Optimized
+
+**JavaScript**
+
+```javascript
+function isValidBST(root) {
+  const check = (n, low, high) => {
+    if (!n) return true
+    if (n.val <= low || n.val >= high) return false
+    return check(n.left, low, n.val) && check(n.right, n.val, high)
+  }
+  return check(root, -Infinity, Infinity)
+}
+```
+
+**Python**
+
+```python
+def isValidBST(root):
+    def check(n, low, high):
+        if not n:
+            return True
+        if n.val <= low or n.val >= high:
+            return False
+        return check(n.left, low, n.val) and check(n.right, n.val, high)
+
+    return check(root, float('-inf'), float('inf'))
+```

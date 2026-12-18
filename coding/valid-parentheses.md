@@ -47,3 +47,66 @@ return stack is empty
 ```
 
 **Time:** O(n) · **Space:** O(n)
+
+## Code
+
+### Brute force
+
+**JavaScript**
+
+```javascript
+function isValid(s) {
+  let prev
+  do {
+    prev = s
+    s = s.replace('()', '').replace('[]', '').replace('{}', '')
+  } while (s !== prev)
+  return s === ''
+}
+```
+
+**Python**
+
+```python
+def isValid(s):
+    while True:
+        prev = s
+        s = s.replace('()', '').replace('[]', '').replace('{}', '')
+        if s == prev:
+            break
+    return s == ''
+```
+
+### Optimized
+
+**JavaScript**
+
+```javascript
+function isValid(s) {
+  const match = { ')': '(', ']': '[', '}': '{' }
+  const stack = []
+  for (const c of s) {
+    if (c in match) {
+      if (stack.pop() !== match[c]) return false
+    } else {
+      stack.push(c)
+    }
+  }
+  return stack.length === 0
+}
+```
+
+**Python**
+
+```python
+def isValid(s):
+    match = {')': '(', ']': '[', '}': '{'}
+    stack = []
+    for c in s:
+        if c in match:
+            if not stack or stack.pop() != match[c]:
+                return False
+        else:
+            stack.append(c)
+    return not stack
+```

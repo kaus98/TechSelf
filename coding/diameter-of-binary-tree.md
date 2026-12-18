@@ -51,3 +51,84 @@ return best
 ```
 
 **Time:** O(n) · **Space:** O(h) for recursion
+
+## Code
+
+### Brute force
+
+**JavaScript**
+
+```javascript
+function diameterOfBinaryTree(root) {
+  const height = n => (n ? 1 + Math.max(height(n.left), height(n.right)) : 0)
+  const nodes = []
+  const collect = n => {
+    if (n) {
+      nodes.push(n)
+      collect(n.left)
+      collect(n.right)
+    }
+  }
+  collect(root)
+  let best = 0
+  for (const n of nodes) best = Math.max(best, height(n.left) + height(n.right))
+  return best
+}
+```
+
+**Python**
+
+```python
+def diameterOfBinaryTree(root):
+    def height(n):
+        return 1 + max(height(n.left), height(n.right)) if n else 0
+
+    nodes = []
+
+    def collect(n):
+        if n:
+            nodes.append(n)
+            collect(n.left)
+            collect(n.right)
+
+    collect(root)
+    return max([height(n.left) + height(n.right) for n in nodes] + [0])
+```
+
+### Optimized
+
+**JavaScript**
+
+```javascript
+function diameterOfBinaryTree(root) {
+  let best = 0
+  const depth = n => {
+    if (!n) return 0
+    const l = depth(n.left)
+    const r = depth(n.right)
+    best = Math.max(best, l + r)
+    return 1 + Math.max(l, r)
+  }
+  depth(root)
+  return best
+}
+```
+
+**Python**
+
+```python
+def diameterOfBinaryTree(root):
+    best = 0
+
+    def depth(n):
+        nonlocal best
+        if not n:
+            return 0
+        l = depth(n.left)
+        r = depth(n.right)
+        best = max(best, l + r)
+        return 1 + max(l, r)
+
+    depth(root)
+    return best
+```

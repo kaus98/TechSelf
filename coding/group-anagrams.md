@@ -50,3 +50,64 @@ return the values of groups
 ```
 
 **Time:** O(n · k log k) · **Space:** O(n · k)
+
+## Code
+
+### Brute force
+
+**JavaScript**
+
+```javascript
+function groupAnagrams(strs) {
+  const groups = []
+  for (const word of strs) {
+    const key = [...word].sort().join('')
+    const group = groups.find(g => g.key === key)
+    if (group) group.items.push(word)
+    else groups.push({ key, items: [word] })
+  }
+  return groups.map(g => g.items)
+}
+```
+
+**Python**
+
+```python
+def groupAnagrams(strs):
+    groups = []
+    for word in strs:
+        key = ''.join(sorted(word))
+        for g in groups:
+            if g[0] == key:
+                g[1].append(word)
+                break
+        else:
+            groups.append([key, [word]])
+    return [g[1] for g in groups]
+```
+
+### Optimized
+
+**JavaScript**
+
+```javascript
+function groupAnagrams(strs) {
+  const groups = new Map()
+  for (const word of strs) {
+    const key = [...word].sort().join('')
+    if (!groups.has(key)) groups.set(key, [])
+    groups.get(key).push(word)
+  }
+  return [...groups.values()]
+}
+```
+
+**Python**
+
+```python
+def groupAnagrams(strs):
+    groups = {}
+    for word in strs:
+        groups.setdefault(''.join(sorted(word)), []).append(word)
+    return list(groups.values())
+```

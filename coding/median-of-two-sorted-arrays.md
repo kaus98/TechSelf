@@ -51,3 +51,86 @@ while low <= high:
 ```
 
 **Time:** O(log min(m, n)) · **Space:** O(1)
+
+## Code
+
+### Brute force
+
+**JavaScript**
+
+```javascript
+function findMedianSortedArrays(nums1, nums2) {
+  const all = [...nums1, ...nums2].sort((a, b) => a - b)
+  const mid = Math.floor(all.length / 2)
+  return all.length % 2 ? all[mid] : (all[mid - 1] + all[mid]) / 2
+}
+```
+
+**Python**
+
+```python
+def findMedianSortedArrays(nums1, nums2):
+    all_nums = sorted(nums1 + nums2)
+    mid = len(all_nums) // 2
+    return all_nums[mid] if len(all_nums) % 2 else (all_nums[mid - 1] + all_nums[mid]) / 2
+```
+
+### Optimized
+
+**JavaScript**
+
+```javascript
+function findMedianSortedArrays(nums1, nums2) {
+  let A = nums1
+  let B = nums2
+  if (A.length > B.length) [A, B] = [B, A]
+  const m = A.length
+  const n = B.length
+  const half = Math.floor((m + n + 1) / 2)
+  let lo = 0
+  let hi = m
+  while (lo <= hi) {
+    const i = Math.floor((lo + hi) / 2)
+    const j = half - i
+    const aLeft = i > 0 ? A[i - 1] : -Infinity
+    const aRight = i < m ? A[i] : Infinity
+    const bLeft = j > 0 ? B[j - 1] : -Infinity
+    const bRight = j < n ? B[j] : Infinity
+    if (aLeft <= bRight && bLeft <= aRight) {
+      if ((m + n) % 2 === 1) return Math.max(aLeft, bLeft)
+      return (Math.max(aLeft, bLeft) + Math.min(aRight, bRight)) / 2
+    }
+    if (aLeft > bRight) hi = i - 1
+    else lo = i + 1
+  }
+  return 0
+}
+```
+
+**Python**
+
+```python
+def findMedianSortedArrays(nums1, nums2):
+    A, B = nums1, nums2
+    if len(A) > len(B):
+        A, B = B, A
+    m, n = len(A), len(B)
+    half = (m + n + 1) // 2
+    lo, hi = 0, m
+    while lo <= hi:
+        i = (lo + hi) // 2
+        j = half - i
+        a_left = A[i - 1] if i > 0 else float('-inf')
+        a_right = A[i] if i < m else float('inf')
+        b_left = B[j - 1] if j > 0 else float('-inf')
+        b_right = B[j] if j < n else float('inf')
+        if a_left <= b_right and b_left <= a_right:
+            if (m + n) % 2 == 1:
+                return max(a_left, b_left)
+            return (max(a_left, b_left) + min(a_right, b_right)) / 2
+        if a_left > b_right:
+            hi = i - 1
+        else:
+            lo = i + 1
+    return 0
+```

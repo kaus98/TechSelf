@@ -49,3 +49,68 @@ return count
 ```
 
 **Time:** O(n) · **Space:** O(n)
+
+## Code
+
+### Brute force
+
+**JavaScript**
+
+```javascript
+function subarraySum(nums, k) {
+  let count = 0
+  for (let start = 0; start < nums.length; start++) {
+    let total = 0
+    for (let end = start; end < nums.length; end++) {
+      total += nums[end]
+      if (total === k) count++
+    }
+  }
+  return count
+}
+```
+
+**Python**
+
+```python
+def subarraySum(nums, k):
+    count = 0
+    for start in range(len(nums)):
+        total = 0
+        for end in range(start, len(nums)):
+            total += nums[end]
+            if total == k:
+                count += 1
+    return count
+```
+
+### Optimized
+
+**JavaScript**
+
+```javascript
+function subarraySum(nums, k) {
+  const seen = new Map([[0, 1]])
+  let prefix = 0
+  let count = 0
+  for (const x of nums) {
+    prefix += x
+    count += seen.get(prefix - k) || 0
+    seen.set(prefix, (seen.get(prefix) || 0) + 1)
+  }
+  return count
+}
+```
+
+**Python**
+
+```python
+def subarraySum(nums, k):
+    seen = {0: 1}
+    prefix = count = 0
+    for x in nums:
+        prefix += x
+        count += seen.get(prefix - k, 0)
+        seen[prefix] = seen.get(prefix, 0) + 1
+    return count
+```

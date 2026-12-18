@@ -44,3 +44,59 @@ for i from 0 to n - 1:
 ```
 
 **Time:** O(n) · **Space:** O(n)
+
+## Code
+
+### Brute force
+
+**JavaScript**
+
+```javascript
+function twoSum(nums, target) {
+  for (let i = 0; i < nums.length; i++) {
+    for (let j = i + 1; j < nums.length; j++) {
+      if (nums[i] + nums[j] === target) return [i, j]
+    }
+  }
+  return []
+}
+```
+
+**Python**
+
+```python
+def twoSum(nums, target):
+    for i in range(len(nums)):
+        for j in range(i + 1, len(nums)):
+            if nums[i] + nums[j] == target:
+                return [i, j]
+    return []
+```
+
+### Optimized
+
+**JavaScript**
+
+```javascript
+function twoSum(nums, target) {
+  const seen = new Map()
+  for (let i = 0; i < nums.length; i++) {
+    const need = target - nums[i]
+    if (seen.has(need)) return [seen.get(need), i]
+    seen.set(nums[i], i)
+  }
+  return []
+}
+```
+
+**Python**
+
+```python
+def twoSum(nums, target):
+    seen = {}
+    for i, x in enumerate(nums):
+        if target - x in seen:
+            return [seen[target - x], i]
+        seen[x] = i
+    return []
+```

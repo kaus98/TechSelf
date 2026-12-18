@@ -58,3 +58,94 @@ return taken == numCourses
 ```
 
 **Time:** O(V + E) · **Space:** O(V + E)
+
+## Code
+
+### Brute force
+
+**JavaScript**
+
+```javascript
+function canFinish(numCourses, prerequisites) {
+  const done = new Set()
+  let progress = true
+  while (done.size < numCourses && progress) {
+    progress = false
+    for (let c = 0; c < numCourses; c++) {
+      if (done.has(c)) continue
+      if (prerequisites.every(([course, prereq]) => course !== c || done.has(prereq))) {
+        done.add(c)
+        progress = true
+      }
+    }
+  }
+  return done.size === numCourses
+}
+```
+
+**Python**
+
+```python
+def canFinish(numCourses, prerequisites):
+    done = set()
+    progress = True
+    while len(done) < numCourses and progress:
+        progress = False
+        for c in range(numCourses):
+            if c in done:
+                continue
+            if all(course != c or prereq in done for course, prereq in prerequisites):
+                done.add(c)
+                progress = True
+    return len(done) == numCourses
+```
+
+### Optimized
+
+**JavaScript**
+
+```javascript
+function canFinish(numCourses, prerequisites) {
+  const indegree = Array(numCourses).fill(0)
+  const next = Array.from({ length: numCourses }, () => [])
+  for (const [course, prereq] of prerequisites) {
+    indegree[course]++
+    next[prereq].push(course)
+  }
+  const queue = []
+  for (let c = 0; c < numCourses; c++) if (indegree[c] === 0) queue.push(c)
+  let taken = 0
+  for (let qi = 0; qi < queue.length; qi++) {
+    const c = queue[qi]
+    taken++
+    for (const d of next[c]) {
+      indegree[d]--
+      if (indegree[d] === 0) queue.push(d)
+    }
+  }
+  return taken === numCourses
+}
+```
+
+**Python**
+
+```python
+from collections import deque
+
+def canFinish(numCourses, prerequisites):
+    indegree = [0] * numCourses
+    nxt = [[] for _ in range(numCourses)]
+    for course, prereq in prerequisites:
+        indegree[course] += 1
+        nxt[prereq].append(course)
+    queue = deque(c for c in range(numCourses) if indegree[c] == 0)
+    taken = 0
+    while queue:
+        c = queue.popleft()
+        taken += 1
+        for d in nxt[c]:
+            indegree[d] -= 1
+            if indegree[d] == 0:
+                queue.append(d)
+    return taken == numCourses
+```

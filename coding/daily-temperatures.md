@@ -49,3 +49,68 @@ return answer
 ```
 
 **Time:** O(n) · **Space:** O(n)
+
+## Code
+
+### Brute force
+
+**JavaScript**
+
+```javascript
+function dailyTemperatures(temperatures) {
+  return temperatures.map((t, i) => {
+    for (let j = i + 1; j < temperatures.length; j++) {
+      if (temperatures[j] > t) return j - i
+    }
+    return 0
+  })
+}
+```
+
+**Python**
+
+```python
+def dailyTemperatures(temperatures):
+    result = []
+    for i, t in enumerate(temperatures):
+        days = 0
+        for j in range(i + 1, len(temperatures)):
+            if temperatures[j] > t:
+                days = j - i
+                break
+        result.append(days)
+    return result
+```
+
+### Optimized
+
+**JavaScript**
+
+```javascript
+function dailyTemperatures(temperatures) {
+  const answer = Array(temperatures.length).fill(0)
+  const stack = []
+  for (let i = 0; i < temperatures.length; i++) {
+    while (stack.length && temperatures[i] > temperatures[stack[stack.length - 1]]) {
+      const j = stack.pop()
+      answer[j] = i - j
+    }
+    stack.push(i)
+  }
+  return answer
+}
+```
+
+**Python**
+
+```python
+def dailyTemperatures(temperatures):
+    answer = [0] * len(temperatures)
+    stack = []
+    for i, t in enumerate(temperatures):
+        while stack and t > temperatures[stack[-1]]:
+            j = stack.pop()
+            answer[j] = i - j
+        stack.append(i)
+    return answer
+```

@@ -47,3 +47,64 @@ return false
 ```
 
 **Time:** O(n) · **Space:** O(1)
+
+## Code
+
+### Brute force
+
+**JavaScript**
+
+```javascript
+function hasCycle(head) {
+  const visited = new Set()
+  for (let n = head; n; n = n.next) {
+    if (visited.has(n)) return true
+    visited.add(n)
+  }
+  return false
+}
+```
+
+**Python**
+
+```python
+def hasCycle(head):
+    visited = []
+    n = head
+    while n:
+        if any(v is n for v in visited):
+            return True
+        visited.append(n)
+        n = n.next
+    return False
+```
+
+### Optimized
+
+**JavaScript**
+
+```javascript
+function hasCycle(head) {
+  let slow = head
+  let fast = head
+  while (fast && fast.next) {
+    slow = slow.next
+    fast = fast.next.next
+    if (slow === fast) return true
+  }
+  return false
+}
+```
+
+**Python**
+
+```python
+def hasCycle(head):
+    slow = fast = head
+    while fast and fast.next:
+        slow = slow.next
+        fast = fast.next.next
+        if slow is fast:
+            return True
+    return False
+```

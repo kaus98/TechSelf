@@ -54,3 +54,76 @@ return best
 ```
 
 **Time:** O(n) · **Space:** O(n)
+
+## Code
+
+### Brute force
+
+**JavaScript**
+
+```javascript
+function largestRectangleArea(heights) {
+  let best = 0
+  for (let i = 0; i < heights.length; i++) {
+    let left = i
+    while (left > 0 && heights[left - 1] >= heights[i]) left--
+    let right = i
+    while (right < heights.length - 1 && heights[right + 1] >= heights[i]) right++
+    best = Math.max(best, heights[i] * (right - left + 1))
+  }
+  return best
+}
+```
+
+**Python**
+
+```python
+def largestRectangleArea(heights):
+    best = 0
+    for i in range(len(heights)):
+        left = i
+        while left > 0 and heights[left - 1] >= heights[i]:
+            left -= 1
+        right = i
+        while right < len(heights) - 1 and heights[right + 1] >= heights[i]:
+            right += 1
+        best = max(best, heights[i] * (right - left + 1))
+    return best
+```
+
+### Optimized
+
+**JavaScript**
+
+```javascript
+function largestRectangleArea(heights) {
+  const stack = []
+  let best = 0
+  for (let i = 0; i <= heights.length; i++) {
+    const h = i === heights.length ? 0 : heights[i]
+    while (stack.length && heights[stack[stack.length - 1]] >= h) {
+      const top = stack.pop()
+      const left = stack.length ? stack[stack.length - 1] + 1 : 0
+      best = Math.max(best, heights[top] * (i - left))
+    }
+    stack.push(i)
+  }
+  return best
+}
+```
+
+**Python**
+
+```python
+def largestRectangleArea(heights):
+    stack = []
+    best = 0
+    for i in range(len(heights) + 1):
+        h = 0 if i == len(heights) else heights[i]
+        while stack and heights[stack[-1]] >= h:
+            top = stack.pop()
+            left = stack[-1] + 1 if stack else 0
+            best = max(best, heights[top] * (i - left))
+        stack.append(i)
+    return best
+```

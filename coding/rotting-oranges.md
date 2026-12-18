@@ -56,3 +56,126 @@ return -1 if fresh > 0 else minutes
 ```
 
 **Time:** O(m · n) · **Space:** O(m · n)
+
+## Code
+
+### Brute force
+
+**JavaScript**
+
+```javascript
+function orangesRotting(grid) {
+  const g = grid.map(row => [...row])
+  const rows = g.length
+  const cols = g[0].length
+  let minutes = 0
+  for (;;) {
+    const toRot = []
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        if (g[r][c] !== 1) continue
+        const adjacent = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dr, dc]) => g[r + dr] && g[r + dr][c + dc] === 2)
+        if (adjacent) toRot.push([r, c])
+      }
+    }
+    if (!toRot.length) break
+    for (const [r, c] of toRot) g[r][c] = 2
+    minutes++
+  }
+  return g.some(row => row.includes(1)) ? -1 : minutes
+}
+```
+
+**Python**
+
+```python
+def orangesRotting(grid):
+    g = [list(row) for row in grid]
+    rows, cols = len(g), len(g[0])
+    minutes = 0
+    while True:
+        to_rot = []
+        for r in range(rows):
+            for c in range(cols):
+                if g[r][c] != 1:
+                    continue
+                for dr, dc in [(1, 0), (-1, 0), (0, 1), (0, -1)]:
+                    nr, nc = r + dr, c + dc
+                    if 0 <= nr < rows and 0 <= nc < cols and g[nr][nc] == 2:
+                        to_rot.append((r, c))
+                        break
+        if not to_rot:
+            break
+        for r, c in to_rot:
+            g[r][c] = 2
+        minutes += 1
+    return -1 if any(1 in row for row in g) else minutes
+```
+
+### Optimized
+
+**JavaScript**
+
+```javascript
+function orangesRotting(grid) {
+  const g = grid.map(row => [...row])
+  const rows = g.length
+  const cols = g[0].length
+  let queue = []
+  let fresh = 0
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      if (g[r][c] === 2) queue.push([r, c])
+      if (g[r][c] === 1) fresh++
+    }
+  }
+  let minutes = 0
+  while (queue.length && fresh > 0) {
+    const next = []
+    for (const [r, c] of queue) {
+      for (const [dr, dc] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const nr = r + dr
+        const nc = c + dc
+        if (nr >= 0 && nr < rows && nc >= 0 && nc < cols && g[nr][nc] === 1) {
+          g[nr][nc] = 2
+          fresh--
+          next.push([nr, nc])
+        }
+      }
+    }
+    queue = next
+    minutes++
+  }
+  return fresh === 0 ? minutes : -1
+}
+```
+
+**Python**
+
+```python
+from collections import deque
+
+def orangesRotting(grid):
+    g = [list(row) for row in grid]
+    rows, cols = len(g), len(g[0])
+    queue = deque()
+    fresh = 0
+    for r in range(rows):
+        for c in range(cols):
+            if g[r][c] == 2:
+                queue.append((r, c))
+            if g[r][c] == 1:
+                fresh += 1
+    minutes = 0
+    while queue and fresh > 0:
+        for _ in range(len(queue)):
+            r, c = queue.popleft()
+            for dr, dc in [(1, 0), (-1, 0), (0, 1), (0, -1)]:
+                nr, nc = r + dr, c + dc
+                if 0 <= nr < rows and 0 <= nc < cols and g[nr][nc] == 1:
+                    g[nr][nc] = 2
+                    fresh -= 1
+                    queue.append((nr, nc))
+        minutes += 1
+    return minutes if fresh == 0 else -1
+```

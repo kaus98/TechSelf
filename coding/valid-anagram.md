@@ -44,3 +44,55 @@ return true
 ```
 
 **Time:** O(n) · **Space:** O(1) (fixed 26 counters)
+
+## Code
+
+### Brute force
+
+**JavaScript**
+
+```javascript
+function isAnagram(s, t) {
+  return [...s].sort().join('') === [...t].sort().join('')
+}
+```
+
+**Python**
+
+```python
+def isAnagram(s, t):
+    return sorted(s) == sorted(t)
+```
+
+### Optimized
+
+**JavaScript**
+
+```javascript
+function isAnagram(s, t) {
+  if (s.length !== t.length) return false
+  const count = {}
+  for (const c of s) count[c] = (count[c] || 0) + 1
+  for (const c of t) {
+    if (!count[c]) return false
+    count[c]--
+  }
+  return true
+}
+```
+
+**Python**
+
+```python
+def isAnagram(s, t):
+    if len(s) != len(t):
+        return False
+    count = {}
+    for c in s:
+        count[c] = count.get(c, 0) + 1
+    for c in t:
+        if not count.get(c):
+            return False
+        count[c] -= 1
+    return True
+```

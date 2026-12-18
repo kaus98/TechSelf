@@ -51,3 +51,67 @@ return -1 if dp[amount] is infinity else dp[amount]
 ```
 
 **Time:** O(amount × number of coins) · **Space:** O(amount)
+
+## Code
+
+### Brute force
+
+**JavaScript**
+
+```javascript
+function coinChange(coins, amount) {
+  const fewest = a => {
+    if (a === 0) return 0
+    if (a < 0) return Infinity
+    let best = Infinity
+    for (const c of coins) best = Math.min(best, 1 + fewest(a - c))
+    return best
+  }
+  const result = fewest(amount)
+  return result === Infinity ? -1 : result
+}
+```
+
+**Python**
+
+```python
+def coinChange(coins, amount):
+    def fewest(a):
+        if a == 0:
+            return 0
+        if a < 0:
+            return float('inf')
+        return min([1 + fewest(a - c) for c in coins] + [float('inf')])
+    result = fewest(amount)
+    return -1 if result == float('inf') else result
+```
+
+### Optimized
+
+**JavaScript**
+
+```javascript
+function coinChange(coins, amount) {
+  const dp = Array(amount + 1).fill(Infinity)
+  dp[0] = 0
+  for (let a = 1; a <= amount; a++) {
+    for (const c of coins) {
+      if (c <= a) dp[a] = Math.min(dp[a], dp[a - c] + 1)
+    }
+  }
+  return dp[amount] === Infinity ? -1 : dp[amount]
+}
+```
+
+**Python**
+
+```python
+def coinChange(coins, amount):
+    dp = [float('inf')] * (amount + 1)
+    dp[0] = 0
+    for a in range(1, amount + 1):
+        for c in coins:
+            if c <= a:
+                dp[a] = min(dp[a], dp[a - c] + 1)
+    return -1 if dp[amount] == float('inf') else dp[amount]
+```

@@ -56,3 +56,106 @@ return best or ""
 ```
 
 **Time:** O(n + m) · **Space:** O(m) for the counts (the alphabet is bounded)
+
+## Code
+
+### Brute force
+
+**JavaScript**
+
+```javascript
+function minWindow(s, t) {
+  const need = {}
+  for (const c of t) need[c] = (need[c] || 0) + 1
+  const covers = w => {
+    const have = {}
+    for (const c of w) have[c] = (have[c] || 0) + 1
+    return Object.keys(need).every(c => (have[c] || 0) >= need[c])
+  }
+  let best = ''
+  for (let i = 0; i < s.length; i++) {
+    for (let j = i + 1; j <= s.length; j++) {
+      const w = s.slice(i, j)
+      if (covers(w) && (best === '' || w.length < best.length)) best = w
+    }
+  }
+  return best
+}
+```
+
+**Python**
+
+```python
+def minWindow(s, t):
+    need = {}
+    for c in t:
+        need[c] = need.get(c, 0) + 1
+
+    def covers(w):
+        have = {}
+        for c in w:
+            have[c] = have.get(c, 0) + 1
+        return all(have.get(c, 0) >= n for c, n in need.items())
+
+    best = ''
+    for i in range(len(s)):
+        for j in range(i + 1, len(s) + 1):
+            w = s[i:j]
+            if covers(w) and (best == '' or len(w) < len(best)):
+                best = w
+    return best
+```
+
+### Optimized
+
+**JavaScript**
+
+```javascript
+function minWindow(s, t) {
+  const need = {}
+  for (const c of t) need[c] = (need[c] || 0) + 1
+  let missing = t.length
+  let start = 0
+  let bestStart = 0
+  let bestLen = Infinity
+  for (let end = 0; end < s.length; end++) {
+    if (need[s[end]] > 0) missing--
+    need[s[end]] = (need[s[end]] || 0) - 1
+    while (missing === 0) {
+      if (end - start + 1 < bestLen) {
+        bestLen = end - start + 1
+        bestStart = start
+      }
+      need[s[start]]++
+      if (need[s[start]] > 0) missing++
+      start++
+    }
+  }
+  return bestLen === Infinity ? '' : s.slice(bestStart, bestStart + bestLen)
+}
+```
+
+**Python**
+
+```python
+def minWindow(s, t):
+    need = {}
+    for c in t:
+        need[c] = need.get(c, 0) + 1
+    missing = len(t)
+    start = 0
+    best_start, best_len = 0, float('inf')
+    for end, c in enumerate(s):
+        if need.get(c, 0) > 0:
+            missing -= 1
+        need[c] = need.get(c, 0) - 1
+        while missing == 0:
+            if end - start + 1 < best_len:
+                best_len = end - start + 1
+                best_start = start
+            need[s[start]] += 1
+            if need[s[start]] > 0:
+                missing += 1
+            start += 1
+    return '' if best_len == float('inf') else s[best_start:best_start + best_len]
+```

@@ -46,3 +46,54 @@ for i from write to n - 1:
 ```
 
 **Time:** O(n) · **Space:** O(1)
+
+## Code
+
+### Brute force
+
+**JavaScript**
+
+```javascript
+function moveZeroes(nums) {
+  const nonZero = nums.filter(x => x !== 0)
+  for (let i = 0; i < nums.length; i++) {
+    nums[i] = i < nonZero.length ? nonZero[i] : 0
+  }
+}
+```
+
+**Python**
+
+```python
+def moveZeroes(nums):
+    non_zero = [x for x in nums if x != 0]
+    for i in range(len(nums)):
+        nums[i] = non_zero[i] if i < len(non_zero) else 0
+```
+
+### Optimized
+
+**JavaScript**
+
+```javascript
+function moveZeroes(nums) {
+  let write = 0
+  for (let read = 0; read < nums.length; read++) {
+    if (nums[read] !== 0) nums[write++] = nums[read]
+  }
+  for (let i = write; i < nums.length; i++) nums[i] = 0
+}
+```
+
+**Python**
+
+```python
+def moveZeroes(nums):
+    write = 0
+    for read in range(len(nums)):
+        if nums[read] != 0:
+            nums[write] = nums[read]
+            write += 1
+    for i in range(write, len(nums)):
+        nums[i] = 0
+```

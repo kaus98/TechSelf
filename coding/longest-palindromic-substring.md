@@ -51,3 +51,81 @@ return s[best.start .. best.end]
 ```
 
 **Time:** O(n²) · **Space:** O(1)
+
+## Code
+
+### Brute force
+
+**JavaScript**
+
+```javascript
+function longestPalindrome(s) {
+  let best = ''
+  for (let i = 0; i < s.length; i++) {
+    for (let j = i + 1; j <= s.length; j++) {
+      const sub = s.slice(i, j)
+      if (sub === [...sub].reverse().join('') && sub.length > best.length) best = sub
+    }
+  }
+  return best
+}
+```
+
+**Python**
+
+```python
+def longestPalindrome(s):
+    best = ''
+    for i in range(len(s)):
+        for j in range(i + 1, len(s) + 1):
+            sub = s[i:j]
+            if sub == sub[::-1] and len(sub) > len(best):
+                best = sub
+    return best
+```
+
+### Optimized
+
+**JavaScript**
+
+```javascript
+function longestPalindrome(s) {
+  let start = 0
+  let end = 0
+  const expand = (l, r) => {
+    while (l >= 0 && r < s.length && s[l] === s[r]) {
+      l--
+      r++
+    }
+    return [l + 1, r - 1]
+  }
+  for (let i = 0; i < s.length; i++) {
+    for (const [l, r] of [expand(i, i), expand(i, i + 1)]) {
+      if (r - l > end - start) {
+        start = l
+        end = r
+      }
+    }
+  }
+  return s.slice(start, end + 1)
+}
+```
+
+**Python**
+
+```python
+def longestPalindrome(s):
+    start, end = 0, 0
+
+    def expand(l, r):
+        while l >= 0 and r < len(s) and s[l] == s[r]:
+            l -= 1
+            r += 1
+        return l + 1, r - 1
+
+    for i in range(len(s)):
+        for l, r in (expand(i, i), expand(i, i + 1)):
+            if r - l > end - start:
+                start, end = l, r
+    return s[start:end + 1]
+```

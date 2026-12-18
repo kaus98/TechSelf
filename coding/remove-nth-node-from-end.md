@@ -50,3 +50,72 @@ return dummy.next
 ```
 
 **Time:** O(L), a single pass · **Space:** O(1)
+
+## Code
+
+### Brute force
+
+**JavaScript**
+
+```javascript
+function removeNthFromEnd(head, n) {
+  let length = 0
+  for (let c = head; c; c = c.next) length++
+  const dummy = new ListNode(0, head)
+  let prev = dummy
+  for (let i = 0; i < length - n; i++) prev = prev.next
+  prev.next = prev.next.next
+  return dummy.next
+}
+```
+
+**Python**
+
+```python
+def removeNthFromEnd(head, n):
+    length = 0
+    c = head
+    while c:
+        length += 1
+        c = c.next
+    dummy = ListNode(0, head)
+    prev = dummy
+    for _ in range(length - n):
+        prev = prev.next
+    prev.next = prev.next.next
+    return dummy.next
+```
+
+### Optimized
+
+**JavaScript**
+
+```javascript
+function removeNthFromEnd(head, n) {
+  const dummy = new ListNode(0, head)
+  let slow = dummy
+  let fast = dummy
+  for (let i = 0; i < n; i++) fast = fast.next
+  while (fast.next) {
+    slow = slow.next
+    fast = fast.next
+  }
+  slow.next = slow.next.next
+  return dummy.next
+}
+```
+
+**Python**
+
+```python
+def removeNthFromEnd(head, n):
+    dummy = ListNode(0, head)
+    slow = fast = dummy
+    for _ in range(n):
+        fast = fast.next
+    while fast.next:
+        slow = slow.next
+        fast = fast.next
+    slow.next = slow.next.next
+    return dummy.next
+```

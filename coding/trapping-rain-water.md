@@ -53,3 +53,77 @@ return total
 ```
 
 **Time:** O(n) · **Space:** O(1)
+
+## Code
+
+### Brute force
+
+**JavaScript**
+
+```javascript
+function trap(height) {
+  let total = 0
+  for (let i = 0; i < height.length; i++) {
+    const leftMax = Math.max(...height.slice(0, i + 1))
+    const rightMax = Math.max(...height.slice(i))
+    total += Math.min(leftMax, rightMax) - height[i]
+  }
+  return total
+}
+```
+
+**Python**
+
+```python
+def trap(height):
+    total = 0
+    for i in range(len(height)):
+        left_max = max(height[:i + 1])
+        right_max = max(height[i:])
+        total += min(left_max, right_max) - height[i]
+    return total
+```
+
+### Optimized
+
+**JavaScript**
+
+```javascript
+function trap(height) {
+  let left = 0
+  let right = height.length - 1
+  let leftMax = 0
+  let rightMax = 0
+  let total = 0
+  while (left < right) {
+    if (height[left] < height[right]) {
+      leftMax = Math.max(leftMax, height[left])
+      total += leftMax - height[left]
+      left++
+    } else {
+      rightMax = Math.max(rightMax, height[right])
+      total += rightMax - height[right]
+      right--
+    }
+  }
+  return total
+}
+```
+
+**Python**
+
+```python
+def trap(height):
+    left, right = 0, len(height) - 1
+    left_max = right_max = total = 0
+    while left < right:
+        if height[left] < height[right]:
+            left_max = max(left_max, height[left])
+            total += left_max - height[left]
+            left += 1
+        else:
+            right_max = max(right_max, height[right])
+            total += right_max - height[right]
+            right -= 1
+    return total
+```

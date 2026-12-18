@@ -47,3 +47,63 @@ return best
 ```
 
 **Time:** O(n) · **Space:** O(1)
+
+## Code
+
+### Brute force
+
+**JavaScript**
+
+```javascript
+function maxSubArray(nums) {
+  let best = nums[0]
+  for (let start = 0; start < nums.length; start++) {
+    let total = 0
+    for (let end = start; end < nums.length; end++) {
+      total += nums[end]
+      best = Math.max(best, total)
+    }
+  }
+  return best
+}
+```
+
+**Python**
+
+```python
+def maxSubArray(nums):
+    best = nums[0]
+    for start in range(len(nums)):
+        total = 0
+        for end in range(start, len(nums)):
+            total += nums[end]
+            best = max(best, total)
+    return best
+```
+
+### Optimized
+
+**JavaScript**
+
+```javascript
+function maxSubArray(nums) {
+  let current = nums[0]
+  let best = nums[0]
+  for (let i = 1; i < nums.length; i++) {
+    current = Math.max(nums[i], current + nums[i])
+    best = Math.max(best, current)
+  }
+  return best
+}
+```
+
+**Python**
+
+```python
+def maxSubArray(nums):
+    current = best = nums[0]
+    for x in nums[1:]:
+        current = max(x, current + x)
+        best = max(best, current)
+    return best
+```

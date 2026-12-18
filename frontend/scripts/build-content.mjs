@@ -186,6 +186,7 @@ if (existsSync(CODING_SRC)) {
     }
   }).sort((a, b) => a.category.localeCompare(b.category) || a.title.localeCompare(b.title))
   writeFileSync(join(OUT, 'coding.json'), JSON.stringify({ count: problems.length, problems }))
+  if (existsSync(join(CODING_SRC, 'tests.json'))) copyFileSync(join(CODING_SRC, 'tests.json'), join(OUT, 'coding-tests.json'))
   console.log(`Wrote ${problems.length} coding problems`)
 }
 

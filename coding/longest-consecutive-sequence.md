@@ -50,3 +50,68 @@ return best
 ```
 
 **Time:** O(n) · **Space:** O(n)
+
+## Code
+
+### Brute force
+
+**JavaScript**
+
+```javascript
+function longestConsecutive(nums) {
+  let best = 0
+  for (const x of nums) {
+    let length = 1
+    while (nums.includes(x + length)) length++
+    best = Math.max(best, length)
+  }
+  return nums.length ? best : 0
+}
+```
+
+**Python**
+
+```python
+def longestConsecutive(nums):
+    best = 0
+    for x in nums:
+        length = 1
+        while x + length in nums:
+            length += 1
+        best = max(best, length)
+    return best if nums else 0
+```
+
+### Optimized
+
+**JavaScript**
+
+```javascript
+function longestConsecutive(nums) {
+  const values = new Set(nums)
+  let best = 0
+  for (const x of values) {
+    if (values.has(x - 1)) continue
+    let length = 1
+    while (values.has(x + length)) length++
+    best = Math.max(best, length)
+  }
+  return best
+}
+```
+
+**Python**
+
+```python
+def longestConsecutive(nums):
+    values = set(nums)
+    best = 0
+    for x in values:
+        if x - 1 in values:
+            continue
+        length = 1
+        while x + length in values:
+            length += 1
+        best = max(best, length)
+    return best
+```

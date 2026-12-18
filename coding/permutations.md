@@ -51,3 +51,77 @@ build(0)
 ```
 
 **Time:** O(n · n!) · **Space:** O(n) for the recursion (plus the output)
+
+## Code
+
+### Brute force
+
+**JavaScript**
+
+```javascript
+function permute(nums) {
+  let perms = [[]]
+  for (const x of nums) {
+    const next = []
+    for (const p of perms) {
+      for (let pos = 0; pos <= p.length; pos++) {
+        next.push([...p.slice(0, pos), x, ...p.slice(pos)])
+      }
+    }
+    perms = next
+  }
+  return perms
+}
+```
+
+**Python**
+
+```python
+def permute(nums):
+    perms = [[]]
+    for x in nums:
+        perms = [p[:pos] + [x] + p[pos:] for p in perms for pos in range(len(p) + 1)]
+    return perms
+```
+
+### Optimized
+
+**JavaScript**
+
+```javascript
+function permute(nums) {
+  const out = []
+  const build = i => {
+    if (i === nums.length) {
+      out.push([...nums])
+      return
+    }
+    for (let j = i; j < nums.length; j++) {
+      ;[nums[i], nums[j]] = [nums[j], nums[i]]
+      build(i + 1)
+      ;[nums[i], nums[j]] = [nums[j], nums[i]]
+    }
+  }
+  build(0)
+  return out
+}
+```
+
+**Python**
+
+```python
+def permute(nums):
+    out = []
+
+    def build(i):
+        if i == len(nums):
+            out.append(nums[:])
+            return
+        for j in range(i, len(nums)):
+            nums[i], nums[j] = nums[j], nums[i]
+            build(i + 1)
+            nums[i], nums[j] = nums[j], nums[i]
+
+    build(0)
+    return out
+```

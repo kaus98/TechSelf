@@ -46,3 +46,60 @@ return strs[0]
 ```
 
 **Time:** O(S), where S is the total number of characters compared · **Space:** O(1)
+
+## Code
+
+### Brute force
+
+**JavaScript**
+
+```javascript
+function longestCommonPrefix(strs) {
+  const first = strs[0]
+  for (let length = first.length; length >= 0; length--) {
+    const prefix = first.slice(0, length)
+    if (strs.every(s => s.startsWith(prefix))) return prefix
+  }
+  return ''
+}
+```
+
+**Python**
+
+```python
+def longestCommonPrefix(strs):
+    first = strs[0]
+    for length in range(len(first), -1, -1):
+        prefix = first[:length]
+        if all(s.startswith(prefix) for s in strs):
+            return prefix
+    return ''
+```
+
+### Optimized
+
+**JavaScript**
+
+```javascript
+function longestCommonPrefix(strs) {
+  const first = strs[0]
+  for (let i = 0; i < first.length; i++) {
+    for (const s of strs.slice(1)) {
+      if (i === s.length || s[i] !== first[i]) return first.slice(0, i)
+    }
+  }
+  return first
+}
+```
+
+**Python**
+
+```python
+def longestCommonPrefix(strs):
+    first = strs[0]
+    for i in range(len(first)):
+        for s in strs[1:]:
+            if i == len(s) or s[i] != first[i]:
+                return first[:i]
+    return first
+```

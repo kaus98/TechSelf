@@ -43,3 +43,53 @@ return x == reversed or x == reversed // 10
 ```
 
 **Time:** O(d) · **Space:** O(1)
+
+## Code
+
+### Brute force
+
+**JavaScript**
+
+```javascript
+function isPalindromeNumber(x) {
+  const s = String(x)
+  return x >= 0 && s === [...s].reverse().join('')
+}
+```
+
+**Python**
+
+```python
+def isPalindromeNumber(x):
+    s = str(x)
+    return x >= 0 and s == s[::-1]
+```
+
+### Optimized
+
+**JavaScript**
+
+```javascript
+function isPalindromeNumber(x) {
+  if (x < 0 || (x % 10 === 0 && x !== 0)) return false
+  let reversed = 0
+  while (x > reversed) {
+    reversed = reversed * 10 + (x % 10)
+    x = Math.floor(x / 10)
+  }
+  return x === reversed || x === Math.floor(reversed / 10)
+}
+```
+
+**Python**
+
+```python
+def isPalindromeNumber(x):
+    if x < 0 or (x % 10 == 0 and x != 0):
+        return False
+    reversed_half = 0
+    while x > reversed_half:
+        reversed_half = reversed_half * 10 + x % 10
+        x //= 10
+    return x == reversed_half or x == reversed_half // 10
+```

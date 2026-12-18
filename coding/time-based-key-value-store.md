@@ -50,3 +50,98 @@ get(key, t):
 ```
 
 **Time:** `set` O(1), `get` O(log n) · **Space:** O(total entries)
+
+## Code
+
+### Brute force
+
+**JavaScript**
+
+```javascript
+class TimeMap {
+  constructor() { this.store = new Map() }
+  set(key, value, timestamp) {
+    if (!this.store.has(key)) this.store.set(key, [])
+    this.store.get(key).push([timestamp, value])
+  }
+  get(key, timestamp) {
+    let best = ''
+    for (const [t, v] of this.store.get(key) || []) {
+      if (t <= timestamp) best = v
+    }
+    return best
+  }
+}
+```
+
+**Python**
+
+```python
+class TimeMap:
+    def __init__(self):
+        self.store = {}
+    def set(self, key, value, timestamp):
+        self.store.setdefault(key, []).append((timestamp, value))
+    def get(self, key, timestamp):
+        best = ''
+        for t, v in self.store.get(key, []):
+            if t <= timestamp:
+                best = v
+        return best
+```
+
+### Optimized
+
+**JavaScript**
+
+```javascript
+class TimeMap {
+  constructor() {
+    this.times = new Map()
+    this.values = new Map()
+  }
+  set(key, value, timestamp) {
+    if (!this.times.has(key)) {
+      this.times.set(key, [])
+      this.values.set(key, [])
+    }
+    this.times.get(key).push(timestamp)
+    this.values.get(key).push(value)
+  }
+  get(key, timestamp) {
+    if (!this.times.has(key)) return ''
+    const times = this.times.get(key)
+    let lo = 0
+    let hi = times.length - 1
+    let found = -1
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1
+      if (times[mid] <= timestamp) {
+        found = mid
+        lo = mid + 1
+      } else {
+        hi = mid - 1
+      }
+    }
+    return found === -1 ? '' : this.values.get(key)[found]
+  }
+}
+```
+
+**Python**
+
+```python
+from bisect import bisect_right
+
+class TimeMap:
+    def __init__(self):
+        self.times = {}
+        self.values = {}
+    def set(self, key, value, timestamp):
+        self.times.setdefault(key, []).append(timestamp)
+        self.values.setdefault(key, []).append(value)
+    def get(self, key, timestamp):
+        times = self.times.get(key, [])
+        i = bisect_right(times, timestamp)
+        return self.values[key][i - 1] if i > 0 else ''
+```

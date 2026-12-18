@@ -50,3 +50,73 @@ return dp[n]
 ```
 
 **Time:** O(n²) substring checks (each costs up to the word length) · **Space:** O(n)
+
+## Code
+
+### Brute force
+
+**JavaScript**
+
+```javascript
+function wordBreak(s, wordDict) {
+  const words = new Set(wordDict)
+  const can = start => {
+    if (start === s.length) return true
+    for (let end = start + 1; end <= s.length; end++) {
+      if (words.has(s.slice(start, end)) && can(end)) return true
+    }
+    return false
+  }
+  return can(0)
+}
+```
+
+**Python**
+
+```python
+def wordBreak(s, wordDict):
+    words = set(wordDict)
+
+    def can(start):
+        if start == len(s):
+            return True
+        return any(s[start:end] in words and can(end) for end in range(start + 1, len(s) + 1))
+
+    return can(0)
+```
+
+### Optimized
+
+**JavaScript**
+
+```javascript
+function wordBreak(s, wordDict) {
+  const words = new Set(wordDict)
+  const dp = Array(s.length + 1).fill(false)
+  dp[0] = true
+  for (let i = 1; i <= s.length; i++) {
+    for (let j = 0; j < i; j++) {
+      if (dp[j] && words.has(s.slice(j, i))) {
+        dp[i] = true
+        break
+      }
+    }
+  }
+  return dp[s.length]
+}
+```
+
+**Python**
+
+```python
+def wordBreak(s, wordDict):
+    words = set(wordDict)
+    dp = [False] * (len(s) + 1)
+    dp[0] = True
+    for i in range(1, len(s) + 1):
+        for j in range(i):
+            if dp[j] and s[j:i] in words:
+                dp[i] = True
+                break
+    return dp[len(s)]
+```

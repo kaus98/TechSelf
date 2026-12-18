@@ -66,3 +66,97 @@ put(key, value):
 ```
 
 **Time:** O(1) per operation · **Space:** O(capacity)
+
+## Code
+
+### Brute force
+
+**JavaScript**
+
+```javascript
+class LRUCache {
+  constructor(capacity) {
+    this.capacity = capacity
+    this.entries = []
+  }
+  get(key) {
+    const i = this.entries.findIndex(([k]) => k === key)
+    if (i === -1) return -1
+    const [entry] = this.entries.splice(i, 1)
+    this.entries.unshift(entry)
+    return entry[1]
+  }
+  put(key, value) {
+    const i = this.entries.findIndex(([k]) => k === key)
+    if (i !== -1) this.entries.splice(i, 1)
+    this.entries.unshift([key, value])
+    if (this.entries.length > this.capacity) this.entries.pop()
+  }
+}
+```
+
+**Python**
+
+```python
+class LRUCache:
+    def __init__(self, capacity):
+        self.capacity = capacity
+        self.entries = []
+    def get(self, key):
+        for i, (k, v) in enumerate(self.entries):
+            if k == key:
+                self.entries.insert(0, self.entries.pop(i))
+                return v
+        return -1
+    def put(self, key, value):
+        self.entries = [(k, v) for k, v in self.entries if k != key]
+        self.entries.insert(0, (key, value))
+        if len(self.entries) > self.capacity:
+            self.entries.pop()
+```
+
+### Optimized
+
+**JavaScript**
+
+```javascript
+class LRUCache {
+  constructor(capacity) {
+    this.capacity = capacity
+    this.map = new Map()
+  }
+  get(key) {
+    if (!this.map.has(key)) return -1
+    const value = this.map.get(key)
+    this.map.delete(key)
+    this.map.set(key, value)
+    return value
+  }
+  put(key, value) {
+    if (this.map.has(key)) this.map.delete(key)
+    this.map.set(key, value)
+    if (this.map.size > this.capacity) this.map.delete(this.map.keys().next().value)
+  }
+}
+```
+
+**Python**
+
+```python
+from collections import OrderedDict
+
+class LRUCache:
+    def __init__(self, capacity):
+        self.capacity = capacity
+        self.map = OrderedDict()
+    def get(self, key):
+        if key not in self.map:
+            return -1
+        self.map.move_to_end(key)
+        return self.map[key]
+    def put(self, key, value):
+        self.map[key] = value
+        self.map.move_to_end(key)
+        if len(self.map) > self.capacity:
+            self.map.popitem(last=False)
+```

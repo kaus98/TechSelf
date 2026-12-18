@@ -48,3 +48,80 @@ return lca(root)
 ```
 
 **Time:** O(n) · **Space:** O(h) for recursion
+
+## Code
+
+### Brute force
+
+**JavaScript**
+
+```javascript
+function lowestCommonAncestor(root, p, q) {
+  const path = (node, target) => {
+    if (!node) return null
+    if (node === target) return [node]
+    for (const child of [node.left, node.right]) {
+      const sub = path(child, target)
+      if (sub) return [node, ...sub]
+    }
+    return null
+  }
+  const pp = path(root, p)
+  const qq = path(root, q)
+  let lca = root
+  for (let i = 0; i < Math.min(pp.length, qq.length) && pp[i] === qq[i]; i++) lca = pp[i]
+  return lca
+}
+```
+
+**Python**
+
+```python
+def lowestCommonAncestor(root, p, q):
+    def path(node, target):
+        if node is None:
+            return None
+        if node is target:
+            return [node]
+        for child in (node.left, node.right):
+            sub = path(child, target)
+            if sub:
+                return [node] + sub
+        return None
+
+    pp = path(root, p)
+    qq = path(root, q)
+    lca = root
+    for i in range(min(len(pp), len(qq))):
+        if pp[i] is not qq[i]:
+            break
+        lca = pp[i]
+    return lca
+```
+
+### Optimized
+
+**JavaScript**
+
+```javascript
+function lowestCommonAncestor(root, p, q) {
+  if (!root || root === p || root === q) return root
+  const left = lowestCommonAncestor(root.left, p, q)
+  const right = lowestCommonAncestor(root.right, p, q)
+  if (left && right) return root
+  return left || right
+}
+```
+
+**Python**
+
+```python
+def lowestCommonAncestor(root, p, q):
+    if root is None or root is p or root is q:
+        return root
+    left = lowestCommonAncestor(root.left, p, q)
+    right = lowestCommonAncestor(root.right, p, q)
+    if left and right:
+        return root
+    return left or right
+```

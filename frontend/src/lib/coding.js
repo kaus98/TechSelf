@@ -27,6 +27,31 @@ export function useCodingIndex() {
   return state
 }
 
+// Test cases and function or class signatures for the playground, from coding/tests.json.
+let testsPromise
+export function loadTests() {
+  testsPromise ??= fetch(`${CONTENT}/coding-tests.json`)
+    .then(res => (res.ok ? res.json() : {}))
+    .catch(() => ({}))
+  return testsPromise
+}
+
+// Starter code the playground shows for a problem, in the chosen language.
+export function starterCode(spec, lang) {
+  if (lang === 'python') {
+    if (spec.cls) {
+      const methods = Object.entries(spec.methods).map(([m, p]) => `    def ${m}(self${p.map(x => `, ${x}`).join('')}):\n        pass\n`).join('\n')
+      return `class ${spec.cls}:\n    def __init__(self${spec.ctorParams.map(x => `, ${x}`).join('')}):\n        pass\n\n${methods}`
+    }
+    return `def ${spec.fn}(${spec.args.join(', ')}):\n    # Write your solution here\n    pass\n`
+  }
+  if (spec.cls) {
+    const methods = Object.entries(spec.methods).map(([m, p]) => `  ${m}(${p.join(', ')}) {\n  }`).join('\n\n')
+    return `class ${spec.cls} {\n  constructor(${spec.ctorParams.join(', ')}) {\n  }\n\n${methods}\n}\n`
+  }
+  return `function ${spec.fn}(${spec.args.join(', ')}) {\n  // Write your solution here\n}\n`
+}
+
 // Problem body without the front matter and the duplicated title heading.
 export function loadProblem(slug) {
   if (!problemCache.has(slug)) {

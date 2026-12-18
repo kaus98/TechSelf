@@ -49,3 +49,116 @@ findMedian():
 ```
 
 **Time:** `addNum` O(log n), `findMedian` O(1) · **Space:** O(n)
+
+## Code
+
+### Brute force
+
+**JavaScript**
+
+```javascript
+class MedianFinder {
+  constructor() { this.nums = [] }
+  addNum(num) { this.nums.push(num) }
+  findMedian() {
+    const sorted = [...this.nums].sort((a, b) => a - b)
+    const mid = Math.floor(sorted.length / 2)
+    return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2
+  }
+}
+```
+
+**Python**
+
+```python
+class MedianFinder:
+    def __init__(self):
+        self.nums = []
+    def addNum(self, num):
+        self.nums.append(num)
+    def findMedian(self):
+        s = sorted(self.nums)
+        mid = len(s) // 2
+        return s[mid] if len(s) % 2 else (s[mid - 1] + s[mid]) / 2
+```
+
+### Optimized
+
+**JavaScript**
+
+```javascript
+class MinHeap {
+  constructor(key = x => x) { this.a = []; this.key = key }
+  get size() { return this.a.length }
+  peek() { return this.a[0] }
+  push(v) {
+    const a = this.a
+    const k = this.key
+    a.push(v)
+    let i = a.length - 1
+    while (i > 0) {
+      const p = (i - 1) >> 1
+      if (k(a[p]) <= k(a[i])) break
+      ;[a[p], a[i]] = [a[i], a[p]]
+      i = p
+    }
+  }
+  pop() {
+    const a = this.a
+    const k = this.key
+    const top = a[0]
+    const last = a.pop()
+    if (a.length) {
+      a[0] = last
+      let i = 0
+      for (;;) {
+        const l = 2 * i + 1
+        const r = l + 1
+        let m = i
+        if (l < a.length && k(a[l]) < k(a[m])) m = l
+        if (r < a.length && k(a[r]) < k(a[m])) m = r
+        if (m === i) break
+        ;[a[m], a[i]] = [a[i], a[m]]
+        i = m
+      }
+    }
+    return top
+  }
+}
+
+class MedianFinder {
+  constructor() {
+    this.lo = new MinHeap()
+    this.hi = new MinHeap()
+  }
+  addNum(num) {
+    this.lo.push(-num)
+    this.hi.push(-this.lo.pop())
+    if (this.hi.size > this.lo.size) this.lo.push(-this.hi.pop())
+  }
+  findMedian() {
+    if (this.lo.size > this.hi.size) return -this.lo.peek()
+    return (-this.lo.peek() + this.hi.peek()) / 2
+  }
+}
+```
+
+**Python**
+
+```python
+import heapq
+
+class MedianFinder:
+    def __init__(self):
+        self.lo = []
+        self.hi = []
+    def addNum(self, num):
+        heapq.heappush(self.lo, -num)
+        heapq.heappush(self.hi, -heapq.heappop(self.lo))
+        if len(self.hi) > len(self.lo):
+            heapq.heappush(self.lo, -heapq.heappop(self.hi))
+    def findMedian(self):
+        if len(self.lo) > len(self.hi):
+            return float(-self.lo[0])
+        return (-self.lo[0] + self.hi[0]) / 2
+```

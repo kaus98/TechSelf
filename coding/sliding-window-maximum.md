@@ -49,3 +49,65 @@ return result
 ```
 
 **Time:** O(n) · **Space:** O(k)
+
+## Code
+
+### Brute force
+
+**JavaScript**
+
+```javascript
+function maxSlidingWindow(nums, k) {
+  const result = []
+  for (let start = 0; start + k <= nums.length; start++) {
+    let best = -Infinity
+    for (let i = start; i < start + k; i++) best = Math.max(best, nums[i])
+    result.push(best)
+  }
+  return result
+}
+```
+
+**Python**
+
+```python
+def maxSlidingWindow(nums, k):
+    return [max(nums[start:start + k]) for start in range(len(nums) - k + 1)]
+```
+
+### Optimized
+
+**JavaScript**
+
+```javascript
+function maxSlidingWindow(nums, k) {
+  const dq = []
+  const result = []
+  for (let i = 0; i < nums.length; i++) {
+    while (dq.length && nums[dq[dq.length - 1]] <= nums[i]) dq.pop()
+    dq.push(i)
+    if (dq[0] <= i - k) dq.shift()
+    if (i >= k - 1) result.push(nums[dq[0]])
+  }
+  return result
+}
+```
+
+**Python**
+
+```python
+from collections import deque
+
+def maxSlidingWindow(nums, k):
+    dq = deque()
+    result = []
+    for i, x in enumerate(nums):
+        while dq and nums[dq[-1]] <= x:
+            dq.pop()
+        dq.append(i)
+        if dq[0] <= i - k:
+            dq.popleft()
+        if i >= k - 1:
+            result.append(nums[dq[0]])
+    return result
+```

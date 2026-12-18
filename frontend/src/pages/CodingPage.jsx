@@ -4,12 +4,32 @@ import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { ArrowLeft } from 'lucide-react'
 import { useCodingIndex, loadProblem } from '../lib/coding'
+import CodingPlayground from '../components/CodingPlayground'
+
+const LANG_LABELS = { JavaScript: 'javascript', Python: 'python' }
 
 function CodingPage() {
   const { slug } = useParams()
   const { problems, error } = useCodingIndex()
   const [body, setBody] = useState(null)
   const [bodyError, setBodyError] = useState('')
+  const [hiddenLangs, setHiddenLangs] = useState({ javascript: true, python: true })
+  const toggleLang = lang => setHiddenLangs(h => ({ ...h, [lang]: !h[lang] }))
+
+  const markdownComponents = {
+    pre: ({ node, children, ...props }) => {
+      const child = Array.isArray(children) ? children[0] : children
+      const match = /language-(\w+)/.exec([].concat(child?.props?.className || []).join(' '))
+      if (match && hiddenLangs[match[1]]) return null
+      return <pre {...props}>{children}</pre>
+    },
+    p: ({ node, children, ...props }) => {
+      const strong = node?.children?.length === 1 && node.children[0].tagName === 'strong' ? node.children[0].children?.[0]?.value : null
+      const lang = LANG_LABELS[strong]
+      if (lang && hiddenLangs[lang]) return null
+      return <p {...props}>{children}</p>
+    },
+  }
 
   const position = useMemo(() => (problems || []).findIndex(p => p.slug === slug), [problems, slug])
   const problem = position >= 0 ? problems[position] : null
@@ -61,11 +81,31 @@ function CodingPage() {
       {bodyError && <p className="text-red-400">{bodyError}</p>}
       {!body && !bodyError && <p className="text-secondary">Loading solution…</p>}
 
+      {body && body.includes('**JavaScript**') && (
+        <div className="flex flex-wrap items-center gap-2 text-sm">
+          <span className="text-secondary">Show code:</span>
+          {Object.entries(LANG_LABELS).map(([label, lang]) => (
+            <button
+              key={lang}
+              onClick={() => toggleLang(lang)}
+              aria-pressed={!hiddenLangs[lang]}
+              className={`rounded-md border px-3 py-1.5 transition-colors ${
+                hiddenLangs[lang] ? 'border-border bg-background text-muted hover:bg-secondary' : 'border-foreground bg-foreground text-background'
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
+
       {body && (
         <article className="article-body">
-          <ReactMarkdown remarkPlugins={[remarkGfm]}>{body}</ReactMarkdown>
+          <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>{body}</ReactMarkdown>
         </article>
       )}
+
+      <CodingPlayground slug={slug} />
 
       <footer className="grid gap-4 border-t border-border pt-6 sm:grid-cols-2">
         {prev ? (

@@ -48,3 +48,65 @@ return best
 ```
 
 **Time:** O(n) · **Space:** O(1)
+
+## Code
+
+### Brute force
+
+**JavaScript**
+
+```javascript
+function maxArea(height) {
+  let best = 0
+  for (let i = 0; i < height.length; i++) {
+    for (let j = i + 1; j < height.length; j++) {
+      best = Math.max(best, Math.min(height[i], height[j]) * (j - i))
+    }
+  }
+  return best
+}
+```
+
+**Python**
+
+```python
+def maxArea(height):
+    best = 0
+    for i in range(len(height)):
+        for j in range(i + 1, len(height)):
+            best = max(best, min(height[i], height[j]) * (j - i))
+    return best
+```
+
+### Optimized
+
+**JavaScript**
+
+```javascript
+function maxArea(height) {
+  let left = 0
+  let right = height.length - 1
+  let best = 0
+  while (left < right) {
+    best = Math.max(best, Math.min(height[left], height[right]) * (right - left))
+    if (height[left] < height[right]) left++
+    else right--
+  }
+  return best
+}
+```
+
+**Python**
+
+```python
+def maxArea(height):
+    left, right = 0, len(height) - 1
+    best = 0
+    while left < right:
+        best = max(best, min(height[left], height[right]) * (right - left))
+        if height[left] < height[right]:
+            left += 1
+        else:
+            right -= 1
+    return best
+```

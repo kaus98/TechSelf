@@ -44,3 +44,62 @@ return -1
 ```
 
 **Time:** O(log n) · **Space:** O(1)
+
+## Code
+
+### Brute force
+
+**JavaScript**
+
+```javascript
+function binarySearch(nums, target) {
+  for (let i = 0; i < nums.length; i++) {
+    if (nums[i] === target) return i
+  }
+  return -1
+}
+```
+
+**Python**
+
+```python
+def binarySearch(nums, target):
+    for i in range(len(nums)):
+        if nums[i] == target:
+            return i
+    return -1
+```
+
+### Optimized
+
+**JavaScript**
+
+```javascript
+function binarySearch(nums, target) {
+  let low = 0
+  let high = nums.length - 1
+  while (low <= high) {
+    const mid = low + Math.floor((high - low) / 2)
+    if (nums[mid] === target) return mid
+    if (nums[mid] < target) low = mid + 1
+    else high = mid - 1
+  }
+  return -1
+}
+```
+
+**Python**
+
+```python
+def binarySearch(nums, target):
+    low, high = 0, len(nums) - 1
+    while low <= high:
+        mid = low + (high - low) // 2
+        if nums[mid] == target:
+            return mid
+        if nums[mid] < target:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return -1
+```

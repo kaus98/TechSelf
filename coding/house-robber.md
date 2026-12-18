@@ -45,3 +45,54 @@ return prev1
 ```
 
 **Time:** O(n) · **Space:** O(1)
+
+## Code
+
+### Brute force
+
+**JavaScript**
+
+```javascript
+function rob(nums) {
+  const best = i => (i >= nums.length ? 0 : Math.max(nums[i] + best(i + 2), best(i + 1)))
+  return best(0)
+}
+```
+
+**Python**
+
+```python
+def rob(nums):
+    def best(i):
+        if i >= len(nums):
+            return 0
+        return max(nums[i] + best(i + 2), best(i + 1))
+    return best(0)
+```
+
+### Optimized
+
+**JavaScript**
+
+```javascript
+function rob(nums) {
+  let prev2 = 0
+  let prev1 = 0
+  for (const x of nums) {
+    const current = Math.max(prev1, prev2 + x)
+    prev2 = prev1
+    prev1 = current
+  }
+  return prev1
+}
+```
+
+**Python**
+
+```python
+def rob(nums):
+    prev2 = prev1 = 0
+    for x in nums:
+        prev2, prev1 = prev1, max(prev1, prev2 + x)
+    return prev1
+```

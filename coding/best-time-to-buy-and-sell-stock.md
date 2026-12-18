@@ -45,3 +45,60 @@ return best
 ```
 
 **Time:** O(n) · **Space:** O(1)
+
+## Code
+
+### Brute force
+
+**JavaScript**
+
+```javascript
+function maxProfit(prices) {
+  let best = 0
+  for (let buy = 0; buy < prices.length; buy++) {
+    for (let sell = buy + 1; sell < prices.length; sell++) {
+      best = Math.max(best, prices[sell] - prices[buy])
+    }
+  }
+  return best
+}
+```
+
+**Python**
+
+```python
+def maxProfit(prices):
+    best = 0
+    for buy in range(len(prices)):
+        for sell in range(buy + 1, len(prices)):
+            best = max(best, prices[sell] - prices[buy])
+    return best
+```
+
+### Optimized
+
+**JavaScript**
+
+```javascript
+function maxProfit(prices) {
+  let minPrice = Infinity
+  let best = 0
+  for (const price of prices) {
+    minPrice = Math.min(minPrice, price)
+    best = Math.max(best, price - minPrice)
+  }
+  return best
+}
+```
+
+**Python**
+
+```python
+def maxProfit(prices):
+    min_price = float('inf')
+    best = 0
+    for price in prices:
+        min_price = min(min_price, price)
+        best = max(best, price - min_price)
+    return best
+```

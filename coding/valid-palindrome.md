@@ -46,3 +46,68 @@ return true
 ```
 
 **Time:** O(n) · **Space:** O(1)
+
+## Code
+
+### Brute force
+
+**JavaScript**
+
+```javascript
+function isPalindrome(s) {
+  const cleaned = s.toLowerCase().replace(/[^a-z0-9]/g, '')
+  return cleaned === [...cleaned].reverse().join('')
+}
+```
+
+**Python**
+
+```python
+def isPalindrome(s):
+    cleaned = ''.join(ch.lower() for ch in s if ch.isalnum())
+    return cleaned == cleaned[::-1]
+```
+
+### Optimized
+
+**JavaScript**
+
+```javascript
+function isPalindrome(s) {
+  const isAlnum = ch => /[a-z0-9]/i.test(ch)
+  let l = 0
+  let r = s.length - 1
+  while (l < r) {
+    if (!isAlnum(s[l])) {
+      l++
+      continue
+    }
+    if (!isAlnum(s[r])) {
+      r--
+      continue
+    }
+    if (s[l].toLowerCase() !== s[r].toLowerCase()) return false
+    l++
+    r--
+  }
+  return true
+}
+```
+
+**Python**
+
+```python
+def isPalindrome(s):
+    l, r = 0, len(s) - 1
+    while l < r:
+        if not s[l].isalnum():
+            l += 1
+        elif not s[r].isalnum():
+            r -= 1
+        elif s[l].lower() != s[r].lower():
+            return False
+        else:
+            l += 1
+            r -= 1
+    return True
+```

@@ -54,3 +54,76 @@ return best
 ```
 
 **Time:** O(n log n) (dominated by the sorts) · **Space:** O(n)
+
+## Code
+
+### Brute force
+
+**JavaScript**
+
+```javascript
+function minMeetingRooms(intervals) {
+  let best = 0
+  for (const [start] of intervals) {
+    const busy = intervals.filter(([s, e]) => s <= start && start < e).length
+    best = Math.max(best, busy)
+  }
+  return best
+}
+```
+
+**Python**
+
+```python
+def minMeetingRooms(intervals):
+    best = 0
+    for start, _ in intervals:
+        busy = sum(1 for s, e in intervals if s <= start < e)
+        best = max(best, busy)
+    return best
+```
+
+### Optimized
+
+**JavaScript**
+
+```javascript
+function minMeetingRooms(intervals) {
+  const starts = intervals.map(([s]) => s).sort((a, b) => a - b)
+  const ends = intervals.map(([, e]) => e).sort((a, b) => a - b)
+  let rooms = 0
+  let best = 0
+  let i = 0
+  let j = 0
+  while (i < starts.length) {
+    if (starts[i] < ends[j]) {
+      rooms++
+      best = Math.max(best, rooms)
+      i++
+    } else {
+      rooms--
+      j++
+    }
+  }
+  return best
+}
+```
+
+**Python**
+
+```python
+def minMeetingRooms(intervals):
+    starts = sorted(s for s, _ in intervals)
+    ends = sorted(e for _, e in intervals)
+    rooms = best = 0
+    i = j = 0
+    while i < len(starts):
+        if starts[i] < ends[j]:
+            rooms += 1
+            best = max(best, rooms)
+            i += 1
+        else:
+            rooms -= 1
+            j += 1
+    return best
+```

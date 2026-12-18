@@ -57,3 +57,120 @@ return 0
 ```
 
 **Time:** O(N · L²) · **Space:** O(N · L²)
+
+## Code
+
+### Brute force
+
+**JavaScript**
+
+```javascript
+function ladderLength(beginWord, endWord, wordList) {
+  const words = [...new Set([beginWord, ...wordList])]
+  const oneApart = (a, b) => {
+    let diff = 0
+    for (let i = 0; i < a.length; i++) {
+      if (a[i] !== b[i] && ++diff > 1) return false
+    }
+    return diff === 1
+  }
+  const dist = new Map([[beginWord, 1]])
+  const queue = [beginWord]
+  for (let qi = 0; qi < queue.length; qi++) {
+    const w = queue[qi]
+    if (w === endWord) return dist.get(w)
+    for (const o of words) {
+      if (!dist.has(o) && oneApart(w, o)) {
+        dist.set(o, dist.get(w) + 1)
+        queue.push(o)
+      }
+    }
+  }
+  return 0
+}
+```
+
+**Python**
+
+```python
+def ladderLength(beginWord, endWord, wordList):
+    words = list(dict.fromkeys([beginWord] + wordList))
+
+    def one_apart(a, b):
+        return sum(x != y for x, y in zip(a, b)) == 1
+
+    dist = {beginWord: 1}
+    queue = [beginWord]
+    for w in queue:
+        if w == endWord:
+            return dist[w]
+        for o in words:
+            if o not in dist and one_apart(w, o):
+                dist[o] = dist[w] + 1
+                queue.append(o)
+    return 0
+```
+
+### Optimized
+
+**JavaScript**
+
+```javascript
+function ladderLength(beginWord, endWord, wordList) {
+  const buckets = new Map()
+  for (const word of wordList) {
+    for (let i = 0; i < word.length; i++) {
+      const key = word.slice(0, i) + '*' + word.slice(i + 1)
+      if (!buckets.has(key)) buckets.set(key, [])
+      buckets.get(key).push(word)
+    }
+  }
+  const visited = new Set([beginWord])
+  let queue = [beginWord]
+  let level = 1
+  while (queue.length) {
+    const next = []
+    for (const w of queue) {
+      if (w === endWord) return level
+      for (let i = 0; i < w.length; i++) {
+        const key = w.slice(0, i) + '*' + w.slice(i + 1)
+        for (const o of buckets.get(key) || []) {
+          if (!visited.has(o)) {
+            visited.add(o)
+            next.push(o)
+          }
+        }
+        buckets.delete(key)
+      }
+    }
+    queue = next
+    level++
+  }
+  return 0
+}
+```
+
+**Python**
+
+```python
+from collections import defaultdict, deque
+
+def ladderLength(beginWord, endWord, wordList):
+    buckets = defaultdict(list)
+    for word in wordList:
+        for i in range(len(word)):
+            buckets[word[:i] + '*' + word[i + 1:]].append(word)
+    visited = {beginWord}
+    queue = deque([(beginWord, 1)])
+    while queue:
+        w, level = queue.popleft()
+        if w == endWord:
+            return level
+        for i in range(len(w)):
+            key = w[:i] + '*' + w[i + 1:]
+            for o in buckets.pop(key, []):
+                if o not in visited:
+                    visited.add(o)
+                    queue.append((o, level + 1))
+    return 0
+```

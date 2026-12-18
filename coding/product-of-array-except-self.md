@@ -51,3 +51,66 @@ return answer
 ```
 
 **Time:** O(n) · **Space:** O(1) extra (not counting the output)
+
+## Code
+
+### Brute force
+
+**JavaScript**
+
+```javascript
+function productExceptSelf(nums) {
+  return nums.map((_, i) => nums.reduce((p, x, j) => (j === i ? p : p * x), 1))
+}
+```
+
+**Python**
+
+```python
+def productExceptSelf(nums):
+    result = []
+    for i in range(len(nums)):
+        product = 1
+        for j in range(len(nums)):
+            if j != i:
+                product *= nums[j]
+        result.append(product)
+    return result
+```
+
+### Optimized
+
+**JavaScript**
+
+```javascript
+function productExceptSelf(nums) {
+  const answer = Array(nums.length).fill(1)
+  let prefix = 1
+  for (let i = 0; i < nums.length; i++) {
+    answer[i] = prefix
+    prefix *= nums[i]
+  }
+  let suffix = 1
+  for (let i = nums.length - 1; i >= 0; i--) {
+    answer[i] *= suffix
+    suffix *= nums[i]
+  }
+  return answer
+}
+```
+
+**Python**
+
+```python
+def productExceptSelf(nums):
+    answer = [1] * len(nums)
+    prefix = 1
+    for i, x in enumerate(nums):
+        answer[i] = prefix
+        prefix *= x
+    suffix = 1
+    for i in range(len(nums) - 1, -1, -1):
+        answer[i] *= suffix
+        suffix *= nums[i]
+    return answer
+```

@@ -54,3 +54,79 @@ return current
 ```
 
 **Time:** O(n · output length) in the worst case · **Space:** O(n)
+
+## Code
+
+### Brute force
+
+**JavaScript**
+
+```javascript
+function decodeString(s) {
+  const pattern = /(\d+)\[([a-z]*)\]/
+  while (pattern.test(s)) {
+    s = s.replace(pattern, (_, k, body) => body.repeat(Number(k)))
+  }
+  return s
+}
+```
+
+**Python**
+
+```python
+import re
+
+def decodeString(s):
+    pattern = re.compile(r'(\d+)\[([a-z]*)\]')
+    while pattern.search(s):
+        s = pattern.sub(lambda m: m.group(2) * int(m.group(1)), s, count=1)
+    return s
+```
+
+### Optimized
+
+**JavaScript**
+
+```javascript
+function decodeString(s) {
+  const stack = []
+  let current = ''
+  let count = 0
+  for (const c of s) {
+    if (c >= '0' && c <= '9') {
+      count = count * 10 + Number(c)
+    } else if (c === '[') {
+      stack.push([current, count])
+      current = ''
+      count = 0
+    } else if (c === ']') {
+      const [prev, k] = stack.pop()
+      current = prev + current.repeat(k)
+    } else {
+      current += c
+    }
+  }
+  return current
+}
+```
+
+**Python**
+
+```python
+def decodeString(s):
+    stack = []
+    current = ''
+    count = 0
+    for c in s:
+        if c.isdigit():
+            count = count * 10 + int(c)
+        elif c == '[':
+            stack.append((current, count))
+            current, count = '', 0
+        elif c == ']':
+            prev, k = stack.pop()
+            current = prev + current * k
+        else:
+            current += c
+    return current
+```

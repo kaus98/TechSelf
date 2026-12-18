@@ -46,3 +46,71 @@ return map[head]
 ```
 
 **Time:** O(n) · **Space:** O(n) for the map (an O(1)-space variant interleaves copies with originals)
+
+## Code
+
+### Brute force
+
+**JavaScript**
+
+```javascript
+function copyRandomList(head) {
+  const nodes = []
+  for (let n = head; n; n = n.next) nodes.push(n)
+  const copies = nodes.map(n => new ListNode(n.val))
+  nodes.forEach((n, i) => {
+    copies[i].next = copies[i + 1] || null
+    if (n.random) copies[i].random = copies[nodes.indexOf(n.random)]
+  })
+  return copies[0] || null
+}
+```
+
+**Python**
+
+```python
+def copyRandomList(head):
+    nodes = []
+    n = head
+    while n:
+        nodes.append(n)
+        n = n.next
+    copies = [ListNode(n.val) for n in nodes]
+    for i, n in enumerate(nodes):
+        copies[i].next = copies[i + 1] if i + 1 < len(copies) else None
+        if n.random is not None:
+            copies[i].random = copies[nodes.index(n.random)]
+    return copies[0] if copies else None
+```
+
+### Optimized
+
+**JavaScript**
+
+```javascript
+function copyRandomList(head) {
+  const map = new Map()
+  for (let n = head; n; n = n.next) map.set(n, new ListNode(n.val))
+  for (let n = head; n; n = n.next) {
+    const copy = map.get(n)
+    copy.next = map.get(n.next) || null
+    copy.random = map.get(n.random) || null
+  }
+  return map.get(head) || null
+}
+```
+
+**Python**
+
+```python
+def copyRandomList(head):
+    mapping = {}
+    n = head
+    while n:
+        mapping[n] = ListNode(n.val)
+        n = n.next
+    for old, copy in mapping.items():
+        copy.next = mapping.get(old.next)
+        copy.random = mapping.get(old.random)
+    return mapping.get(head)
+```
