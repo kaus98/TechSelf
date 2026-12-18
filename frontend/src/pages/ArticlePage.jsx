@@ -100,7 +100,7 @@ function ArticlePage() {
               remarkPlugins={[remarkGfm]}
               components={{
                 a: ({ node, ...props }) => <a {...props} target="_blank" rel="noopener noreferrer" />,
-                img: ({ node, ...props }) => <img {...props} loading="lazy" alt={props.alt || ''} />,
+                img: ({ node, src = '', ...props }) => <img {...props} src={/^(https?:|\/|data:)/.test(src) ? src : `content/articles/${src}`} loading="lazy" alt={props.alt || ''} />,
               }}
             >
               {doc.body}

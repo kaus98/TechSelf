@@ -2,7 +2,7 @@
 //   index.json            article list (metadata, excerpt, similar articles) - loaded on start
 //   articles/<slug>.md    full article, fetched when opened
 //   summaries/<slug>.md   AI summary, fetched when opened (only if it exists)
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { basename, dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -148,6 +148,7 @@ try {
 mkdirSync(join(OUT, 'articles'), { recursive: true })
 mkdirSync(join(OUT, 'summaries'), { recursive: true })
 for (const { slug, file } of docs) copyFileSync(join(ARTICLES_SRC, file), join(OUT, 'articles', `${slug}.md`))
+if (existsSync(join(ARTICLES_SRC, 'assets'))) cpSync(join(ARTICLES_SRC, 'assets'), join(OUT, 'articles', 'assets'), { recursive: true })
 for (const a of articles) {
   const path = summaryFor(a.slug)
   if (path) copyFileSync(path, join(OUT, 'summaries', `${a.slug}.md`))
@@ -166,4 +167,26 @@ for (const a of articles) {
 const nodes = articles.map(({ slug, title, source, published, importance }) => ({ id: slug, title, source, published, importance }))
 writeFileSync(join(OUT, 'graph.json'), JSON.stringify({ nodes, edges: [...edges.values()] }))
 console.log(`Wrote graph with ${nodes.length} nodes and ${edges.size} edges`)
+// Coding problems: coding/*.md -> content/coding/<slug>.md, listed in content/coding.json.
+const CODING_SRC = resolve(here, '../../coding')
+if (existsSync(CODING_SRC)) {
+  mkdirSync(join(OUT, 'coding'), { recursive: true })
+  const problems = readdirSync(CODING_SRC).filter(f => f.endsWith('.md')).map(file => {
+    const slug = basename(file, '.md')
+    const { meta } = parse(readFileSync(join(CODING_SRC, file), 'utf8'))
+    copyFileSync(join(CODING_SRC, file), join(OUT, 'coding', `${slug}.md`))
+    return {
+      slug,
+      title: meta.title || slug,
+      category: meta.category || '',
+      difficulty: meta.difficulty || '',
+      tags: JSON.parse(meta.tags || '[]'),
+      importance: meta.importance || '',
+      companies: JSON.parse(meta.companies || '[]'),
+    }
+  }).sort((a, b) => a.category.localeCompare(b.category) || a.title.localeCompare(b.title))
+  writeFileSync(join(OUT, 'coding.json'), JSON.stringify({ count: problems.length, problems }))
+  console.log(`Wrote ${problems.length} coding problems`)
+}
+
 console.log(`Wrote index for ${articles.length} articles to ${OUT}`)

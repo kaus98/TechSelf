@@ -13,6 +13,11 @@ const SORTS = [
   { id: 'importance', label: 'Importance' },
 ]
 const PAGE_SIZE = 20
+const KINDS = [
+  { id: 'all', label: 'All' },
+  { id: 'blogs', label: 'Blogs' },
+  { id: 'papers', label: 'Research papers' },
+]
 
 const byImportance = (a, b) => (b.importance ?? -1) - (a.importance ?? -1)
 
@@ -93,6 +98,7 @@ function ArticleList() {
   const [topic, setTopic] = useState('all')
   const [sort, setSort] = useState('newest')
   const [hideRead, setHideRead] = useState(false)
+  const [kind, setKind] = useState('all')
   const [page, setPage] = useState(1)
   const [view, setView] = useState(() => (typeof localStorage !== 'undefined' && localStorage.getItem('articleView')) || 'cards')
 
@@ -110,17 +116,30 @@ function ArticleList() {
     return value => { setter(value); setPage(1) }
   }
 
+  const kindArticles = useMemo(
+    () => (articles || []).filter(a => kind === 'all' || (kind === 'papers') === (a.category === 'paper')),
+    [articles, kind]
+  )
+
   const sources = useMemo(() => {
     const counts = {}
-    ;(articles || []).forEach(a => { counts[a.sourceId] = { id: a.sourceId, name: a.source, count: (counts[a.sourceId]?.count || 0) + 1 } })
+    kindArticles.forEach(a => { counts[a.sourceId] = { id: a.sourceId, name: a.source, count: (counts[a.sourceId]?.count || 0) + 1 } })
     return Object.values(counts).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
-  }, [articles])
+  }, [kindArticles])
+
+  const topicChips = useMemo(() => [
+    { id: 'all', name: 'All topics', count: kindArticles.length },
+    ...topics
+      .map(t => ({ id: t.name, name: t.name, count: kindArticles.filter(a => (a.topicScores?.[t.name] ?? 0) > 0).length }))
+      .filter(t => t.count > 0),
+  ], [topics, kindArticles])
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
     const list = (articles || []).filter(a =>
       (source === 'all' || a.sourceId === source) &&
       (topic === 'all' || (a.topicScores?.[topic] ?? 0) > 0) &&
+      (kind === 'all' || (kind === 'papers') === (a.category === 'paper')) &&
       (!hideRead || !userData.read[a.slug]) &&
       (!q || a.title.toLowerCase().includes(q) || a.source.toLowerCase().includes(q) || a.author.toLowerCase().includes(q))
     )
@@ -128,7 +147,7 @@ function ArticleList() {
       return [...list].sort((a, b) => (b.topicScores?.[topic] ?? 0) - (a.topicScores?.[topic] ?? 0) || byImportance(a, b))
     }
     return sort === 'importance' ? [...list].sort(byImportance) : list
-  }, [articles, query, source, topic, sort, hideRead, userData])
+  }, [articles, query, source, topic, sort, hideRead, kind, userData])
 
   const topPicks = useMemo(
     () => (articles || []).filter(a => a.importance != null).sort(byImportance).slice(0, 5),
@@ -146,7 +165,12 @@ function ArticleList() {
   const visible = filtered.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE)
   const scoreOf = topic === 'all' ? a => a.importance : a => a.topicScores?.[topic] ?? null
   const scoreLabel = topic === 'all' ? 'Importance' : topic
-  const showTopPicks = page === 1 && !query && source === 'all' && topic === 'all' && !hideRead
+  const showTopPicks = page === 1 && !query && source === 'all' && topic === 'all' && kind === 'all' && !hideRead
+  const kindCount = {
+    all: articles.length,
+    blogs: articles.filter(a => a.category !== 'paper').length,
+    papers: articles.filter(a => a.category === 'paper').length,
+  }
 
   return (
     <div className="space-y-8">
@@ -177,7 +201,24 @@ function ArticleList() {
         </div>
 
         <div className="flex flex-wrap gap-2">
-          {[{ id: 'all', name: 'All sources', count: articles.length }, ...sources].map(s => (
+          {KINDS.map(k => (
+            <button
+              key={k.id}
+              onClick={() => { setKind(k.id); setSource('all'); setTopic('all'); setPage(1) }}
+              aria-pressed={kind === k.id}
+              className={`rounded-md border px-3 py-1.5 text-sm transition-colors ${
+                kind === k.id
+                  ? 'border-foreground bg-foreground text-background'
+                  : 'border-border bg-background text-foreground hover:bg-secondary'
+              }`}
+            >
+              {k.label} <span className="opacity-60">{kindCount[k.id]}</span>
+            </button>
+          ))}
+        </div>
+
+        <div className="flex flex-wrap gap-2">
+          {[{ id: 'all', name: 'All sources', count: kindArticles.length }, ...sources].map(s => (
             <button
               key={s.id}
               onClick={() => resetPage(setSource)(s.id)}
@@ -193,8 +234,8 @@ function ArticleList() {
         </div>
 
         <div className="flex flex-wrap gap-2">
-          {[{ name: 'All topics' }, ...topics].map(t => {
-            const id = t.name === 'All topics' ? 'all' : t.name
+          {topicChips.map(t => {
+            const id = t.id
             return (
               <button
                 key={id}
@@ -205,7 +246,7 @@ function ArticleList() {
                     : 'border-border bg-background text-foreground hover:bg-secondary'
                 }`}
               >
-                {t.name}
+                {t.name} <span className="opacity-60">{t.count}</span>
               </button>
             )
           })}

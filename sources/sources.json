@@ -1057,5 +1057,1277 @@
         "url": "http://asterios.katsifodimos.com/assets/publications/flink-deb.pdf"
       }
     ]
+  },
+  {
+    "id": "huggingface-papers",
+    "name": "Hugging Face Daily & Monthly Papers",
+    "category": "paper",
+    "homepage": "https://huggingface.co/papers/trending",
+    "feed": null,
+    "listing": null,
+    "article_pattern": null,
+    "enabled": true,
+    "papers": [
+      {
+        "title": "Freehand: The Bitter Lesson Comes to Agent Harnesses",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.02442"
+      },
+      {
+        "title": "Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.15631"
+      },
+      {
+        "title": "INTACT: Isomorphic Intent-to-Action Learning for Search-Free World Models",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2607.26056"
+      },
+      {
+        "title": "Harness^2: Recursive Agent Harnessing for an Open World",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2610.14224"
+      },
+      {
+        "title": "Kronos: A Foundation Model for the Language of Financial Markets",
+        "year": "2025",
+        "url": "https://arxiv.org/pdf/2508.02739"
+      },
+      {
+        "title": "OTel: Building Domain-Specialized Telecom LLM Foundations for Intelligent Networks",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2608.15436"
+      },
+      {
+        "title": "Vidu S3: Real-Time Interaction, Editing, and Code-Driven Gaming",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.05429"
+      },
+      {
+        "title": "Unlimited SVG Works: Trace On - Projection of Visual Worlds into SVG-Anything",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.24780"
+      },
+      {
+        "title": "Nanolize Code with Agents",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.10354"
+      },
+      {
+        "title": "REMORY: Learning Residual Memory for Context Compaction",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2610.11287"
+      },
+      {
+        "title": "HiDream Video: Advancing Physical and Causal Intelligence from Native Generation to Agentic, Programmable, and Interactive Worlds",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.22396"
+      },
+      {
+        "title": "TokenEconomizer: Experience-Driven Black-Box Cost Control for Coding Agents",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2610.22732"
+      },
+      {
+        "title": "TradingAgents: Multi-Agents LLM Financial Trading Framework",
+        "year": "2024",
+        "url": "https://arxiv.org/pdf/2412.20138"
+      },
+      {
+        "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+        "year": "2023",
+        "url": "https://arxiv.org/pdf/2309.06180"
+      },
+      {
+        "title": "Just-in-Time Worlds: An Agentic World Model That Grows Where You Go",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.22951"
+      },
+      {
+        "title": "OpenDevin: An Open Platform for AI Software Developers as Generalist Agents",
+        "year": "2024",
+        "url": "https://arxiv.org/pdf/2407.16741"
+      },
+      {
+        "title": "PaddleOCR-VL-1.8: Higher Accuracy, Faster Inference and Broader Language Coverage for Document Parsing",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.04209"
+      },
+      {
+        "title": "Lumine 2: An Open Generalist Agent for Completing Full-Length AAA Games",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.02332"
+      },
+      {
+        "title": "WearAct: Streaming, High-Quality and Interactive Video Virtual Try-On",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.13700"
+      },
+      {
+        "title": "Unlimited OCR Works",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2606.23050"
+      },
+      {
+        "title": "ARIS: Autonomous Research via Adversarial Multi-Agent Collaboration",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2605.03042"
+      },
+      {
+        "title": "MinerU2.5: A Decoupled Vision-Language Model for Efficient High-Resolution Document Parsing",
+        "year": "2025",
+        "url": "https://arxiv.org/pdf/2509.22186"
+      },
+      {
+        "title": "Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory",
+        "year": "2025",
+        "url": "https://arxiv.org/pdf/2504.19413"
+      },
+      {
+        "title": "SmolDocling: An ultra-compact vision-language model for end-to-end multi-modal document conversion",
+        "year": "2025",
+        "url": "https://arxiv.org/pdf/2503.11576"
+      },
+      {
+        "title": "A decoder-only foundation model for time-series forecasting",
+        "year": "2023",
+        "url": "https://arxiv.org/pdf/2310.10688"
+      },
+      {
+        "title": "Loxi-Edit: Real-Time Reference-Guided Character Replacement for Live Video Streams",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.12697"
+      },
+      {
+        "title": "AgentScope 1.0: A Developer-Centric Framework for Building Agentic Applications",
+        "year": "2025",
+        "url": "https://arxiv.org/pdf/2508.16279"
+      },
+      {
+        "title": "nanoMuse: An Open-Source Personal Agent for Every Device You Own",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2610.08699"
+      },
+      {
+        "title": "Very Large-Scale Multi-Agent Simulation in AgentScope",
+        "year": "2024",
+        "url": "https://arxiv.org/pdf/2407.17789"
+      },
+      {
+        "title": "Code as Pixels: Language Model Programs for Better Image Diffusion",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.17346"
+      },
+      {
+        "title": "Internal Safety Collapse in Frontier Large Language Models",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2603.23509"
+      },
+      {
+        "title": "SkillOpt: Executive Strategy for Self-Evolving Agent Skills",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2605.23904"
+      },
+      {
+        "title": "Grounded Skill Synthesis from Code at Scale for Agentic Intelligence",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2609.05571"
+      },
+      {
+        "title": "PaperOrchestra: A Multi-Agent Framework for Automated AI Research Paper Writing",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2604.05018"
+      },
+      {
+        "title": "AmphionLive: An Open-Source Full-Duplex Voice Interaction Agent",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.13684"
+      },
+      {
+        "title": "ArcheOne-3D: Grounding Any 3D Object in the Wild",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.19038"
+      },
+      {
+        "title": "WeGen2: Native Pixel-Space Modeling for Unified Multimodal Creation",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.01618"
+      },
+      {
+        "title": "HuggingFace's Transformers: State-of-the-art Natural Language Processing",
+        "year": "2019",
+        "url": "https://arxiv.org/pdf/1910.03771"
+      },
+      {
+        "title": "Evolving Infra: Agent-Adaptive LLM Serving at Scale",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.12304"
+      },
+      {
+        "title": "Ultralytics YOLO26: Unified Real-Time End-to-End Vision Models",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2606.03748"
+      },
+      {
+        "title": "Zep: A Temporal Knowledge Graph Architecture for Agent Memory",
+        "year": "2025",
+        "url": "https://arxiv.org/pdf/2501.13956"
+      },
+      {
+        "title": "OmniFlatten: An End-to-end GPT Model for Seamless Voice Conversation",
+        "year": "2024",
+        "url": "https://arxiv.org/pdf/2410.17799"
+      },
+      {
+        "title": "Touch in the Loop: Hierarchical Visuo-Tactile World Action Models for Contact-Rich Manipulation",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.13532"
+      },
+      {
+        "title": "Native and Compact Structured Latents for 3D Generation",
+        "year": "2025",
+        "url": "https://arxiv.org/pdf/2512.14692"
+      },
+      {
+        "title": "Hunyuan3D 2.0: Scaling Diffusion Models for High Resolution Textured 3D Assets Generation",
+        "year": "2025",
+        "url": "https://arxiv.org/pdf/2501.12202"
+      },
+      {
+        "title": "Manina-4B-HD-1.0: Single-Pass Mobile GUI Grounding at a 1,280-Token Visual Budget",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.00985"
+      },
+      {
+        "title": "Irodori-TTS v5 Technical Report",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.20156"
+      },
+      {
+        "title": "Self-Supervised Prompt Optimization",
+        "year": "2025",
+        "url": "https://arxiv.org/pdf/2502.06855"
+      },
+      {
+        "title": "SmolVLA: A Vision-Language-Action Model for Affordable and Efficient Robotics",
+        "year": "2025",
+        "url": "https://arxiv.org/pdf/2506.01844"
+      },
+      {
+        "title": "PDFMathTranslate: Scientific Document Translation Preserving Layouts",
+        "year": "2025",
+        "url": "https://arxiv.org/pdf/2507.03009"
+      },
+      {
+        "title": "360°-JEPA: Latent Prediction Is All You Need",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.22573"
+      },
+      {
+        "title": "Coding2Anything",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.11844"
+      },
+      {
+        "title": "OpenPhysics-Bench: Measuring Autonomous AI Research at the Frontier of Physics",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.18501"
+      },
+      {
+        "title": "Recurloop Transformer: Superposition Across Depth and Tokens",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.03907"
+      },
+      {
+        "title": "Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.02428"
+      },
+      {
+        "title": "Seoul World Model 2: Agentic Simulation of a Real City from Ground to Sky",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.05086"
+      },
+      {
+        "title": "Seoul Drive Model: Turning Real-World Streets into Programmable Driving Worlds",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.11222"
+      },
+      {
+        "title": "LingSante-3.1-flash: Pushing the Frontier of Medical Intelligence",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.16318"
+      },
+      {
+        "title": "AgentDoG2: An Efficient Alignment Framework for Emergent Risk in Long-Horizon Agent Tasks",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.41434"
+      },
+      {
+        "title": "3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.17181"
+      },
+      {
+        "title": "EmbodiVerse: Benchmarking General Physical Intelligence for Open-World Embodiments",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.04362"
+      },
+      {
+        "title": "Beers: Unlocking Pixel-Space Generation in Pretrained Vision-Language Model",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.03216"
+      },
+      {
+        "title": "LoopTitan: What Does Parameter Revisit Buy a Mixture-of-Experts?",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.34821"
+      },
+      {
+        "title": "Time to Ground: Can GUI Grounding Match Human Efficiency?",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.41659"
+      },
+      {
+        "title": "NexTron: Next-Generation Training Engine for Frontier Models",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.20313"
+      },
+      {
+        "title": "PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.17172"
+      },
+      {
+        "title": "Agentic Geometric Perception",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.06322"
+      },
+      {
+        "title": "Skill-Venus: Towards Agent-Oriented Skill Search",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.38132"
+      },
+      {
+        "title": "AAAWorld: How Far Are We From Generating AAA Games With a Single Prompt?",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.38800"
+      },
+      {
+        "title": "Object Anchor:Scaling Instance-Centric Generative Video Rendering",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.14777"
+      },
+      {
+        "title": "Understanding and Harnessing Latent Knowledge in Large Foundation Models",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.17246"
+      },
+      {
+        "title": "WorldRender: A Multi-Modal and Multi-Fidelity Dataset for Proxy-Conditioned World Modeling",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.11702"
+      },
+      {
+        "title": "Levels of Embodied Intelligence: A Vision and Roadmap toward Self-Evolving Robots",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.05701"
+      },
+      {
+        "title": "EmbodiedExploreGym: Completing Embodied Tasks through Exploration, Interaction, and Memory",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.36464"
+      },
+      {
+        "title": "ECOS: Exploration-Calibrated On-Policy Self-Distillation",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.09310"
+      },
+      {
+        "title": "RSI-Exam 1.0: Benchmarking Recursive Self-Improvement through Executable Research",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.12838"
+      },
+      {
+        "title": "ORGWorld: Benchmarking AI Agents as Collaborative Coworkers in Realistic Company Environments",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.04464"
+      },
+      {
+        "title": "What Matters Right Now? Unpacking Attention Misalignment in Multi-Turn Human-AI Interaction",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.11568"
+      },
+      {
+        "title": "From My Robot to Yours: Turning Local Experience into Transferable Robot Skills",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.17072"
+      },
+      {
+        "title": "CausalViT: A Native Causal Vision Encoder at Million-Token Scale",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.11463"
+      },
+      {
+        "title": "PsyPhys-Bench: Can Vision-Language Models Perceive Psychological and Physiological States from Faces?",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.13820"
+      },
+      {
+        "title": "Seeing Motion from the Right Perspective: Improving MLLMs with Question-Aligned Relative Trajectories for 4D Understanding",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.04349"
+      },
+      {
+        "title": "When Does Temporal Grounding Help Video Reasoning?",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.37452"
+      },
+      {
+        "title": "DiffusionPOND: Scalable and Online Reinforcement Learning for Few-step Diffusion Models",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.03900"
+      },
+      {
+        "title": "Code Any Shape: Feedforward 3D Program Generation from a Single Image",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.11712"
+      },
+      {
+        "title": "WeMM-Embedding-Omni: Pushing the Embedding Frontier Across Modalities, Tasks, and Scales",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.15097"
+      },
+      {
+        "title": "Sage-Interaction, an Omni Interaction Model with Agentic Task Delegation",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.02084"
+      },
+      {
+        "title": "MarrBench: Can Multimodal Agents Solve Classic Vision Tasks?",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.38006"
+      },
+      {
+        "title": "MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.07395"
+      },
+      {
+        "title": "3AGameFactory-GameBench: A Benchmark for Evaluating LLMs' Real-World Game Development Capabilities",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.01413"
+      },
+      {
+        "title": "Lento 1.0: Unlocking Real-time Generalist Robot-Use Agents via Minimal-Complete Interfaces",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.18627"
+      },
+      {
+        "title": "Thanks for Failing: Better Test-Time Search from Wrong Attempts",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.21487"
+      },
+      {
+        "title": "ZGCM-1.5-27B: A Fully Open Study of the Gains and Limits of Benchmaxxing in Post-Training",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.09708"
+      },
+      {
+        "title": "Sage-Med-Harness: Scaling Medical Agents with a Co-Evolving Component Ecosystem",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.02356"
+      },
+      {
+        "title": "Semantic Forcing: Unfolding Semantic Evolution for Streaming Interactive Video Generation",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.41909"
+      },
+      {
+        "title": "DriveStreamBench: Evaluating User-Conditioned Watch-and-Notify in Streaming Driving Video",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.40972"
+      },
+      {
+        "title": "AnyFlow 2.0: Large-Scale Video Diffusion Distillation with Distributional Trajectory Regression",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.05524"
+      },
+      {
+        "title": "LoopMax: Aggressive Speculative Decoding for Looped Transformers",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.11533"
+      },
+      {
+        "title": "Mundo: Towards Customizable World Models",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.37932"
+      },
+      {
+        "title": "ManyUp: Multi-View Any Feature Upsampling",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.10935"
+      },
+      {
+        "title": "EnvOpt: Closed-Loop Environment Optimization for Agent Post-Training",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.41901"
+      },
+      {
+        "title": "AuxGeoWAM: Auxiliary Geometry Denoising for World Action Models",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.21728"
+      },
+      {
+        "title": "OpticsLab: Can LLM Agents Run Laboratory Experiments?",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.13082"
+      },
+      {
+        "title": "Speak Early, Commit Late: An Anchor-Producer Architecture for Thinking While Speaking in a Full-Duplex Voice Model",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.12517"
+      },
+      {
+        "title": "USDCraft v2: Self-Improving Physics-Typed Programmatic Modeling of Everyday Objects for Simulation",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.03411"
+      },
+      {
+        "title": "Neso: Unlocking Robot-Use Capability in LLMs Efficiently via Reinforcement Learning",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.02557"
+      },
+      {
+        "title": "MetroMesh: City Mesh Generation from Sparse Aerial Views via Geometry-Anchored Masked Voxel Completion",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.13005"
+      },
+      {
+        "title": "Edits Without Abilities: Weight-Space Programming on a Small Vision-Language Model",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.39858"
+      },
+      {
+        "title": "WAMderer: Spatially Grounded World-Action Model for Coherent Traversals",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.04359"
+      },
+      {
+        "title": "DriveBlox: Driving Video Generation from Code-Defined Blocks World with Instance-Level Memory",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.04169"
+      },
+      {
+        "title": "Beyond Trial and Error: A Paradigm Shift toward Reliable Omni-Modal Video Generation",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.25958"
+      },
+      {
+        "title": "Benchmarking and Improving Robot Policies under Timing Shifts of Uncontrolled Partners",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.17541"
+      },
+      {
+        "title": "Grounded Policy Learning for Computer Use Agents",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.04357"
+      },
+      {
+        "title": "PrevisWorld: Benchmarking Agentic Video Creation through Multi-Level 3D Previsualization",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.02018"
+      },
+      {
+        "title": "EvalOpt: Evolving Evaluators for Open-Ended Tasks with Human Feedback",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.02431"
+      },
+      {
+        "title": "Multi-LoRA Training: Synchronization Is All Devices Don't Need",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.15016"
+      },
+      {
+        "title": "VerticalExploit: Will Agents Exploit to Finish the Job?",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.08340"
+      },
+      {
+        "title": "CodeV: Taming Video Generation via Agentic Coding",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.07890"
+      },
+      {
+        "title": "From Visual Questions to Execution: Learning Embodied Agents via Evidence-Grounded Agentic Post-Training",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.05163"
+      },
+      {
+        "title": "PAN 2: Joint Conceptual and Perceptual Modeling Enables World Simulation and Simulative Reasoning",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.38268"
+      },
+      {
+        "title": "AV-DuplexBench: Benchmarking Interaction Dynamics in Full-Duplex Audio-Visual Dialogue",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.11004"
+      },
+      {
+        "title": "CAMEL Framework: A Comprehensive Framework for Scaling Agent Systems and Applications",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.18082"
+      },
+      {
+        "title": "OpenOCRv2 Technical Report: Towards the 2.0 Era of Open-Source General OCR Systems",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.19433"
+      },
+      {
+        "title": "Signals, Not Verdicts: Stateful Runtime Protection for Tool-Using Agents",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.06137"
+      },
+      {
+        "title": "MemRSI: Learning Self-Improving Memory Agents via Recursive Policy-Harness Evolution",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.36706"
+      },
+      {
+        "title": "Quantization Everywhere with Rotated Fourier Surrogate",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.00568"
+      },
+      {
+        "title": "GuaVAE: Guidance-Aligned End-to-End VAE Training for Latent Diffusion",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.41506"
+      },
+      {
+        "title": "Action-Conditioned Video World Model as a Generalist Robotic Data Platform",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.18985"
+      },
+      {
+        "title": "Unified Continuous Diffusion for Multimodal Modeling",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.06732"
+      },
+      {
+        "title": "Divide and Accelerate: Exploiting Source-Target Asymmetry for Efficient Video Editing",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.06310"
+      },
+      {
+        "title": "CohereWorld: Reinforcing Spatial and Long-Horizon Consistency in Interactive World Models",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.02452"
+      },
+      {
+        "title": "InnovatorVL-v2: A Multimodal Large Language Model for Scientific Discovery and Industry",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.21257"
+      },
+      {
+        "title": "MiDiVLA: Pretraining Vision-Language-Action Models with Multi-Scale Decoupled Latent Actions from Internet Videos",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.16918"
+      },
+      {
+        "title": "MobileRUA: An Agent Framework for Household Mobile Manipulation",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.14377"
+      },
+      {
+        "title": "Spec2Repo: Benchmarking Coding Agents on Software Generation from Behavioral Specifications",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.13254"
+      },
+      {
+        "title": "SAMTok-v2: A Flexible-Prompt Object Tokenizer with Dense Grounded Data at Scale",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.14240"
+      },
+      {
+        "title": "TWMI-Bench: Benchmarking Active Visual Agents across Multiple Images",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.13699"
+      },
+      {
+        "title": "PokéWorld: Training Video World Models for an Hours-Long Role-Playing Game",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.07628"
+      },
+      {
+        "title": "Sage Evolve: A Self-Evolving Framework Driven by Blackbox Dynamic Observation",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.24800"
+      },
+      {
+        "title": "Rethinking Search Agents Beyond Weights: Harness Evolution via Recursive Self-Improvement",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.15230"
+      },
+      {
+        "title": "StruC: Structured SVG Generation via Contour Latent Flow",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.15910"
+      },
+      {
+        "title": "Track Action Model: Repurposing a 3D Point Tracker as a Generalizable Manipulation Policy",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.22942"
+      },
+      {
+        "title": "Can Coding Agents Build Search Engines?",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.16984"
+      },
+      {
+        "title": "ClickWise: From Target Presence to Actionability in GUI Grounding",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.11116"
+      },
+      {
+        "title": "ReEmbody: Cross-Embodiment Robot Learning via Zero-Shot Data Transfer",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.11007"
+      },
+      {
+        "title": "UniGaussianGPT: Unified Autoregressive Understanding and Generation of Composable 3D Gaussian Scenes",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.07585"
+      },
+      {
+        "title": "WBench-Long: Benchmarking Interactive World Models from Minute to Hour",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2612.05396"
+      },
+      {
+        "title": "Motion Mamba 2.0: Autoregressive Diffusion Mamba for Long-Horizon Humanoid Control",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.29897"
+      },
+      {
+        "title": "Gamer: A Generalist Vision-Language-Action Foundation Model for Long-Horizon Real-Time Game Agent",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.18397"
+      },
+      {
+        "title": "TeleChat to Xing4: Advancing Frontier Agentic Models on Domestic Chips and Frameworks",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.22115"
+      },
+      {
+        "title": "Advances in Agentic Computer Graphics",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.01860"
+      },
+      {
+        "title": "Envisioning Agentic Robotics: A New Era of Robotic Systems",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.18359"
+      },
+      {
+        "title": "Stable Gated DeltaNet-2: Understanding and Mitigating Recurrent State Instability",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.34051"
+      },
+      {
+        "title": "OS-Omni: Benchmarking Generalist Computer-Using Agents on Long-Horizon Workflows Across Platforms",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.34232"
+      },
+      {
+        "title": "Wave Forcing: Towards Speed-of-Light Streaming Video Generation",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.00859"
+      },
+      {
+        "title": "VFlash: Fast, Accurate Visual Planning via Flash Primitive Decoding",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.08449"
+      },
+      {
+        "title": "EponaX: Recipes for Training and Deploying World-Action Models in the Real World",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.35081"
+      },
+      {
+        "title": "Jeveration: System One Models Now Generate",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.24738"
+      },
+      {
+        "title": "InclusionMed: Benchmarking AI for Inclusive Healthcare",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.21218"
+      },
+      {
+        "title": "Embo-Harness: Towards Understanding Frontier-Model-as-Policy Harness",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.31201"
+      },
+      {
+        "title": "Learning Heterogeneous Tactile Representation for General Dexterous Manipulation",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.12806"
+      },
+      {
+        "title": "Sage S2.1 Flash Technical Report",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.21072"
+      },
+      {
+        "title": "CoworkOS:Scaling Agent Coworkers for Real-world Automation",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.03178"
+      },
+      {
+        "title": "Rewirable Circuits in Transformers with Loom Attention",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.30634"
+      },
+      {
+        "title": "Mixture-of-Loops Transformer",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.34923"
+      },
+      {
+        "title": "K2-Horizon: A Frontier Fleet of Open Source Language Models",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.21003"
+      },
+      {
+        "title": "VibePrevisBench: Evaluating Agentic Coding for 4D Scene Generation in Blender",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.15789"
+      },
+      {
+        "title": "Sage-Med: Scaling Medical Multimodal Intelligence",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.34575"
+      },
+      {
+        "title": "AscendGYM: A Cost-Aware Kernel Optimization Benchmark for Real-World Workloads on Ascend NPUs",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.17621"
+      },
+      {
+        "title": "Behind Video Generation: Observations and Insights on Multimodal Understanding from Kling",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.04916"
+      },
+      {
+        "title": "cmHC: Balancing Stream Mixing in Hyper-Connections via Geometric Contraction",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.27193"
+      },
+      {
+        "title": "Words Caught in the Heart: Simulating Person-Specific Expression for Self-Opaque Clients in Psychotherapy",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.00617"
+      },
+      {
+        "title": "MoviEdit: Long-form Multi-Shot Video Editing Made Easy",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.02737"
+      },
+      {
+        "title": "Video Generation Meets Agent Harness: Agentic Video Generation, Agentic World Modeling and Recursive Self-Improvement",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2610.40191"
+      },
+      {
+        "title": "BaseRSI: Recursive Self-Improvement of a Base Vision-Language Model via Training-Free Harness Internalization",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.24578"
+      },
+      {
+        "title": "P^2-MOPD: Accelerating Multi-Teacher On-Policy Distillation via Parameter Priors",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.03953"
+      },
+      {
+        "title": "DyLoMo-DiT: Dynamic Looped Mixture-of-Experts Diffusion Transformers",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.30844"
+      },
+      {
+        "title": "WorldLeague: Benchmarking Physical Agency",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.30989"
+      },
+      {
+        "title": "AllocFlow: End-to-End Portfolio Trading Action Generation from Raw Market Data",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.19937"
+      },
+      {
+        "title": "SplatAnything: Gaussian Spacing Normalization for Feed-forward 3DGS across Arbitrary Scenes",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.08264"
+      },
+      {
+        "title": "Harness-S: Learning from Sibling Harnesses for Generalizable Agent Training",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.04277"
+      },
+      {
+        "title": "Let the Fixer Decide: Training a Code Localizer from the Fixer's Likelihood",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.12164"
+      },
+      {
+        "title": "FrontierPhysics: Evaluating Agents for End-to-End Physics Research",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.06910"
+      },
+      {
+        "title": "ACAP: Asynchronous Coding Agents for Efficient Robot Control",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.31205"
+      },
+      {
+        "title": "Don't Sleep, Keep Watch: Proactive Perception for Computer-Use Agents",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.28947"
+      },
+      {
+        "title": "Don't Just Trust Your Memory: Evidence-Linked Memory Reduces Memory-Induced Degradation in LLM Agents",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.14320"
+      },
+      {
+        "title": "SO-Arena: Benchmarking the Capability Spectrum and Reliability of System One Models",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.15777"
+      },
+      {
+        "title": "Lazy Agents Answer Against Their Own Beliefs: Reinforcement Learning with Verifiable Beliefs Teaches Them to Act on What They Believe",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.32884"
+      },
+      {
+        "title": "What a Forecasting Leaderboard Can Establish: Resolution Reporting for Zero-Shot Time-Series Models",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.31619"
+      },
+      {
+        "title": "Non-penetrating World Models",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.27963"
+      },
+      {
+        "title": "Antom 3-in-1 Transformer: A Payment Foundation Model",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.25403"
+      },
+      {
+        "title": "Sage-Taiyi: A Metacognitive Architecture for Scientific Discovery",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.12762"
+      },
+      {
+        "title": "LongWM-Bench: Benchmarking Persistent and Navigable Worlds over Long-Horizon Interaction",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.36088"
+      },
+      {
+        "title": "3AGameFactory-Motion: Agentic Rigging and Reliable Complex Motion Generation for Diverse 3D Assets",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.30013"
+      },
+      {
+        "title": "From Pixels to Actions - Towards Native Vision-Language-Action Policies",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.06918"
+      },
+      {
+        "title": "Does Scaling Toward AGI Depend on What System-1 Lets System-2 Execute?",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2610.39497"
+      },
+      {
+        "title": "VibeVideoAgent: Closing the Perceptual Loop for Code-Driven Video Generation",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.34237"
+      },
+      {
+        "title": "MIRIX-2.0: Multi-Agent Memory System",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.12068"
+      },
+      {
+        "title": "BirdDreams: Joint Perspective and BEV Video Generation for a Plausible, Reactive Driving World Model",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.14815"
+      },
+      {
+        "title": "DreamX: Video Diffusion Model is a Universal Latent Action Learner",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.05377"
+      },
+      {
+        "title": "Weight-Space Programming Doesn't Need Transformers",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.22055"
+      },
+      {
+        "title": "Mind2Act World: A Diagnostic Benchmark for Embodied Mind, Physical Action, and Mind-Action Composition in Robotic Manipulation",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.26444"
+      },
+      {
+        "title": "RoboColosseum: Evaluating Physical Intelligence at Scale In-The-Wild",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.02497"
+      },
+      {
+        "title": "WeMM-Ecom: Advancing Multimodal Content Understanding for WeChat E-Commerce",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.30662"
+      },
+      {
+        "title": "SWE-CoWork: Benchmarking Coding Agents as Digital Employees in Organizations",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.20218"
+      },
+      {
+        "title": "Toward the Era of Agentic Embodied Intelligence",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.09124"
+      },
+      {
+        "title": "LightDecision-1: An Open-Vocabulary Probabilistic Multimodal Decision Model",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.37375"
+      },
+      {
+        "title": "Self-Evolving Evaluation Environments for Computer-Use Agents",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.30962"
+      },
+      {
+        "title": "Infrathon: Benchmarking Language Agents for Real-World, Long-Horizon AI Infra Optimization",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.11995"
+      },
+      {
+        "title": "Multi-Branch Transformer",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.19800"
+      },
+      {
+        "title": "MediaStormBench-CameraLog: Can Multimodal Models Identify a Camera's Log Curve?",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.32172"
+      },
+      {
+        "title": "Think Less, Locally: Local Preference Learning for Reasoning Compression",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.04814"
+      },
+      {
+        "title": "Axion 1.0: Open Agent Foundation Models, Simplified",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.03233"
+      },
+      {
+        "title": "Democratizing Robot-Use Agents: A Unified Harness with Open Models",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.01560"
+      },
+      {
+        "title": "WeVisForensics: Self-Evolving Agent for Omni AI-Generated Video Detection",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.21373"
+      },
+      {
+        "title": "WorldFoundry: Towards Unified Infrastructure for World Intelligence",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.10771"
+      },
+      {
+        "title": "CUA-Master: Scaling Computer-use Agents through Open-World Recursive Improvements",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.03126"
+      },
+      {
+        "title": "WeMM-Video: Pushing the Frontiers of Open-Source Omni-Modal Video Understanding",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.26409"
+      },
+      {
+        "title": "Scaling Mathematical Proof Supervision from Structured Textbooks",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2610.40394"
+      },
+      {
+        "title": "SLA: Scaling Spatial-Language-Action Model via Continual Pre-training",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.08373"
+      },
+      {
+        "title": "WeLM-Image: A Unified Image Generation Model towards Visual Intelligence",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.07392"
+      },
+      {
+        "title": "Latent Reasoning in Continuous Space for Unified Multimodal Models",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2610.42149"
+      },
+      {
+        "title": "R^2Orch: Recursive Self-Improvement for Agent Orchestration via Self-Play within a Skill-Internalization Loop",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2610.22740"
+      },
+      {
+        "title": "Improving and Expanding Video Editing Capabilities Without Videos",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.34941"
+      },
+      {
+        "title": "SPILLWAY: Separating Target Admission from Sanitization to Defend Tool-Using Agents against Prompt Injection",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.07222"
+      },
+      {
+        "title": "Factorized MLLM Embeddings for Composed Image Retrieval",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.05193"
+      },
+      {
+        "title": "ToolSpace: Scaling Tool-Centric Environment Synthesis for Long-Horizon Agents",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.05036"
+      },
+      {
+        "title": "Clover-35B-A3B-Preview Technical Report",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.24636"
+      },
+      {
+        "title": "Posterior Matching Distillation",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.26629"
+      },
+      {
+        "title": "Duo: A Reciprocal World Model for Full-Duplex Interaction",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.15131"
+      },
+      {
+        "title": "G-STAR: Group-Scaled Token Capacity for Deeply Compressed Autoregressive Generation",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.13004"
+      },
+      {
+        "title": "Confucius4-R2T2: A Stable-Prefix Streaming ASR Model for Real Real-Time Transcription",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.06043"
+      },
+      {
+        "title": "ForceHarness: Turning Force into Action and Physics for Frozen Frontier Models",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.21099"
+      },
+      {
+        "title": "World In-Context Learning for Agentic Robot Manipulation",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.12885"
+      },
+      {
+        "title": "PyRUA-Dex: Learning Programmatic Policies for Dexterous Bimanual Manipulation with Coding Agents",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.33144"
+      },
+      {
+        "title": "Innata-0: A Native Embodied World System with Model-Agent Co-Design",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.30254"
+      },
+      {
+        "title": "MMFlash: Faster Speculative Decoding for Vision-Language Models",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.18482"
+      },
+      {
+        "title": "Maco-RL: Scaling Agent Capabilities with Mixed-Task Reinforcement Learning",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.34703"
+      },
+      {
+        "title": "Coda-DaVinci: Reimagining Video Generation with Code2Video",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.26595"
+      },
+      {
+        "title": "ALIVE: Making Streaming Video Models Interactive",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.21366"
+      },
+      {
+        "title": "PCBRouteAgent: How Close Are LLM Agents to Becoming PCB Routing Engineers?",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.08175"
+      },
+      {
+        "title": "S-Mind: Internalizing Multi-View Geometry for Spatial Intelligence",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.28649"
+      },
+      {
+        "title": "Learning Video Foresight Reasoning from Unlabeled Videos via On-Policy Self-Distillation",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.26954"
+      },
+      {
+        "title": "Open Vision Banana: A Fully Open Recipe for Generative Visual Perception",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.15844"
+      },
+      {
+        "title": "TailSteer: Trajectory-Tail Steering for Drift-Resistant Multi-turn Image Editing",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.06741"
+      },
+      {
+        "title": "ViDecide: Teaching Video Diffusion Models to Reason and Plan Step by Step",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.26389"
+      },
+      {
+        "title": "Depth Pro 2: Sharp and Temporally Consistent Metric Monocular Depth",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.26603"
+      },
+      {
+        "title": "PhysLoop: Harnessing LLMs' Physics Awareness for Self-Improving Video Generation Models",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.16748"
+      },
+      {
+        "title": "Reframe: Observation-Aligned Multi-Teacher On-Policy Distillation for Agentic Visual Reasoning",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.12886"
+      },
+      {
+        "title": "Actor, Judge, or Teacher? Understanding Decision Models in Long-Horizon Agents",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.17167"
+      },
+      {
+        "title": "What Does Multi-Turn Reinforcement Learning Really Improve in LLM Agents?",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.06483"
+      },
+      {
+        "title": "SWE-Trail: History-Guided Trajectory Collection for Coding Agent Training",
+        "year": "2026",
+        "url": "https://arxiv.org/pdf/2611.02074"
+      }
+    ]
   }
 ]
